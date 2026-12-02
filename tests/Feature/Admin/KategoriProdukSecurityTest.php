@@ -44,9 +44,9 @@ class KategoriProdukSecurityTest extends TestCase
         $this->buatProduk($idKategori);
 
         $this->actingAs($admin)
-    ->from(route('admin.kategori.index'))
-    ->delete(route('admin.kategori.destroy', $idKategori))
-    ->assertRedirect(route('admin.kategori.index'));
+            ->from(route('admin.kategori.index'))
+            ->delete(route('admin.kategori.destroy', $idKategori))
+            ->assertRedirect(route('admin.kategori.index'));
 
         $this->assertDatabaseHas('kategori_produk', [
             'id_kategori' => $idKategori,
@@ -70,17 +70,17 @@ class KategoriProdukSecurityTest extends TestCase
     }
 
     public function test_admin_bisa_menghapus_kategori_tanpa_produk(): void
-{
-    $admin = User::factory()->create(['role' => 'admin']);
-    $idKategori = $this->buatKategori();
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $idKategori = $this->buatKategori();
 
-    $this->actingAs($admin)
-        ->from(route('admin.kategori.index'))
-        ->delete(route('admin.kategori.destroy', $idKategori))
-        ->assertRedirect(route('admin.kategori.index'));
+        $this->actingAs($admin)
+            ->from(route('admin.kategori.index'))
+            ->delete(route('admin.kategori.destroy', $idKategori))
+            ->assertRedirect(route('admin.kategori.index'));
 
-    $this->assertDatabaseMissing('kategori_produk', [
-        'id_kategori' => $idKategori,
-    ]);
-}
+        $this->assertDatabaseMissing('kategori_produk', [
+            'id_kategori' => $idKategori,
+        ]);
+    }
 }

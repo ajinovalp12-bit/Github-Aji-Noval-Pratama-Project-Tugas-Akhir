@@ -1,4 +1,3 @@
-
 import { Head } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
 import MonthlySalesChart from '@/components/admin/monthly-sales-chart';
@@ -85,7 +84,7 @@ function AdminDashboard({
                     <div>
                         <div className="mb-2 flex items-center gap-2">
                             <span className="h-1.5 w-7 rounded-full bg-red-600" />
-                            <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                            <span className="text-xs font-bold tracking-[0.18em] text-red-600 uppercase">
                                 Panel Administrasi
                             </span>
                         </div>
@@ -95,7 +94,8 @@ function AdminDashboard({
                         </h2>
 
                         <p className="mt-2 text-sm text-gray-500 sm:text-base">
-                            Selamat datang di panel pengelolaan CV Cahaya Indo Proteksi.
+                            Selamat datang di panel pengelolaan CV Cahaya Indo
+                            Proteksi.
                         </p>
                     </div>
 
@@ -136,7 +136,9 @@ function AdminDashboard({
                                     key={item.title}
                                     className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
                                 >
-                                    <div className={`absolute inset-x-0 top-0 h-1 ${item.accent}`} />
+                                    <div
+                                        className={`absolute inset-x-0 top-0 h-1 ${item.accent}`}
+                                    />
 
                                     <div className="flex items-start justify-between">
                                         <div>
@@ -145,11 +147,15 @@ function AdminDashboard({
                                             </p>
 
                                             <h3 className="mt-3 text-3xl font-bold tracking-tight text-gray-900">
-                                                {item.value.toLocaleString('id-ID')}
+                                                {item.value.toLocaleString(
+                                                    'id-ID',
+                                                )}
                                             </h3>
                                         </div>
 
-                                        <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.iconStyle}`}>
+                                        <div
+                                            className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.iconStyle}`}
+                                        >
                                             <Icon size={23} strokeWidth={1.8} />
                                         </div>
                                     </div>
@@ -193,14 +199,14 @@ function AdminDashboard({
                             </h3>
                             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-red-100">
                                 Kelola produk alat keselamatan, layanan jasa,
-                                pesanan pelanggan, dan pembayaran CV Cahaya Indo Proteksi
-                                melalui satu panel administrasi.
+                                pesanan pelanggan, dan pembayaran CV Cahaya Indo
+                                Proteksi melalui satu panel administrasi.
                             </p>
                         </div>
                     </div>
 
-                    <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border-[30px] border-white/10" />
-                    <div className="pointer-events-none absolute -bottom-24 right-32 h-48 w-48 rounded-full bg-white/5" />
+                    <div className="pointer-events-none absolute -top-20 -right-12 h-64 w-64 rounded-full border-[30px] border-white/10" />
+                    <div className="pointer-events-none absolute right-32 -bottom-24 h-48 w-48 rounded-full bg-white/5" />
                 </section>
             </div>
         </>

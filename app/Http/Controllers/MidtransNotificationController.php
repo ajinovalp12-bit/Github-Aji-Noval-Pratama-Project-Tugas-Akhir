@@ -3,38 +3,40 @@
 namespace App\Http\Controllers;
 
 use App\Services\MidtransService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Throwable;
 
 class MidtransNotificationController extends Controller
 {
-    public function handle(Request $request, MidtransService $midtrans)
+    public function handle(Request $request, MidtransService $midtrans): JsonResponse
     {
-        $validator = \Illuminate\Support\Facades\Validator::make(
-    $request->all(),
-    [
-        'order_id' => ['required', 'string'],
-        'status_code' => ['required', 'string'],
-        'gross_amount' => ['required', 'string'],
-        'signature_key' => ['required', 'string'],
-        'transaction_status' => ['required', 'string'],
-    ]
-);
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'order_id' => ['required', 'string'],
+                'status_code' => ['required', 'string'],
+                'gross_amount' => ['required', 'string'],
+                'signature_key' => ['required', 'string'],
+                'transaction_status' => ['required', 'string'],
+            ]
+        );
 
-if ($validator->fails()) {
-    return response()->json([
-        'message' => 'Data notifikasi tidak lengkap.',
-        'errors' => $validator->errors(),
-    ], 422);
-}
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Data notifikasi tidak lengkap.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
 
-$data = $validator->validated();
+        $data = $validator->validated();
 
         $serverKey = config('midtrans.server_key');
 
-        if (!$serverKey) {
+        if (! $serverKey) {
             Log::error('Midtrans Server Key belum dikonfigurasi.');
 
             return response()->json([
@@ -45,9 +47,9 @@ $data = $validator->validated();
         $signature = hash(
             'sha512',
             $data['order_id']
-                . $data['status_code']
-                . $data['gross_amount']
-                . $serverKey
+                .$data['status_code']
+                .$data['gross_amount']
+                .$serverKey
         );
 
         $signatureValid = hash_equals(
@@ -64,13 +66,13 @@ $data = $validator->validated();
         ];
 
         // Verifikasi ulang melalui API Midtrans jika signature tidak cocok.
-        if (!$signatureValid) {
+        if (! $signatureValid) {
             try {
                 $status = $midtrans->cekStatusTransaksi($data['order_id']);
 
                 if (
                     ($status['order_id'] ?? null) !== $data['order_id']
-                    || !isset(
+                    || ! isset(
                         $status['gross_amount'],
                         $status['transaction_status']
                     )
@@ -121,8 +123,9 @@ $data = $validator->validated();
                 ->lockForUpdate()
                 ->first();
 
-            if (!$pembayaran) {
+            if (! $pembayaran) {
                 $notificationError = 'Pembayaran tidak ditemukan.';
+
                 return;
             }
 
@@ -131,8 +134,9 @@ $data = $validator->validated();
                 ->lockForUpdate()
                 ->first();
 
-            if (!$pesanan) {
+            if (! $pesanan) {
                 $notificationError = 'Pesanan tidak ditemukan.';
+
                 return;
             }
 
@@ -141,6 +145,7 @@ $data = $validator->validated();
                 !== round((float) $pembayaran->jumlah_pembayaran, 2)
             ) {
                 $notificationError = 'Nominal pembayaran tidak cocok.';
+
                 return;
             }
 
@@ -214,8 +219,7 @@ $data = $validator->validated();
                 ->where('id_pembayaran', $pembayaran->id_pembayaran)
                 ->update([
                     'status_pembayaran' => $statusPembayaran,
-                    'metode_pembayaran' =>
-                        $trustedData['payment_type'] ?: 'Midtrans',
+                    'metode_pembayaran' => $trustedData['payment_type'] ?: 'Midtrans',
                     'referensi_gateway' => $trustedData['transaction_id'],
                     'waktu_pembayaran' => $statusPembayaran === 'berhasil'
                         ? ($pembayaran->waktu_pembayaran ?? now())
@@ -238,8 +242,7 @@ $data = $validator->validated();
                         'id_pengguna' => null,
                         'status_sebelumnya' => 'menunggu_pembayaran',
                         'status_baru' => 'diproses',
-                        'keterangan' =>
-                            'Pembayaran berhasil dikonfirmasi oleh Midtrans.',
+                        'keterangan' => 'Pembayaran berhasil dikonfirmasi oleh Midtrans.',
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
@@ -256,8 +259,7 @@ $data = $validator->validated();
                         'id_pengguna' => null,
                         'status_sebelumnya' => 'dibatalkan',
                         'status_baru' => 'perlu_penanganan',
-                        'keterangan' =>
-                            'Pembayaran berhasil setelah pesanan dibatalkan. Perlu pemeriksaan admin.',
+                        'keterangan' => 'Pembayaran berhasil setelah pesanan dibatalkan. Perlu pemeriksaan admin.',
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
@@ -333,14 +335,10 @@ $data = $validator->validated();
 
     /**
      * Lepaskan pengunci hanya setelah Snap Token tersimpan.
-     *
-     * Jika webhook datang sebelum CheckoutController menyimpan Snap Token,
-     * keranjang tetap terkunci. CheckoutController yang akan menyelesaikan
-     * proses tersebut setelah menerima hasil pembuatan Snap Token.
      */
     private function lepaskanPengunciKeranjang(
         object $pembayaran,
-        object $pesanan
+        \stdClass $pesanan
     ): void {
         if (empty($pembayaran->snap_token)) {
             return;
@@ -351,7 +349,7 @@ $data = $validator->validated();
             ->lockForUpdate()
             ->first();
 
-        if (!$keranjang) {
+        if (! $keranjang) {
             return;
         }
 

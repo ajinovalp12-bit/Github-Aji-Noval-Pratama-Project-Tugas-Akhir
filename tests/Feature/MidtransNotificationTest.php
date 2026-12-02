@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\MidtransService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -119,9 +120,9 @@ class MidtransNotificationTest extends TestCase
         $signature = hash(
             'sha512',
             $transaksi['kode_transaksi']
-                . $statusCode
-                . $grossAmount
-                . $this->serverKey
+                .$statusCode
+                .$grossAmount
+                .$this->serverKey
         );
 
         return $this->postJson(route('midtrans.notifikasi'), [
@@ -270,73 +271,75 @@ class MidtransNotificationTest extends TestCase
             'stok' => $transaksi['stok_awal'],
         ]);
     }
+
     public function test_signature_tidak_valid_ditolak_jika_verifikasi_api_gagal(): void
-{
-    $this->mock(\App\Services\MidtransService::class, function ($mock) {
-        $mock->shouldReceive('cekStatusTransaksi')
-            ->once()
-            ->with('CIP-MT-INVALID')
-            ->andThrow(new \RuntimeException('Verifikasi API gagal.'));
-    });
+    {
+        $this->mock(MidtransService::class, function ($mock) {
+            $mock->shouldReceive('cekStatusTransaksi')
+                ->once()
+                ->with('CIP-MT-INVALID')
+                ->andThrow(new \RuntimeException('Verifikasi API gagal.'));
+        });
 
-    $response = $this->postJson(route('midtrans.notifikasi'), [
-        'order_id' => 'CIP-MT-INVALID',
-        'status_code' => '200',
-        'gross_amount' => '700000.00',
-        'signature_key' => 'signature-tidak-valid',
-        'transaction_status' => 'settlement',
-        'fraud_status' => 'accept',
-    ]);
-
-    $response->assertStatus(502)
-        ->assertJson([
-            'message' => 'Verifikasi transaksi ke Midtrans gagal.',
+        $response = $this->postJson(route('midtrans.notifikasi'), [
+            'order_id' => 'CIP-MT-INVALID',
+            'status_code' => '200',
+            'gross_amount' => '700000.00',
+            'signature_key' => 'signature-tidak-valid',
+            'transaction_status' => 'settlement',
+            'fraud_status' => 'accept',
         ]);
+
+        $response->assertStatus(502)
+            ->assertJson([
+                'message' => 'Verifikasi transaksi ke Midtrans gagal.',
+            ]);
+    }
+
+    public function test_nominal_transaksi_tidak_cocok_ditolak(): void
+    {
+        $transaksi = $this->buatTransaksi();
+
+        $grossAmount = number_format(
+            $transaksi['total'] + 100000,
+            2,
+            '.',
+            ''
+        );
+
+        $signature = hash(
+            'sha512',
+            $transaksi['kode_transaksi']
+                .'200'
+                .$grossAmount
+                .$this->serverKey
+        );
+
+        $this->kirimNotifikasiDenganNominal(
+            $transaksi,
+            $grossAmount,
+            $signature
+        )->assertStatus(422);
+
+        $this->assertDatabaseHas('pesanan', [
+            'id_pesanan' => $transaksi['id_pesanan'],
+            'status_pesanan' => 'menunggu_pembayaran',
+            'status_stok' => 'dikurangi',
+        ]);
+    }
+
+    private function kirimNotifikasiDenganNominal(
+        array $transaksi,
+        string $grossAmount,
+        string $signature
+    ) {
+        return $this->postJson(route('midtrans.notifikasi'), [
+            'order_id' => $transaksi['kode_transaksi'],
+            'status_code' => '200',
+            'gross_amount' => $grossAmount,
+            'signature_key' => $signature,
+            'transaction_status' => 'settlement',
+            'fraud_status' => 'accept',
+        ]);
+    }
 }
-public function test_nominal_transaksi_tidak_cocok_ditolak(): void
-{
-    $transaksi = $this->buatTransaksi();
-
-    $grossAmount = number_format(
-        $transaksi['total'] + 100000,
-        2,
-        '.',
-        ''
-    );
-
-    $signature = hash(
-        'sha512',
-        $transaksi['kode_transaksi']
-            . '200'
-            . $grossAmount
-            . $this->serverKey
-    );
-
-    $this->kirimNotifikasiDenganNominal(
-        $transaksi,
-        $grossAmount,
-        $signature
-    )->assertStatus(422);
-
-    $this->assertDatabaseHas('pesanan', [
-        'id_pesanan' => $transaksi['id_pesanan'],
-        'status_pesanan' => 'menunggu_pembayaran',
-        'status_stok' => 'dikurangi',
-    ]);
-}
-private function kirimNotifikasiDenganNominal(
-    array $transaksi,
-    string $grossAmount,
-    string $signature
-) {
-    return $this->postJson(route('midtrans.notifikasi'), [
-        'order_id' => $transaksi['kode_transaksi'],
-        'status_code' => '200',
-        'gross_amount' => $grossAmount,
-        'signature_key' => $signature,
-        'transaction_status' => 'settlement',
-        'fraud_status' => 'accept',
-    ]);
-}
-}
-

@@ -48,7 +48,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href='/admin/dashboard' prefetch>
+                            <Link href="/admin/dashboard" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -61,22 +61,22 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-    <NavFooter items={footerNavItems} className="mt-auto" />
+                <NavFooter items={footerNavItems} className="mt-auto" />
 
-    <SidebarMenu>
-        <SidebarMenuItem>
-            <SidebarMenuButton
-                onClick={() => router.post('/logout')}
-                tooltip="Keluar"
-            >
-                <LogOut />
-                <span>Keluar</span>
-            </SidebarMenuButton>
-        </SidebarMenuItem>
-    </SidebarMenu>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton
+                            onClick={() => router.post('/logout')}
+                            tooltip="Keluar"
+                        >
+                            <LogOut />
+                            <span>Keluar</span>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
 
-    <NavUser />
-</SidebarFooter>
+                <NavUser />
+            </SidebarFooter>
         </Sidebar>
     );
 }

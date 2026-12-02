@@ -43,7 +43,6 @@ export default function Show({ jasa }: Props) {
 
             <section className="min-h-screen bg-gray-50 py-10 sm:py-14">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
                     {/* BREADCRUMB */}
                     <Link
                         href="/jasa"
@@ -55,10 +54,9 @@ export default function Show({ jasa }: Props) {
 
                     {/* DETAIL LAYANAN */}
                     <div className="grid overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm lg:grid-cols-2">
-
                         {/* GAMBAR */}
                         <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-gray-100 p-8 sm:min-h-[480px]">
-                            <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-red-100/70 blur-3xl" />
+                            <div className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full bg-red-100/70 blur-3xl" />
 
                             {jasa.gambar_url ? (
                                 <img
@@ -87,12 +85,12 @@ export default function Show({ jasa }: Props) {
 
                         {/* INFORMASI */}
                         <div className="flex flex-col p-6 sm:p-10 lg:p-12">
-                            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-xs font-bold uppercase tracking-wide text-red-600">
+                            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-xs font-bold tracking-wide text-red-600 uppercase">
                                 <Wrench size={14} />
                                 Layanan Jasa
                             </div>
 
-                            <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl">
+                            <h1 className="mt-6 text-3xl leading-tight font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                                 {jasa.nama_jasa}
                             </h1>
 
@@ -103,7 +101,7 @@ export default function Show({ jasa }: Props) {
 
                             {/* HARGA */}
                             <div className="mt-8 rounded-2xl border border-red-100 bg-red-50/70 p-5">
-                                <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                                <p className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                                     Biaya Layanan
                                 </p>
 
@@ -193,9 +191,8 @@ export default function Show({ jasa }: Props) {
                             </div>
                         </div>
 
-                        <p className="mt-6 whitespace-pre-line text-sm leading-8 text-gray-600">
-                            {jasa.deskripsi ||
-                                'Belum ada deskripsi layanan.'}
+                        <p className="mt-6 text-sm leading-8 whitespace-pre-line text-gray-600">
+                            {jasa.deskripsi || 'Belum ada deskripsi layanan.'}
                         </p>
                     </div>
                 </div>

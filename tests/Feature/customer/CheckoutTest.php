@@ -153,22 +153,22 @@ class CheckoutTest extends TestCase
         $this->assertDatabaseCount('detail_pesanan', 2);
 
         $this->assertDatabaseHas('detail_pesanan', [
-    'id_pesanan' => $pesanan->id_pesanan,
-    'id_produk' => $data['id_produk'],
-    'nama_item' => 'APAR Powder 3 Kg',
-    'jumlah' => 2,
-    'harga' => 350000,
-    'subtotal' => 700000,
-]);
+            'id_pesanan' => $pesanan->id_pesanan,
+            'id_produk' => $data['id_produk'],
+            'nama_item' => 'APAR Powder 3 Kg',
+            'jumlah' => 2,
+            'harga' => 350000,
+            'subtotal' => 700000,
+        ]);
 
         $this->assertDatabaseHas('detail_pesanan', [
-    'id_pesanan' => $pesanan->id_pesanan,
-    'id_jasa' => $data['id_jasa'],
-    'nama_item' => 'Jasa Refill APAR',
-    'jumlah' => 1,
-    'harga' => 150000,
-    'subtotal' => 150000,
-]);
+            'id_pesanan' => $pesanan->id_pesanan,
+            'id_jasa' => $data['id_jasa'],
+            'nama_item' => 'Jasa Refill APAR',
+            'jumlah' => 1,
+            'harga' => 150000,
+            'subtotal' => 150000,
+        ]);
         $this->assertDatabaseHas('pembayaran', [
             'id_pesanan' => $pesanan->id_pesanan,
             'metode_pembayaran' => 'Midtrans',

@@ -1,4 +1,3 @@
-
 import { Form, Head, setLayoutProps } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useMemo, useState } from 'react';
@@ -95,7 +94,9 @@ export default function TwoFactorChallenge() {
                                         className="h-12 rounded-xl border-slate-200 bg-slate-50 px-4 focus-visible:border-red-500 focus-visible:ring-red-500"
                                     />
 
-                                    <InputError message={errors.recovery_code} />
+                                    <InputError
+                                        message={errors.recovery_code}
+                                    />
                                 </div>
                             ) : (
                                 <div className="flex flex-col items-center gap-4">

@@ -4,14 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\KategoriProduk;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class KategoriProdukController extends Controller
 {
     // Menampilkan semua kategori
-    public function index()
+    public function index(): Response
     {
         $kategori = KategoriProduk::latest()->get();
 
@@ -21,7 +23,7 @@ class KategoriProdukController extends Controller
     }
 
     // Menyimpan kategori baru
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
@@ -35,14 +37,16 @@ class KategoriProdukController extends Controller
     }
 
     // Memperbarui kategori
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
+        /** @var KategoriProduk $kategori */
+        $kategori = KategoriProduk::query()->findOrFail($id);
+
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
         ]);
 
-        $kategori = KategoriProduk::findOrFail($id);
         $kategori->update($validated);
 
         return redirect()->back()
@@ -50,9 +54,10 @@ class KategoriProdukController extends Controller
     }
 
     // Menghapus kategori
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
-        $kategori = KategoriProduk::findOrFail($id);
+        /** @var KategoriProduk $kategori */
+        $kategori = KategoriProduk::query()->findOrFail($id);
 
         $masihDigunakan = DB::table('produk')
             ->where('id_kategori', $kategori->id_kategori)

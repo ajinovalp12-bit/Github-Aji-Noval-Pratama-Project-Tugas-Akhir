@@ -1,4 +1,3 @@
-
 import CustomerLayout from '@/layouts/customer_layout';
 import { Head, Link } from '@inertiajs/react';
 import {
@@ -10,8 +9,6 @@ import {
     Phone,
     Mail,
     MapPin,
-    CheckCircle2,
-    Shield,
     Truck,
     Award,
     Droplets,
@@ -73,18 +70,18 @@ function ProductArtwork({ nama }: { nama: string }) {
 
     return (
         <div className="relative flex h-full min-h-48 w-full items-center justify-center overflow-hidden bg-gradient-to-br from-red-50 via-white to-orange-50">
-            <div className="absolute -right-10 -top-12 size-40 rounded-full bg-red-100/70 blur-2xl" />
+            <div className="absolute -top-12 -right-10 size-40 rounded-full bg-red-100/70 blur-2xl" />
             <div className="absolute -bottom-16 -left-10 size-44 rounded-full bg-orange-100/70 blur-2xl" />
 
-            <div className="absolute left-5 top-5 size-3 rounded-full bg-red-200" />
-            <div className="absolute bottom-7 right-8 size-5 rounded-full border-2 border-orange-200" />
+            <div className="absolute top-5 left-5 size-3 rounded-full bg-red-200" />
+            <div className="absolute right-8 bottom-7 size-5 rounded-full border-2 border-orange-200" />
 
             <div className="relative flex size-28 items-center justify-center rounded-[2rem] border border-red-100 bg-white shadow-xl shadow-red-900/10 transition duration-500 group-hover:scale-110 group-hover:-rotate-3">
                 <div className="absolute inset-2 rounded-[1.5rem] border border-dashed border-red-100" />
                 <Icon size={54} strokeWidth={1.5} className="text-red-600" />
             </div>
 
-            <div className="absolute bottom-4 left-5 rounded-full border border-red-100 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-red-600 shadow-sm">
+            <div className="absolute bottom-4 left-5 rounded-full border border-red-100 bg-white/90 px-3 py-1.5 text-[10px] font-bold tracking-wider text-red-600 uppercase shadow-sm">
                 Safety Equipment
             </div>
         </div>
@@ -94,23 +91,24 @@ function ProductArtwork({ nama }: { nama: string }) {
 function ServiceArtwork({ nama }: { nama: string }) {
     const namaJasa = nama.toLowerCase();
 
-    const Icon: LucideIcon = namaJasa.includes('refill') || namaJasa.includes('isi ulang')
-        ? RefreshCw
-        : namaJasa.includes('pasang') || namaJasa.includes('instalasi')
-          ? Wrench
-          : ClipboardCheck;
+    const Icon: LucideIcon =
+        namaJasa.includes('refill') || namaJasa.includes('isi ulang')
+            ? RefreshCw
+            : namaJasa.includes('pasang') || namaJasa.includes('instalasi')
+              ? Wrench
+              : ClipboardCheck;
 
     return (
         <div className="relative flex h-full min-h-48 w-full items-center justify-center overflow-hidden bg-gradient-to-br from-gray-100 via-white to-red-50">
-            <div className="absolute -left-12 -top-12 size-44 rounded-full bg-red-100/70 blur-2xl" />
-            <div className="absolute -bottom-16 -right-10 size-44 rounded-full bg-gray-200/80 blur-2xl" />
+            <div className="absolute -top-12 -left-12 size-44 rounded-full bg-red-100/70 blur-2xl" />
+            <div className="absolute -right-10 -bottom-16 size-44 rounded-full bg-gray-200/80 blur-2xl" />
 
             <div className="relative flex size-28 items-center justify-center rounded-[2rem] border border-gray-200 bg-white shadow-xl shadow-gray-900/10 transition duration-500 group-hover:scale-110 group-hover:rotate-3">
                 <div className="absolute inset-2 rounded-[1.5rem] border border-dashed border-gray-200" />
                 <Icon size={52} strokeWidth={1.5} className="text-red-600" />
             </div>
 
-            <div className="absolute bottom-4 left-5 rounded-full border border-gray-200 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-600 shadow-sm">
+            <div className="absolute bottom-4 left-5 rounded-full border border-gray-200 bg-white/90 px-3 py-1.5 text-[10px] font-bold tracking-wider text-gray-600 uppercase shadow-sm">
                 Professional Service
             </div>
         </div>
@@ -145,91 +143,89 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
         <CustomerLayout>
             <Head title={`Beranda - ${namaPerusahaan}`} />
 
-            
-{/* HERO */}
-<section
-    id="beranda"
-    className="relative isolate overflow-hidden bg-gray-950"
->
-    {/* Background gambar hero */}
-<div className="absolute inset-0 -z-20">
-    <img
-        src="/images/hero-peralatan-keselamatan.png"
-        alt=""
-        className="h-full w-full object-cover object-[78%_center] opacity-30 sm:object-center sm:opacity-100"
-    />
-</div>
-
-    {/* Overlay agar teks tetap terbaca */}
-   {/* Overlay agar teks tetap terbaca */}
-<div className="absolute inset-0 -z-10 bg-gradient-to-r from-gray-950/90 via-gray-950/75 to-gray-950/60 sm:from-gray-950 sm:via-gray-950/45 sm:to-transparent" />
-
-    <div className="mx-auto flex min-h-[580px] max-w-7xl items-center px-5 py-20 sm:px-8 lg:min-h-[620px]">
-        <div className="relative z-10 max-w-xl">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-red-400/40 bg-gray-950/50 px-4 py-2 text-xs font-semibold tracking-wide text-red-300 backdrop-blur-sm sm:text-sm">
-                <ShieldCheck size={17} />
-                SOLUSI KESELAMATAN DAN PROTEKSI KEBAKARAN
-            </div>
-
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Lindungi Aset dan Keselamatan Bersama{' '}
-                <span className="text-red-500">Kami.</span>
-            </h1>
-
-            <p className="mt-6 max-w-lg text-sm leading-7 text-gray-200 sm:text-base">
-                {perusahaan.deskripsi ||
-                    'Temukan berbagai perlengkapan keselamatan, alat pemadam api, dan layanan proteksi kebakaran untuk kebutuhan Anda.'}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                    href="#produk"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-red-700"
-                >
-                    Jelajahi Produk
-                    <ArrowRight size={18} />
-                </a>
-
-                <a
-                    href="#jasa"
-                    className="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
-                >
-                    Lihat Layanan Jasa
-                </a>
-            </div>
-
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-6">
-                <div>
-                    <p className="text-2xl font-extrabold text-white sm:text-3xl">
-                        {produk.length}
-                    </p>
-                    <p className="mt-1 text-xs leading-5 text-gray-300">
-                        Produk ditampilkan
-                    </p>
+            {/* HERO */}
+            <section
+                id="beranda"
+                className="relative isolate overflow-hidden bg-gray-950"
+            >
+                {/* Background gambar hero */}
+                <div className="absolute inset-0 -z-20">
+                    <img
+                        src="/images/hero-peralatan-keselamatan.png"
+                        alt=""
+                        className="h-full w-full object-cover object-[78%_center] opacity-30 sm:object-center sm:opacity-100"
+                    />
                 </div>
 
-                <div>
-                    <p className="text-2xl font-extrabold text-white sm:text-3xl">
-                        {jasa.length}
-                    </p>
-                    <p className="mt-1 text-xs leading-5 text-gray-300">
-                        Layanan tersedia
-                    </p>
-                </div>
+                {/* Overlay agar teks tetap terbaca */}
+                {/* Overlay agar teks tetap terbaca */}
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-gray-950/90 via-gray-950/75 to-gray-950/60 sm:from-gray-950 sm:via-gray-950/45 sm:to-transparent" />
 
-                <div>
-                    <p className="text-2xl font-extrabold text-white sm:text-3xl">
-                        1
-                    </p>
-                    <p className="mt-1 text-xs leading-5 text-gray-300">
-                        Mitra keselamatan Anda
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+                <div className="mx-auto flex min-h-[580px] max-w-7xl items-center px-5 py-20 sm:px-8 lg:min-h-[620px]">
+                    <div className="relative z-10 max-w-xl">
+                        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-red-400/40 bg-gray-950/50 px-4 py-2 text-xs font-semibold tracking-wide text-red-300 backdrop-blur-sm sm:text-sm">
+                            <ShieldCheck size={17} />
+                            SOLUSI KESELAMATAN DAN PROTEKSI KEBAKARAN
+                        </div>
 
+                        <h1 className="text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            Lindungi Aset dan Keselamatan Bersama{' '}
+                            <span className="text-red-500">Kami.</span>
+                        </h1>
+
+                        <p className="mt-6 max-w-lg text-sm leading-7 text-gray-200 sm:text-base">
+                            {perusahaan.deskripsi ||
+                                'Temukan berbagai perlengkapan keselamatan, alat pemadam api, dan layanan proteksi kebakaran untuk kebutuhan Anda.'}
+                        </p>
+
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <a
+                                href="#produk"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-red-700"
+                            >
+                                Jelajahi Produk
+                                <ArrowRight size={18} />
+                            </a>
+
+                            <a
+                                href="#jasa"
+                                className="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
+                            >
+                                Lihat Layanan Jasa
+                            </a>
+                        </div>
+
+                        <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-6">
+                            <div>
+                                <p className="text-2xl font-extrabold text-white sm:text-3xl">
+                                    {produk.length}
+                                </p>
+                                <p className="mt-1 text-xs leading-5 text-gray-300">
+                                    Produk ditampilkan
+                                </p>
+                            </div>
+
+                            <div>
+                                <p className="text-2xl font-extrabold text-white sm:text-3xl">
+                                    {jasa.length}
+                                </p>
+                                <p className="mt-1 text-xs leading-5 text-gray-300">
+                                    Layanan tersedia
+                                </p>
+                            </div>
+
+                            <div>
+                                <p className="text-2xl font-extrabold text-white sm:text-3xl">
+                                    1
+                                </p>
+                                <p className="mt-1 text-xs leading-5 text-gray-300">
+                                    Mitra keselamatan Anda
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             {/* KEUNGGULAN */}
             <section className="relative z-10 border-b border-gray-100 bg-white py-10 sm:py-12">
@@ -260,18 +256,22 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
             </section>
 
             {/* PRODUK */}
-            <section id="produk" className="scroll-mt-24 bg-gray-50 py-16 sm:py-20">
+            <section
+                id="produk"
+                className="scroll-mt-24 bg-gray-50 py-16 sm:py-20"
+            >
                 <div className="mx-auto max-w-7xl px-5 sm:px-8">
                     <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
                         <div>
-                            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-600">
+                            <p className="text-xs font-extrabold tracking-[0.2em] text-red-600 uppercase">
                                 Katalog Kami
                             </p>
                             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                                 Produk Unggulan
                             </h2>
                             <p className="mt-3 max-w-xl text-sm leading-7 text-gray-500">
-                                Temukan perlengkapan keselamatan dan proteksi kebakaran sesuai kebutuhan Anda.
+                                Temukan perlengkapan keselamatan dan proteksi
+                                kebakaran sesuai kebutuhan Anda.
                             </p>
                         </div>
 
@@ -300,16 +300,18 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                                 className="h-full w-full bg-gray-50 object-contain p-5 transition duration-500 group-hover:scale-105"
                                             />
                                         ) : (
-                                            <ProductArtwork nama={item.nama_produk} />
+                                            <ProductArtwork
+                                                nama={item.nama_produk}
+                                            />
                                         )}
 
-                                        <span className="absolute left-4 top-4 rounded-full border border-gray-100 bg-white/95 px-3 py-1.5 text-[11px] font-bold text-gray-600 shadow-sm">
+                                        <span className="absolute top-4 left-4 rounded-full border border-gray-100 bg-white/95 px-3 py-1.5 text-[11px] font-bold text-gray-600 shadow-sm">
                                             {item.nama_kategori || 'Produk'}
                                         </span>
                                     </div>
 
                                     <div className="p-5">
-                                        <h3 className="line-clamp-2 min-h-12 font-bold leading-6 text-gray-900">
+                                        <h3 className="line-clamp-2 min-h-12 leading-6 font-bold text-gray-900">
                                             {item.nama_produk}
                                         </h3>
 
@@ -352,7 +354,10 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                         </div>
                     ) : (
                         <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-                            <Package size={45} className="mx-auto text-gray-300" />
+                            <Package
+                                size={45}
+                                className="mx-auto text-gray-300"
+                            />
                             <h3 className="mt-4 font-bold text-gray-800">
                                 Belum Ada Produk
                             </h3>
@@ -368,14 +373,15 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
             <section id="jasa" className="scroll-mt-24 bg-white py-16 sm:py-20">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8">
                     <div className="mb-10">
-                        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-600">
+                        <p className="text-xs font-extrabold tracking-[0.2em] text-red-600 uppercase">
                             Layanan Kami
                         </p>
                         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                             Layanan Jasa
                         </h2>
                         <p className="mt-3 max-w-xl text-sm leading-7 text-gray-500">
-                            Layanan untuk mendukung kebutuhan pemeliharaan, pemasangan, dan proteksi keselamatan Anda.
+                            Layanan untuk mendukung kebutuhan pemeliharaan,
+                            pemasangan, dan proteksi keselamatan Anda.
                         </p>
                     </div>
 
@@ -395,7 +401,9 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                                 className="h-full w-full bg-gray-50 object-contain p-5 transition duration-500 group-hover:scale-105"
                                             />
                                         ) : (
-                                            <ServiceArtwork nama={item.nama_jasa} />
+                                            <ServiceArtwork
+                                                nama={item.nama_jasa}
+                                            />
                                         )}
                                     </div>
 
@@ -436,7 +444,10 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                         </div>
                     ) : (
                         <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-6 py-16 text-center">
-                            <Wrench size={45} className="mx-auto text-gray-300" />
+                            <Wrench
+                                size={45}
+                                className="mx-auto text-gray-300"
+                            />
                             <h3 className="mt-4 font-bold text-gray-800">
                                 Belum Ada Layanan
                             </h3>
@@ -449,15 +460,18 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
             </section>
 
             {/* TENTANG KAMI */}
-            <section id="tentang" className="scroll-mt-24 bg-gray-950 py-16 sm:py-20">
+            <section
+                id="tentang"
+                className="scroll-mt-24 bg-gray-950 py-16 sm:py-20"
+            >
                 <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 md:grid-cols-2 md:items-center">
                     <div>
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-300">
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-xs font-bold tracking-wider text-red-300 uppercase">
                             <Award size={16} />
                             Tentang Perusahaan
                         </div>
 
-                        <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                        <h2 className="text-3xl leading-tight font-extrabold text-white sm:text-4xl">
                             {namaPerusahaan}
                         </h2>
 
@@ -491,8 +505,9 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                     <p className="text-sm font-bold text-white">
                                         Alamat
                                     </p>
-                                    <p className="mt-1 break-words text-sm leading-6 text-gray-400">
-                                        {perusahaan.alamat || 'Informasi belum tersedia'}
+                                    <p className="mt-1 text-sm leading-6 break-words text-gray-400">
+                                        {perusahaan.alamat ||
+                                            'Informasi belum tersedia'}
                                     </p>
                                 </div>
                             </div>
@@ -505,8 +520,9 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                     <p className="text-sm font-bold text-white">
                                         Nomor Telepon
                                     </p>
-                                    <p className="mt-1 break-words text-sm text-gray-400">
-                                        {perusahaan.nomor_telepon || 'Informasi belum tersedia'}
+                                    <p className="mt-1 text-sm break-words text-gray-400">
+                                        {perusahaan.nomor_telepon ||
+                                            'Informasi belum tersedia'}
                                     </p>
                                 </div>
                             </div>
@@ -519,8 +535,9 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                     <p className="text-sm font-bold text-white">
                                         Email
                                     </p>
-                                    <p className="mt-1 break-words text-sm text-gray-400">
-                                        {perusahaan.email || 'Informasi belum tersedia'}
+                                    <p className="mt-1 text-sm break-words text-gray-400">
+                                        {perusahaan.email ||
+                                            'Informasi belum tersedia'}
                                     </p>
                                 </div>
                             </div>

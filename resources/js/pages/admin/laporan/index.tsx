@@ -1,4 +1,3 @@
-
 import { useState, type FormEvent } from 'react';
 import { Head, router } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -14,7 +13,6 @@ import {
     ShoppingBag,
     ClipboardList,
     CheckCircle2,
-    Truck,
     Ban,
     FileText,
 } from 'lucide-react';
@@ -246,7 +244,9 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                             <FileText size={15} />
                             <span>Manajemen</span>
                             <span>/</span>
-                            <span className="font-medium text-gray-700">Laporan</span>
+                            <span className="font-medium text-gray-700">
+                                Laporan
+                            </span>
                         </div>
 
                         <h1 className="text-2xl font-bold tracking-tight text-gray-900">
@@ -268,7 +268,7 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                 </div>
 
                 {/* Filter Periode */}
-                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm print:hidden sm:p-6">
+                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 print:hidden">
                     <div className="mb-5 flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                             <CalendarDays size={20} />
@@ -294,10 +294,12 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                             <input
                                 type="date"
                                 value={tanggalMulai}
-                                onChange={(e) => setTanggalMulai(e.target.value)}
+                                onChange={(e) =>
+                                    setTanggalMulai(e.target.value)
+                                }
                                 max={tanggalAkhir || undefined}
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 outline-none transition focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
                             />
                         </div>
 
@@ -308,10 +310,12 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                             <input
                                 type="date"
                                 value={tanggalAkhir}
-                                onChange={(e) => setTanggalAkhir(e.target.value)}
+                                onChange={(e) =>
+                                    setTanggalAkhir(e.target.value)
+                                }
                                 min={tanggalMulai || undefined}
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 outline-none transition focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
                             />
                         </div>
 
@@ -343,7 +347,8 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                             Laporan Penjualan
                         </h2>
                         <p className="mt-1 text-sm text-gray-500">
-                            Pendapatan dihitung dari pembayaran berstatus berhasil.
+                            Pendapatan dihitung dari pembayaran berstatus
+                            berhasil.
                         </p>
                     </div>
 
@@ -361,12 +366,16 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                             <p className="text-sm font-medium text-gray-500">
                                                 {item.label}
                                             </p>
-                                            <p className={`mt-3 break-words font-bold text-gray-900 ${item.isCurrency ? 'text-xl' : 'text-3xl'}`}>
+                                            <p
+                                                className={`mt-3 font-bold break-words text-gray-900 ${item.isCurrency ? 'text-xl' : 'text-3xl'}`}
+                                            >
                                                 {item.value}
                                             </p>
                                         </div>
 
-                                        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.bg} ${item.color}`}>
+                                        <div
+                                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
+                                        >
                                             <Icon size={21} />
                                         </div>
                                     </div>
@@ -382,7 +391,10 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                         <div className="border-b border-gray-100 px-5 py-5 sm:px-6">
                             <div className="flex items-center gap-2">
-                                <CreditCard size={18} className="text-red-600" />
+                                <CreditCard
+                                    size={18}
+                                    className="text-red-600"
+                                />
                                 <h3 className="font-semibold text-gray-900">
                                     Rincian Transaksi Penjualan
                                 </h3>
@@ -394,11 +406,15 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
 
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[950px] text-left text-sm">
-                                <thead className="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <thead className="bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                                     <tr>
                                         <th className="px-5 py-4">No.</th>
-                                        <th className="px-5 py-4">Kode Transaksi</th>
-                                        <th className="px-5 py-4">Kode Pesanan</th>
+                                        <th className="px-5 py-4">
+                                            Kode Transaksi
+                                        </th>
+                                        <th className="px-5 py-4">
+                                            Kode Pesanan
+                                        </th>
                                         <th className="px-5 py-4">Pelanggan</th>
                                         <th className="px-5 py-4">Metode</th>
                                         <th className="px-5 py-4">Jumlah</th>
@@ -413,7 +429,8 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                                 className="transition hover:bg-gray-50/80"
                                             >
                                                 <td className="px-5 py-4 text-gray-500">
-                                                    {(transaksi.from ?? 1) + index}
+                                                    {(transaksi.from ?? 1) +
+                                                        index}
                                                 </td>
                                                 <td className="px-5 py-4 font-semibold text-gray-900">
                                                     {item.kode_transaksi ?? '-'}
@@ -427,17 +444,25 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                                 <td className="px-5 py-4 text-gray-600">
                                                     {item.metode_pembayaran}
                                                 </td>
-                                                <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-800">
-                                                    {formatRupiah(item.jumlah_pembayaran)}
+                                                <td className="px-5 py-4 font-semibold whitespace-nowrap text-gray-800">
+                                                    {formatRupiah(
+                                                        item.jumlah_pembayaran,
+                                                    )}
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <span
-                                                        className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
-                                                            styleStatusPembayaran[item.status_pembayaran] ??
+                                                        className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset ${
+                                                            styleStatusPembayaran[
+                                                                item
+                                                                    .status_pembayaran
+                                                            ] ??
                                                             'bg-gray-100 text-gray-700 ring-gray-500/20'
                                                         }`}
                                                     >
-                                                        {statusPembayaran[item.status_pembayaran] ??
+                                                        {statusPembayaran[
+                                                            item
+                                                                .status_pembayaran
+                                                        ] ??
                                                             item.status_pembayaran}
                                                     </span>
                                                 </td>
@@ -445,14 +470,21 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={7} className="px-5 py-14 text-center">
+                                            <td
+                                                colSpan={7}
+                                                className="px-5 py-14 text-center"
+                                            >
                                                 <div className="flex flex-col items-center">
-                                                    <CreditCard size={30} className="mb-3 text-gray-300" />
+                                                    <CreditCard
+                                                        size={30}
+                                                        className="mb-3 text-gray-300"
+                                                    />
                                                     <p className="font-medium text-gray-700">
                                                         Belum Ada Transaksi
                                                     </p>
                                                     <p className="mt-1 text-sm text-gray-500">
-                                                        Tidak ada transaksi pada periode ini.
+                                                        Tidak ada transaksi pada
+                                                        periode ini.
                                                     </p>
                                                 </div>
                                             </td>
@@ -464,7 +496,15 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
 
                         <div className="flex flex-col justify-between gap-3 border-t border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                             <p className="text-sm text-gray-500">
-                                Menampilkan <span className="font-semibold text-gray-700">{transaksi.from ?? 0}–{transaksi.to ?? 0}</span> dari <span className="font-semibold text-gray-700">{transaksi.total}</span> transaksi
+                                Menampilkan{' '}
+                                <span className="font-semibold text-gray-700">
+                                    {transaksi.from ?? 0}–{transaksi.to ?? 0}
+                                </span>{' '}
+                                dari{' '}
+                                <span className="font-semibold text-gray-700">
+                                    {transaksi.total}
+                                </span>{' '}
+                                transaksi
                             </p>
 
                             {transaksi.links.length > 3 && (
@@ -522,7 +562,9 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                     className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md"
                                 >
                                     <div className="mb-4 flex items-center justify-between gap-3">
-                                        <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.bg} ${item.color}`}>
+                                        <div
+                                            className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
+                                        >
                                             <Icon size={20} />
                                         </div>
                                         <span className="text-2xl font-bold text-gray-900">
@@ -541,7 +583,10 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                         <div className="border-b border-gray-100 px-5 py-5 sm:px-6">
                             <div className="flex items-center gap-2">
-                                <ShoppingBag size={18} className="text-red-600" />
+                                <ShoppingBag
+                                    size={18}
+                                    className="text-red-600"
+                                />
                                 <h3 className="font-semibold text-gray-900">
                                     Rincian Pesanan
                                 </h3>
@@ -553,10 +598,12 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
 
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[850px] text-left text-sm">
-                                <thead className="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <thead className="bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                                     <tr>
                                         <th className="px-5 py-4">No.</th>
-                                        <th className="px-5 py-4">Kode Pesanan</th>
+                                        <th className="px-5 py-4">
+                                            Kode Pesanan
+                                        </th>
                                         <th className="px-5 py-4">Pelanggan</th>
                                         <th className="px-5 py-4">Tanggal</th>
                                         <th className="px-5 py-4">Total</th>
@@ -579,20 +626,29 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                                 <td className="px-5 py-4 text-gray-700">
                                                     {item.nama_pelanggan}
                                                 </td>
-                                                <td className="whitespace-nowrap px-5 py-4 text-gray-600">
-                                                    {formatTanggal(item.tanggal_pesanan)}
+                                                <td className="px-5 py-4 whitespace-nowrap text-gray-600">
+                                                    {formatTanggal(
+                                                        item.tanggal_pesanan,
+                                                    )}
                                                 </td>
-                                                <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-800">
-                                                    {formatRupiah(item.total_harga)}
+                                                <td className="px-5 py-4 font-semibold whitespace-nowrap text-gray-800">
+                                                    {formatRupiah(
+                                                        item.total_harga,
+                                                    )}
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <span
-                                                        className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
-                                                            styleStatusPesanan[item.status_pesanan] ??
+                                                        className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset ${
+                                                            styleStatusPesanan[
+                                                                item
+                                                                    .status_pesanan
+                                                            ] ??
                                                             'bg-gray-100 text-gray-700 ring-gray-500/20'
                                                         }`}
                                                     >
-                                                        {statusPesanan[item.status_pesanan] ??
+                                                        {statusPesanan[
+                                                            item.status_pesanan
+                                                        ] ??
                                                             item.status_pesanan}
                                                     </span>
                                                 </td>
@@ -600,14 +656,21 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={6} className="px-5 py-14 text-center">
+                                            <td
+                                                colSpan={6}
+                                                className="px-5 py-14 text-center"
+                                            >
                                                 <div className="flex flex-col items-center">
-                                                    <ShoppingBag size={30} className="mb-3 text-gray-300" />
+                                                    <ShoppingBag
+                                                        size={30}
+                                                        className="mb-3 text-gray-300"
+                                                    />
                                                     <p className="font-medium text-gray-700">
                                                         Belum Ada Pesanan
                                                     </p>
                                                     <p className="mt-1 text-sm text-gray-500">
-                                                        Tidak ada pesanan pada periode ini.
+                                                        Tidak ada pesanan pada
+                                                        periode ini.
                                                     </p>
                                                 </div>
                                             </td>
@@ -619,7 +682,8 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
 
                         {daftarPesanan.length === 100 && (
                             <p className="border-t border-gray-100 px-5 py-3 text-xs text-gray-500">
-                                Menampilkan maksimal 100 pesanan terbaru pada periode ini.
+                                Menampilkan maksimal 100 pesanan terbaru pada
+                                periode ini.
                             </p>
                         )}
                     </div>

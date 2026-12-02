@@ -82,11 +82,7 @@ interface SectionTitleProps {
     description: string;
 }
 
-function SectionTitle({
-    icon: Icon,
-    title,
-    description,
-}: SectionTitleProps) {
+function SectionTitle({ icon: Icon, title, description }: SectionTitleProps) {
     return (
         <div className="mb-6 flex items-center gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600">
@@ -109,15 +105,12 @@ interface InfoItemProps {
 function InfoItem({ label, value, icon: Icon }: InfoItemProps) {
     return (
         <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+            <p className="text-xs font-medium tracking-wide text-gray-400 uppercase">
                 {label}
             </p>
             <div className="mt-2 flex items-start gap-2 text-sm font-medium text-gray-800">
                 {Icon && (
-                    <Icon
-                        size={16}
-                        className="mt-0.5 shrink-0 text-gray-400"
-                    />
+                    <Icon size={16} className="mt-0.5 shrink-0 text-gray-400" />
                 )}
                 <div className="min-w-0 break-words">{value}</div>
             </div>
@@ -198,7 +191,7 @@ export default function PembayaranShow({ pembayaran }: Props) {
                         </div>
 
                         <div>
-                            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                            <p className="mb-2 text-xs font-medium tracking-wide text-gray-400 uppercase">
                                 Status Pembayaran
                             </p>
                             <span
@@ -343,6 +336,4 @@ export default function PembayaranShow({ pembayaran }: Props) {
     );
 }
 
-PembayaranShow.layout = (page: ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+PembayaranShow.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

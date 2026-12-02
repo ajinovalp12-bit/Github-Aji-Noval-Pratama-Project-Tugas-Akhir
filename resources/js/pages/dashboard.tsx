@@ -1,6 +1,5 @@
 import { Head } from '@inertiajs/react';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import { dashboard } from '@/routes';
 import AdminLayout from '@/layouts/admin_layout';
 
 export default function Dashboard() {
@@ -27,6 +26,4 @@ export default function Dashboard() {
     );
 }
 
-Dashboard.layout = (page: React.ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+Dashboard.layout = (page: React.ReactNode) => <AdminLayout>{page}</AdminLayout>;

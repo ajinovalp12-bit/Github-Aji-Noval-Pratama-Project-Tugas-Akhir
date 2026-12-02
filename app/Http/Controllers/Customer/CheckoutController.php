@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Services\MidtransService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 class CheckoutController extends Controller
@@ -22,7 +25,7 @@ class CheckoutController extends Controller
         );
     }
 
-    public function index()
+    public function index(): InertiaResponse
     {
         $this->pastikanPelanggan();
 
@@ -30,7 +33,7 @@ class CheckoutController extends Controller
             ->where('id_pengguna', auth()->id())
             ->first();
 
-        abort_unless($keranjang, 404, 'Keranjang belum tersedia.');
+        abort_unless($keranjang !== null, 404, 'Keranjang belum tersedia.');
 
         abort_if(
             (bool) $keranjang->checkout_diproses,
@@ -85,8 +88,10 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function store(Request $request, MidtransService $midtrans)
-    {
+    public function store(
+        Request $request,
+        MidtransService $midtrans
+    ): Response|RedirectResponse {
         $this->pastikanPelanggan();
 
         $data = $request->validate([
@@ -102,7 +107,11 @@ class CheckoutController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            abort_unless($keranjang, 404, 'Keranjang tidak ditemukan.');
+            abort_unless(
+                $keranjang !== null,
+                404,
+                'Keranjang tidak ditemukan.'
+            );
 
             // Cegah checkout kedua dari keranjang yang sama.
             abort_if(
@@ -134,8 +143,8 @@ class CheckoutController extends Controller
             foreach ($items as $item) {
                 if (
                     $item->jumlah < 1
-                    || ($item->jenis_item === 'produk' && !$item->id_produk)
-                    || ($item->jenis_item === 'jasa' && !$item->id_jasa)
+                    || ($item->jenis_item === 'produk' && ! $item->id_produk)
+                    || ($item->jenis_item === 'jasa' && ! $item->id_jasa)
                 ) {
                     abort(422, 'Data item keranjang tidak valid.');
                 }
@@ -147,7 +156,7 @@ class CheckoutController extends Controller
                         ->first();
 
                     abort_unless(
-                        $produk && $produk->status === 'aktif',
+                        $produk !== null && $produk->status === 'aktif',
                         422,
                         'Ada produk yang sudah tidak tersedia.'
                     );
@@ -155,7 +164,7 @@ class CheckoutController extends Controller
                     abort_if(
                         $produk->stok < $item->jumlah,
                         422,
-                        'Stok ' . $produk->nama_produk . ' tidak mencukupi.'
+                        'Stok '.$produk->nama_produk.' tidak mencukupi.'
                     );
 
                     $nama = $produk->nama_produk;
@@ -175,7 +184,7 @@ class CheckoutController extends Controller
                         ->first();
 
                     abort_unless(
-                        $jasa && $jasa->status === 'aktif',
+                        $jasa !== null && $jasa->status === 'aktif',
                         422,
                         'Ada jasa yang sudah tidak tersedia.'
                     );
@@ -216,8 +225,8 @@ class CheckoutController extends Controller
 
             abort_if($total <= 0, 422, 'Total pesanan tidak valid.');
 
-            $kodePesanan = 'CIP-' . now()->format('YmdHis')
-                . '-' . strtoupper(Str::random(5));
+            $kodePesanan = 'CIP-'.now()->format('YmdHis')
+                .'-'.strtoupper(Str::random(5));
 
             $idPesanan = DB::table('pesanan')->insertGetId([
                 'id_pengguna' => auth()->id(),
@@ -280,14 +289,14 @@ class CheckoutController extends Controller
                     'gross_amount' => $hasil['total'],
                 ],
                 'page_expiry' => [
-    'unit' => 'hour',
-    'duration' => 24,
-],
+                    'unit' => 'hour',
+                    'duration' => 24,
+                ],
                 'expiry' => [
-    'start_time' => now()->format('Y-m-d H:i:s O'),
-    'unit' => 'minute',
-    'duration' => 1445,
-],
+                    'start_time' => now()->format('Y-m-d H:i:s O'),
+                    'unit' => 'minute',
+                    'duration' => 1445,
+                ],
                 'item_details' => $hasil['items'],
                 'customer_details' => [
                     'first_name' => $namaPelanggan,
@@ -311,69 +320,77 @@ class CheckoutController extends Controller
                 : 'https://app.sandbox.midtrans.com';
 
             $snapRedirectUrl = $domainMidtrans
-                . '/snap/v2/vtweb/'
-                . $snapToken;
+                .'/snap/v2/vtweb/'
+                .$snapToken;
 
             // Simpan token dengan urutan penguncian yang sama seperti webhook.
-DB::transaction(function () use (
-    $hasil,
-    $snapToken,
-    $snapRedirectUrl
-) {
-    $pembayaran = DB::table('pembayaran')
-        ->where('id_pembayaran', $hasil['id_pembayaran'])
-        ->lockForUpdate()
-        ->first();
+            DB::transaction(function () use (
+                $hasil,
+                $snapToken,
+                $snapRedirectUrl
+            ) {
+                $pembayaran = DB::table('pembayaran')
+                    ->where('id_pembayaran', $hasil['id_pembayaran'])
+                    ->lockForUpdate()
+                    ->first();
 
-    abort_unless($pembayaran, 404, 'Data pembayaran tidak ditemukan.');
+                abort_unless(
+                    $pembayaran !== null,
+                    404,
+                    'Data pembayaran tidak ditemukan.'
+                );
 
-    $pesanan = DB::table('pesanan')
-        ->where('id_pesanan', $hasil['id_pesanan'])
-        ->lockForUpdate()
-        ->first();
+                $pesanan = DB::table('pesanan')
+                    ->where('id_pesanan', $hasil['id_pesanan'])
+                    ->lockForUpdate()
+                    ->first();
 
-    abort_unless($pesanan, 404, 'Data pesanan tidak ditemukan.');
+                abort_unless(
+                    $pesanan !== null,
+                    404,
+                    'Data pesanan tidak ditemukan.'
+                );
 
-    DB::table('pembayaran')
-        ->where('id_pembayaran', $hasil['id_pembayaran'])
-        ->update([
-            'snap_token' => $snapToken,
-            'snap_redirect_url' => $snapRedirectUrl,
-            'updated_at' => now(),
-        ]);
+                DB::table('pembayaran')
+                    ->where('id_pembayaran', $hasil['id_pembayaran'])
+                    ->update([
+                        'snap_token' => $snapToken,
+                        'snap_redirect_url' => $snapRedirectUrl,
+                        'updated_at' => now(),
+                    ]);
 
-    $keranjang = DB::table('keranjang')
-        ->where('id_keranjang', $hasil['id_keranjang'])
-        ->lockForUpdate()
-        ->first();
+                $keranjang = DB::table('keranjang')
+                    ->where('id_keranjang', $hasil['id_keranjang'])
+                    ->lockForUpdate()
+                    ->first();
 
-    if (!$keranjang) {
-        return;
-    }
+                if (! $keranjang) {
+                    return;
+                }
 
-    $statusPembayaran = $pembayaran->status_pembayaran;
+                $statusPembayaran = $pembayaran->status_pembayaran;
 
-    // Pembayaran menunggu atau berhasil: keranjang boleh dikosongkan.
-    if (in_array($statusPembayaran, ['menunggu', 'berhasil'], true)) {
-        DB::table('detail_keranjang')
-            ->where('id_keranjang', $keranjang->id_keranjang)
-            ->delete();
-    }
+                // Pembayaran menunggu atau berhasil: keranjang boleh dikosongkan.
+                if (in_array($statusPembayaran, ['menunggu', 'berhasil'], true)) {
+                    DB::table('detail_keranjang')
+                        ->where('id_keranjang', $keranjang->id_keranjang)
+                        ->delete();
+                }
 
-    // Buka kembali keranjang hanya untuk status yang sudah dikenali.
-    if (in_array(
-        $statusPembayaran,
-        ['menunggu', 'berhasil', 'gagal', 'kedaluwarsa'],
-        true
-    )) {
-        DB::table('keranjang')
-            ->where('id_keranjang', $keranjang->id_keranjang)
-            ->update([
-                'checkout_diproses' => false,
-                'updated_at' => now(),
-            ]);
-    }
-});
+                // Buka kembali keranjang hanya untuk status yang sudah dikenali.
+                if (in_array(
+                    $statusPembayaran,
+                    ['menunggu', 'berhasil', 'gagal', 'kedaluwarsa'],
+                    true
+                )) {
+                    DB::table('keranjang')
+                        ->where('id_keranjang', $keranjang->id_keranjang)
+                        ->update([
+                            'checkout_diproses' => false,
+                            'updated_at' => now(),
+                        ]);
+                }
+            });
 
             return Inertia::location($snapRedirectUrl);
         } catch (Throwable $e) {
@@ -443,8 +460,7 @@ DB::transaction(function () use (
                     'Pesanan perlu pemeriksaan karena status Midtrans belum aman untuk dibatalkan.',
                     [
                         'kode_pesanan' => $hasil['kode_pesanan'],
-                        'status_midtrans' =>
-                            $statusMidtrans['transaction_status'] ?? 'tidak diketahui',
+                        'status_midtrans' => $statusMidtrans['transaction_status'] ?? 'tidak diketahui',
                     ]
                 );
             }
@@ -483,7 +499,7 @@ DB::transaction(function () use (
                 ->lockForUpdate()
                 ->first();
 
-            if (!$pesanan) {
+            if (! $pesanan) {
                 return;
             }
 

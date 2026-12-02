@@ -40,7 +40,10 @@ export default function AdminSidebar() {
     const { url } = usePage();
 
     return (
-        <Sidebar collapsible="icon" className="border-r border-gray-200 bg-white">
+        <Sidebar
+            collapsible="icon"
+            className="border-r border-gray-200 bg-white"
+        >
             <SidebarHeader className="flex min-h-20 justify-center border-b border-gray-200 px-3 py-4">
                 <Link
                     href="/admin/dashboard"
@@ -57,14 +60,15 @@ export default function AdminSidebar() {
 
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+                    <SidebarGroupLabel className="px-3 text-xs font-semibold tracking-wider text-gray-400 uppercase group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
                         Menu Utama
                     </SidebarGroupLabel>
 
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {menuItems.map((item) => {
-                                const isActive = url.split('?')[0] === item.href;
+                                const isActive =
+                                    url.split('?')[0] === item.href;
 
                                 return (
                                     <SidebarMenuItem key={item.href}>

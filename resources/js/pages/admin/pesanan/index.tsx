@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -7,7 +6,6 @@ import {
     Clock3,
     PackageCheck,
     CheckCircle2,
-    XCircle,
     Search,
     Eye,
     ShoppingBag,
@@ -72,36 +70,45 @@ export default function PesananIndex({ pesanan }: Props) {
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState('semua');
 
-    const stats = useMemo(() => [
-        {
-            label: 'Total Pesanan',
-            value: pesanan.length,
-            description: 'Seluruh pesanan pelanggan',
-            icon: ClipboardList,
-            iconStyle: 'bg-blue-50 text-blue-600',
-        },
-        {
-            label: 'Menunggu Pembayaran',
-            value: pesanan.filter((item) => item.status_pesanan === 'menunggu_pembayaran').length,
-            description: 'Menunggu konfirmasi pembayaran',
-            icon: Clock3,
-            iconStyle: 'bg-amber-50 text-amber-600',
-        },
-        {
-            label: 'Sedang Diproses',
-            value: pesanan.filter((item) => item.status_pesanan === 'diproses').length,
-            description: 'Pesanan dalam pengerjaan',
-            icon: PackageCheck,
-            iconStyle: 'bg-blue-50 text-blue-600',
-        },
-        {
-            label: 'Pesanan Selesai',
-            value: pesanan.filter((item) => item.status_pesanan === 'selesai').length,
-            description: 'Pesanan telah diselesaikan',
-            icon: CheckCircle2,
-            iconStyle: 'bg-green-50 text-green-600',
-        },
-    ], [pesanan]);
+    const stats = useMemo(
+        () => [
+            {
+                label: 'Total Pesanan',
+                value: pesanan.length,
+                description: 'Seluruh pesanan pelanggan',
+                icon: ClipboardList,
+                iconStyle: 'bg-blue-50 text-blue-600',
+            },
+            {
+                label: 'Menunggu Pembayaran',
+                value: pesanan.filter(
+                    (item) => item.status_pesanan === 'menunggu_pembayaran',
+                ).length,
+                description: 'Menunggu konfirmasi pembayaran',
+                icon: Clock3,
+                iconStyle: 'bg-amber-50 text-amber-600',
+            },
+            {
+                label: 'Sedang Diproses',
+                value: pesanan.filter(
+                    (item) => item.status_pesanan === 'diproses',
+                ).length,
+                description: 'Pesanan dalam pengerjaan',
+                icon: PackageCheck,
+                iconStyle: 'bg-blue-50 text-blue-600',
+            },
+            {
+                label: 'Pesanan Selesai',
+                value: pesanan.filter(
+                    (item) => item.status_pesanan === 'selesai',
+                ).length,
+                description: 'Pesanan telah diselesaikan',
+                icon: CheckCircle2,
+                iconStyle: 'bg-green-50 text-green-600',
+            },
+        ],
+        [pesanan],
+    );
 
     const filteredPesanan = useMemo(() => {
         const keyword = search.toLowerCase().trim();
@@ -135,7 +142,8 @@ export default function PesananIndex({ pesanan }: Props) {
                             Manajemen Pesanan
                         </h1>
                         <p className="mt-1 text-sm text-gray-500">
-                            Pantau dan kelola pesanan produk serta jasa pelanggan.
+                            Pantau dan kelola pesanan produk serta jasa
+                            pelanggan.
                         </p>
                     </div>
                 </div>
@@ -158,7 +166,9 @@ export default function PesananIndex({ pesanan }: Props) {
                                             {stat.value}
                                         </p>
                                     </div>
-                                    <div className={`rounded-xl p-3 ${stat.iconStyle}`}>
+                                    <div
+                                        className={`rounded-xl p-3 ${stat.iconStyle}`}
+                                    >
                                         <Icon size={21} />
                                     </div>
                                 </div>
@@ -178,7 +188,8 @@ export default function PesananIndex({ pesanan }: Props) {
                                     Daftar Pesanan
                                 </h2>
                                 <p className="mt-1 text-sm text-gray-500">
-                                    Menampilkan {filteredPesanan.length} dari {pesanan.length} pesanan.
+                                    Menampilkan {filteredPesanan.length} dari{' '}
+                                    {pesanan.length} pesanan.
                                 </p>
                             </div>
 
@@ -186,29 +197,36 @@ export default function PesananIndex({ pesanan }: Props) {
                                 <div className="relative sm:w-80">
                                     <Search
                                         size={18}
-                                        className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                                     />
                                     <input
                                         type="text"
                                         value={search}
-                                        onChange={(e) => setSearch(e.target.value)}
+                                        onChange={(e) =>
+                                            setSearch(e.target.value)
+                                        }
                                         placeholder="Cari kode atau pelanggan..."
-                                        className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm text-gray-700 transition outline-none placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
                                     />
                                 </div>
 
                                 <div className="relative sm:w-56">
                                     <Filter
                                         size={16}
-                                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                                     />
                                     <select
                                         value={statusFilter}
-                                        onChange={(e) => setStatusFilter(e.target.value)}
-                                        className="w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pl-9 pr-4 text-sm text-gray-700 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                                        onChange={(e) =>
+                                            setStatusFilter(e.target.value)
+                                        }
+                                        className="w-full appearance-none rounded-xl border border-gray-200 bg-white py-2.5 pr-4 pl-9 text-sm text-gray-700 transition outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
                                     >
                                         {statusOptions.map((option) => (
-                                            <option key={option.value} value={option.value}>
+                                            <option
+                                                key={option.value}
+                                                value={option.value}
+                                            >
                                                 {option.label}
                                             </option>
                                         ))}
@@ -220,15 +238,29 @@ export default function PesananIndex({ pesanan }: Props) {
 
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[1050px] text-left text-sm">
-                            <thead className="bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
+                            <thead className="bg-gray-50/80 text-xs tracking-wide text-gray-500 uppercase">
                                 <tr>
-                                    <th className="px-5 py-4 font-semibold">No.</th>
-                                    <th className="px-5 py-4 font-semibold">Kode Pesanan</th>
-                                    <th className="px-5 py-4 font-semibold">Pelanggan</th>
-                                    <th className="px-5 py-4 font-semibold">Tanggal</th>
-                                    <th className="px-5 py-4 font-semibold">Total</th>
-                                    <th className="px-5 py-4 font-semibold">Status</th>
-                                    <th className="px-5 py-4 text-center font-semibold">Aksi</th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        No.
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Kode Pesanan
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Pelanggan
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Tanggal
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Total
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Status
+                                    </th>
+                                    <th className="px-5 py-4 text-center font-semibold">
+                                        Aksi
+                                    </th>
                                 </tr>
                             </thead>
 
@@ -262,23 +294,32 @@ export default function PesananIndex({ pesanan }: Props) {
                                             </td>
 
                                             <td className="px-5 py-4 whitespace-nowrap text-gray-600">
-                                                {formatTanggal(item.tanggal_pesanan)}
+                                                {formatTanggal(
+                                                    item.tanggal_pesanan,
+                                                )}
                                             </td>
 
-                                            <td className="px-5 py-4 whitespace-nowrap font-semibold text-gray-800">
-                                                {formatRupiah(Number(item.total_harga))}
+                                            <td className="px-5 py-4 font-semibold whitespace-nowrap text-gray-800">
+                                                {formatRupiah(
+                                                    Number(item.total_harga),
+                                                )}
                                             </td>
 
                                             <td className="px-5 py-4">
                                                 <span
-                                                    className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
-                                                        statusStyle[item.status_pesanan] ??
+                                                    className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset ${
+                                                        statusStyle[
+                                                            item.status_pesanan
+                                                        ] ??
                                                         'bg-gray-100 text-gray-700 ring-gray-200'
                                                     }`}
                                                 >
-                                                    <span className="mr-1.5">●</span>
-                                                    {statusLabel[item.status_pesanan] ??
-                                                        item.status_pesanan}
+                                                    <span className="mr-1.5">
+                                                        ●
+                                                    </span>
+                                                    {statusLabel[
+                                                        item.status_pesanan
+                                                    ] ?? item.status_pesanan}
                                                 </span>
                                             </td>
 
@@ -301,13 +342,17 @@ export default function PesananIndex({ pesanan }: Props) {
                                         >
                                             <div className="flex flex-col items-center">
                                                 <div className="mb-3 rounded-full bg-gray-100 p-4">
-                                                    <ClipboardList size={25} className="text-gray-400" />
+                                                    <ClipboardList
+                                                        size={25}
+                                                        className="text-gray-400"
+                                                    />
                                                 </div>
                                                 <p className="font-medium text-gray-700">
                                                     Pesanan tidak ditemukan
                                                 </p>
                                                 <p className="mt-1 text-sm text-gray-400">
-                                                    Coba ubah kata kunci atau filter status.
+                                                    Coba ubah kata kunci atau
+                                                    filter status.
                                                 </p>
                                             </div>
                                         </td>

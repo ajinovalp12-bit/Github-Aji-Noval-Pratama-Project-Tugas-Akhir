@@ -9,23 +9,21 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    
-public function up(): void
-{
-    Schema::table('pembayaran', function (Blueprint $table) {
-        $table->string('snap_token')->nullable();
-        $table->text('snap_redirect_url')->nullable();
-    });
-}
+    public function up(): void
+    {
+        Schema::table('pembayaran', function (Blueprint $table) {
+            $table->string('snap_token')->nullable();
+            $table->text('snap_redirect_url')->nullable();
+        });
+    }
 
-public function down(): void
-{
-    Schema::table('pembayaran', function (Blueprint $table) {
-        $table->dropColumn([
-            'snap_token',
-            'snap_redirect_url',
-        ]);
-    });
-}
-
+    public function down(): void
+    {
+        Schema::table('pembayaran', function (Blueprint $table) {
+            $table->dropColumn([
+                'snap_token',
+                'snap_redirect_url',
+            ]);
+        });
+    }
 };

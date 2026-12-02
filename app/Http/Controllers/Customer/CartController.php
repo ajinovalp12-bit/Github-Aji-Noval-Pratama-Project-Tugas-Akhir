@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Inertia\Response;
+use stdClass;
 
 class CartController extends Controller
 {
@@ -21,7 +24,7 @@ class CartController extends Controller
      * Ambil atau buat keranjang sekaligus menguncinya.
      * Harus dipanggil di dalam DB::transaction().
      */
-    private function ambilAtauBuatKeranjangTerkunci()
+    private function ambilAtauBuatKeranjangTerkunci(): stdClass
     {
         $waktu = now();
 
@@ -37,12 +40,16 @@ class CartController extends Controller
             ->lockForUpdate()
             ->first();
 
-        abort_unless($keranjang, 500, 'Gagal mengakses keranjang.');
+        abort_unless(
+            $keranjang !== null,
+            500,
+            'Gagal mengakses keranjang.'
+        );
 
         return $keranjang;
     }
 
-    private function pastikanKeranjangBisaDiubah($keranjang): void
+    private function pastikanKeranjangBisaDiubah(stdClass $keranjang): void
     {
         abort_if(
             (bool) $keranjang->checkout_diproses,
@@ -51,14 +58,14 @@ class CartController extends Controller
         );
     }
 
-    private function keranjangPelanggan()
+    private function keranjangPelanggan(): ?stdClass
     {
         return DB::table('keranjang')
             ->where('id_pengguna', auth()->id())
             ->first();
     }
 
-    public function index()
+    public function index(): Response
     {
         $this->pastikanPelanggan();
 
@@ -99,7 +106,7 @@ class CartController extends Controller
                         : $item->gambar_jasa;
 
                     $item->gambar_url = $gambar
-                        ? asset('storage/' . $gambar)
+                        ? asset('storage/'.$gambar)
                         : null;
 
                     $item->subtotal = $item->harga * $item->jumlah;
@@ -122,7 +129,7 @@ class CartController extends Controller
         ]);
     }
 
-    public function tambahProduk(Request $request, $id)
+    public function tambahProduk(Request $request, int $id): RedirectResponse
     {
         $this->pastikanPelanggan();
 
@@ -141,7 +148,7 @@ class CartController extends Controller
                 ->first();
 
             abort_unless(
-                $produk && $produk->status === 'aktif',
+                $produk !== null && $produk->status === 'aktif',
                 404,
                 'Produk tidak ditemukan atau tidak tersedia.'
             );
@@ -187,7 +194,7 @@ class CartController extends Controller
             ->with('success', 'Produk berhasil ditambahkan ke keranjang.');
     }
 
-    public function tambahJasa(Request $request, $id)
+    public function tambahJasa(Request $request, int $id): RedirectResponse
     {
         $this->pastikanPelanggan();
 
@@ -206,7 +213,7 @@ class CartController extends Controller
                 ->first();
 
             abort_unless(
-                $jasa && $jasa->status === 'aktif',
+                $jasa !== null && $jasa->status === 'aktif',
                 404,
                 'Jasa tidak ditemukan atau tidak tersedia.'
             );
@@ -244,7 +251,7 @@ class CartController extends Controller
             ->with('success', 'Jasa berhasil ditambahkan ke keranjang.');
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $this->pastikanPelanggan();
 
@@ -258,7 +265,11 @@ class CartController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            abort_unless($keranjang, 404, 'Keranjang tidak ditemukan.');
+            abort_unless(
+                $keranjang !== null,
+                404,
+                'Keranjang tidak ditemukan.'
+            );
 
             $this->pastikanKeranjangBisaDiubah($keranjang);
 
@@ -268,7 +279,11 @@ class CartController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            abort_unless($item, 404, 'Item keranjang tidak ditemukan.');
+            abort_unless(
+                $item !== null,
+                404,
+                'Item keranjang tidak ditemukan.'
+            );
 
             if ($item->jenis_item === 'produk') {
                 $produk = DB::table('produk')
@@ -277,7 +292,7 @@ class CartController extends Controller
                     ->first();
 
                 abort_unless(
-                    $produk && $produk->status === 'aktif',
+                    $produk !== null && $produk->status === 'aktif',
                     422,
                     'Produk sudah tidak tersedia.'
                 );
@@ -296,7 +311,7 @@ class CartController extends Controller
                     ->first();
 
                 abort_unless(
-                    $jasa && $jasa->status === 'aktif',
+                    $jasa !== null && $jasa->status === 'aktif',
                     422,
                     'Jasa sudah tidak tersedia.'
                 );
@@ -316,7 +331,7 @@ class CartController extends Controller
         return back()->with('success', 'Jumlah item berhasil diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         $this->pastikanPelanggan();
 
@@ -326,7 +341,11 @@ class CartController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            abort_unless($keranjang, 404, 'Keranjang tidak ditemukan.');
+            abort_unless(
+                $keranjang !== null,
+                404,
+                'Keranjang tidak ditemukan.'
+            );
 
             $this->pastikanKeranjangBisaDiubah($keranjang);
 

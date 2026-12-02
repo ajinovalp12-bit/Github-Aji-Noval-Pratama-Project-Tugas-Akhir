@@ -1,4 +1,3 @@
-
 import { Head, router, useForm } from '@inertiajs/react';
 import { FormEvent, useMemo, useState } from 'react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -37,22 +36,14 @@ function KategoriIndex({ kategori }: Props) {
     const [showForm, setShowForm] = useState(false);
     const [search, setSearch] = useState('');
 
-    const {
-        data,
-        setData,
-        post,
-        put,
-        processing,
-        errors,
-        reset,
-    } = useForm({
+    const { data, setData, post, put, processing, errors, reset } = useForm({
         nama_kategori: '',
         deskripsi: '',
     });
 
     const filteredKategori = useMemo(() => {
         return kategori.filter((item) =>
-            item.nama_kategori.toLowerCase().includes(search.toLowerCase())
+            item.nama_kategori.toLowerCase().includes(search.toLowerCase()),
         );
     }, [kategori, search]);
 
@@ -93,7 +84,7 @@ function KategoriIndex({ kategori }: Props) {
 
     function hapusKategori(item: Kategori) {
         const yakin = window.confirm(
-            `Apakah kamu yakin ingin menghapus kategori "${item.nama_kategori}"?`
+            `Apakah kamu yakin ingin menghapus kategori "${item.nama_kategori}"?`,
         );
 
         if (yakin) {
@@ -111,7 +102,7 @@ function KategoriIndex({ kategori }: Props) {
                     <div>
                         <div className="mb-2 flex items-center gap-2">
                             <span className="h-1.5 w-7 rounded-full bg-red-600" />
-                            <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                            <span className="text-xs font-bold tracking-[0.18em] text-red-600 uppercase">
                                 Manajemen Produk
                             </span>
                         </div>
@@ -121,7 +112,8 @@ function KategoriIndex({ kategori }: Props) {
                         </h2>
 
                         <p className="mt-2 text-sm text-gray-500">
-                            Kelola dan atur kategori produk CV Cahaya Indo Proteksi.
+                            Kelola dan atur kategori produk CV Cahaya Indo
+                            Proteksi.
                         </p>
                     </div>
 
@@ -160,7 +152,9 @@ function KategoriIndex({ kategori }: Props) {
                                 Hasil Pencarian
                             </p>
                             <h3 className="mt-1 text-2xl font-bold text-gray-900">
-                                {filteredKategori.length.toLocaleString('id-ID')}
+                                {filteredKategori.length.toLocaleString(
+                                    'id-ID',
+                                )}
                             </h3>
                         </div>
                     </div>
@@ -172,7 +166,9 @@ function KategoriIndex({ kategori }: Props) {
                         <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
                             <div>
                                 <h3 className="font-bold text-gray-900">
-                                    {editing ? 'Edit Kategori' : 'Tambah Kategori Baru'}
+                                    {editing
+                                        ? 'Edit Kategori'
+                                        : 'Tambah Kategori Baru'}
                                 </h3>
                                 <p className="mt-1 text-xs text-gray-500">
                                     Lengkapi informasi kategori produk.
@@ -190,7 +186,10 @@ function KategoriIndex({ kategori }: Props) {
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
+                        <form
+                            onSubmit={handleSubmit}
+                            className="space-y-5 p-5 sm:p-6"
+                        >
                             <div>
                                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                                     Nama Kategori
@@ -202,7 +201,7 @@ function KategoriIndex({ kategori }: Props) {
                                         setData('nama_kategori', e.target.value)
                                     }
                                     placeholder="Contoh: APAR"
-                                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
+                                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
                                 />
                                 {errors.nama_kategori && (
                                     <p className="mt-2 text-sm text-red-600">
@@ -222,7 +221,7 @@ function KategoriIndex({ kategori }: Props) {
                                     }
                                     rows={3}
                                     placeholder="Masukkan deskripsi kategori..."
-                                    className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
+                                    className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
                                 />
                                 {errors.deskripsi && (
                                     <p className="mt-2 text-sm text-red-600">
@@ -250,8 +249,8 @@ function KategoriIndex({ kategori }: Props) {
                                     {processing
                                         ? 'Menyimpan...'
                                         : editing
-                                            ? 'Simpan Perubahan'
-                                            : 'Simpan Kategori'}
+                                          ? 'Simpan Perubahan'
+                                          : 'Simpan Kategori'}
                                 </button>
                             </div>
                         </form>
@@ -266,21 +265,22 @@ function KategoriIndex({ kategori }: Props) {
                                 Daftar Kategori
                             </h3>
                             <p className="mt-1 text-sm text-gray-500">
-                                Menampilkan {filteredKategori.length} dari {kategori.length} kategori.
+                                Menampilkan {filteredKategori.length} dari{' '}
+                                {kategori.length} kategori.
                             </p>
                         </div>
 
                         <div className="relative w-full sm:max-w-xs">
                             <Search
                                 size={18}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                             />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari nama kategori..."
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pr-4 pl-10 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10"
                             />
                         </div>
                     </div>
@@ -289,16 +289,16 @@ function KategoriIndex({ kategori }: Props) {
                         <Table>
                             <TableHeader>
                                 <TableRow className="bg-gray-50/80 hover:bg-gray-50/80">
-                                    <TableHead className="w-16 px-5 text-xs font-bold uppercase tracking-wider text-gray-500">
+                                    <TableHead className="w-16 px-5 text-xs font-bold tracking-wider text-gray-500 uppercase">
                                         No.
                                     </TableHead>
-                                    <TableHead className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                                    <TableHead className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                                         Nama Kategori
                                     </TableHead>
-                                    <TableHead className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                                    <TableHead className="text-xs font-bold tracking-wider text-gray-500 uppercase">
                                         Deskripsi
                                     </TableHead>
-                                    <TableHead className="px-5 text-right text-xs font-bold uppercase tracking-wider text-gray-500">
+                                    <TableHead className="px-5 text-right text-xs font-bold tracking-wider text-gray-500 uppercase">
                                         Aksi
                                     </TableHead>
                                 </TableRow>
@@ -334,7 +334,9 @@ function KategoriIndex({ kategori }: Props) {
                                                 <div className="flex justify-end gap-2">
                                                     <button
                                                         type="button"
-                                                        onClick={() => bukaEdit(item)}
+                                                        onClick={() =>
+                                                            bukaEdit(item)
+                                                        }
                                                         aria-label={`Edit ${item.nama_kategori}`}
                                                         className="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
                                                     >
@@ -344,7 +346,9 @@ function KategoriIndex({ kategori }: Props) {
 
                                                     <button
                                                         type="button"
-                                                        onClick={() => hapusKategori(item)}
+                                                        onClick={() =>
+                                                            hapusKategori(item)
+                                                        }
                                                         aria-label={`Hapus ${item.nama_kategori}`}
                                                         className="inline-flex items-center gap-1.5 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
                                                     >

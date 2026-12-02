@@ -6,11 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class KatalogController extends Controller
 {
     // KATALOG PRODUK
-    public function indexProduk(Request $request)
+    public function indexProduk(Request $request): Response
     {
         $search = $request->input('search');
         $kategori = $request->input('kategori');
@@ -36,7 +37,7 @@ class KatalogController extends Controller
             );
 
         if ($search) {
-            $query->where('produk.nama_produk', 'like', '%' . $search . '%');
+            $query->where('produk.nama_produk', 'like', '%'.$search.'%');
         }
 
         if ($kategori) {
@@ -49,7 +50,7 @@ class KatalogController extends Controller
             ->withQueryString()
             ->through(function ($item) {
                 $item->gambar_url = $item->gambar
-                    ? asset('storage/' . $item->gambar)
+                    ? asset('storage/'.$item->gambar)
                     : null;
 
                 return $item;
@@ -70,7 +71,7 @@ class KatalogController extends Controller
     }
 
     // DETAIL PRODUK
-    public function showProduk($id)
+    public function showProduk(int $id): Response
     {
         $produk = DB::table('produk')
             ->leftJoin(
@@ -93,10 +94,10 @@ class KatalogController extends Controller
             )
             ->first();
 
-        abort_if(!$produk, 404);
+        abort_if(! $produk, 404);
 
         $produk->gambar_url = $produk->gambar
-            ? asset('storage/' . $produk->gambar)
+            ? asset('storage/'.$produk->gambar)
             : null;
 
         return Inertia::render('customer/produk/show', [
@@ -105,7 +106,7 @@ class KatalogController extends Controller
     }
 
     // KATALOG JASA
-    public function indexJasa(Request $request)
+    public function indexJasa(Request $request): Response
     {
         $search = $request->input('search');
 
@@ -121,7 +122,7 @@ class KatalogController extends Controller
             );
 
         if ($search) {
-            $query->where('nama_jasa', 'like', '%' . $search . '%');
+            $query->where('nama_jasa', 'like', '%'.$search.'%');
         }
 
         $jasa = $query
@@ -130,7 +131,7 @@ class KatalogController extends Controller
             ->withQueryString()
             ->through(function ($item) {
                 $item->gambar_url = $item->gambar
-                    ? asset('storage/' . $item->gambar)
+                    ? asset('storage/'.$item->gambar)
                     : null;
 
                 return $item;
@@ -145,7 +146,7 @@ class KatalogController extends Controller
     }
 
     // DETAIL JASA
-    public function showJasa($id)
+    public function showJasa(int $id): Response
     {
         $jasa = DB::table('jasa')
             ->where('id_jasa', $id)
@@ -160,10 +161,10 @@ class KatalogController extends Controller
             )
             ->first();
 
-        abort_if(!$jasa, 404);
+        abort_if(! $jasa, 404);
 
         $jasa->gambar_url = $jasa->gambar
-            ? asset('storage/' . $jasa->gambar)
+            ? asset('storage/'.$jasa->gambar)
             : null;
 
         return Inertia::render('customer/jasa/show', [

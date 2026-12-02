@@ -1,4 +1,3 @@
-
 import AdminLayout from '@/layouts/admin_layout';
 import { Head, useForm } from '@inertiajs/react';
 import { useState, type ReactNode, type FormEvent } from 'react';
@@ -64,7 +63,8 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
 
     const labelClass = 'mb-2 block text-sm font-semibold text-gray-700';
 
-    const errorClass = 'mt-2 flex items-center gap-1 text-xs font-medium text-red-600';
+    const errorClass =
+        'mt-2 flex items-center gap-1 text-xs font-medium text-red-600';
 
     const buttonClass =
         'inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60';
@@ -116,11 +116,7 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
     );
 
     const FieldError = ({ message }: { message?: string }) =>
-        message ? (
-            <p className={errorClass}>
-                {message}
-            </p>
-        ) : null;
+        message ? <p className={errorClass}>{message}</p> : null;
 
     const PasswordInput = ({
         label,
@@ -152,8 +148,10 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                 <button
                     type="button"
                     onClick={onToggle}
-                    aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+                    aria-label={
+                        visible ? 'Sembunyikan password' : 'Tampilkan password'
+                    }
+                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
                 >
                     {visible ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -169,7 +167,7 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
             <div className="mx-auto w-full max-w-7xl space-y-7">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-600">
+                        <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-red-600 uppercase">
                             <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
                             Administrasi
                         </div>
@@ -177,7 +175,8 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                             Pengaturan
                         </h1>
                         <p className="mt-2 text-sm text-gray-500">
-                            Kelola profil admin, keamanan akun, dan informasi perusahaan.
+                            Kelola profil admin, keamanan akun, dan informasi
+                            perusahaan.
                         </p>
                     </div>
                     <div className="flex items-center gap-2 self-start rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-600 shadow-sm">
@@ -208,29 +207,39 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                     className={inputClass}
                                     value={profileForm.data.name}
                                     onChange={(e) =>
-                                        profileForm.setData('name', e.target.value)
+                                        profileForm.setData(
+                                            'name',
+                                            e.target.value,
+                                        )
                                     }
                                 />
                                 <FieldError message={profileForm.errors.name} />
                             </div>
 
                             <div>
-                                <label className={labelClass}>Email Admin</label>
+                                <label className={labelClass}>
+                                    Email Admin
+                                </label>
                                 <div className="relative">
                                     <Mail
                                         size={17}
-                                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
                                     />
                                     <input
                                         type="email"
                                         className={`${inputClass} pl-11`}
                                         value={profileForm.data.email}
                                         onChange={(e) =>
-                                            profileForm.setData('email', e.target.value)
+                                            profileForm.setData(
+                                                'email',
+                                                e.target.value,
+                                            )
                                         }
                                     />
                                 </div>
-                                <FieldError message={profileForm.errors.email} />
+                                <FieldError
+                                    message={profileForm.errors.email}
+                                />
                             </div>
 
                             <div className="flex justify-end border-t border-gray-100 pt-5">
@@ -266,7 +275,10 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                 label="Password Lama"
                                 value={passwordForm.data.current_password}
                                 onChange={(value) =>
-                                    passwordForm.setData('current_password', value)
+                                    passwordForm.setData(
+                                        'current_password',
+                                        value,
+                                    )
                                 }
                                 visible={showCurrentPassword}
                                 onToggle={() =>
@@ -283,7 +295,9 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                     passwordForm.setData('password', value)
                                 }
                                 visible={showNewPassword}
-                                onToggle={() => setShowNewPassword(!showNewPassword)}
+                                onToggle={() =>
+                                    setShowNewPassword(!showNewPassword)
+                                }
                                 autoComplete="new-password"
                                 error={passwordForm.errors.password}
                             />
@@ -336,7 +350,9 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                     <form onSubmit={submitPerusahaan} className="space-y-5">
                         <div className="grid gap-5 md:grid-cols-2">
                             <div className="md:col-span-2">
-                                <label className={labelClass}>Nama Perusahaan</label>
+                                <label className={labelClass}>
+                                    Nama Perusahaan
+                                </label>
                                 <input
                                     type="text"
                                     className={inputClass}
@@ -349,16 +365,20 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                     }
                                 />
                                 <FieldError
-                                    message={perusahaanForm.errors.nama_perusahaan}
+                                    message={
+                                        perusahaanForm.errors.nama_perusahaan
+                                    }
                                 />
                             </div>
 
                             <div className="md:col-span-2">
-                                <label className={labelClass}>Alamat Perusahaan</label>
+                                <label className={labelClass}>
+                                    Alamat Perusahaan
+                                </label>
                                 <div className="relative">
                                     <MapPin
                                         size={17}
-                                        className="absolute left-4 top-4 text-gray-400"
+                                        className="absolute top-4 left-4 text-gray-400"
                                     />
                                     <textarea
                                         rows={3}
@@ -372,20 +392,26 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                         }
                                     />
                                 </div>
-                                <FieldError message={perusahaanForm.errors.alamat} />
+                                <FieldError
+                                    message={perusahaanForm.errors.alamat}
+                                />
                             </div>
 
                             <div>
-                                <label className={labelClass}>Nomor Telepon</label>
+                                <label className={labelClass}>
+                                    Nomor Telepon
+                                </label>
                                 <div className="relative">
                                     <Phone
                                         size={17}
-                                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
                                     />
                                     <input
                                         type="text"
                                         className={`${inputClass} pl-11`}
-                                        value={perusahaanForm.data.nomor_telepon}
+                                        value={
+                                            perusahaanForm.data.nomor_telepon
+                                        }
                                         onChange={(e) =>
                                             perusahaanForm.setData(
                                                 'nomor_telepon',
@@ -395,16 +421,20 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                     />
                                 </div>
                                 <FieldError
-                                    message={perusahaanForm.errors.nomor_telepon}
+                                    message={
+                                        perusahaanForm.errors.nomor_telepon
+                                    }
                                 />
                             </div>
 
                             <div>
-                                <label className={labelClass}>Email Perusahaan</label>
+                                <label className={labelClass}>
+                                    Email Perusahaan
+                                </label>
                                 <div className="relative">
                                     <Mail
                                         size={17}
-                                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                        className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
                                     />
                                     <input
                                         type="email"
@@ -418,7 +448,9 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                         }
                                     />
                                 </div>
-                                <FieldError message={perusahaanForm.errors.email} />
+                                <FieldError
+                                    message={perusahaanForm.errors.email}
+                                />
                             </div>
 
                             <div className="md:col-span-2">
@@ -428,7 +460,7 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                                 <div className="relative">
                                     <FileText
                                         size={17}
-                                        className="absolute left-4 top-4 text-gray-400"
+                                        className="absolute top-4 left-4 text-gray-400"
                                     />
                                     <textarea
                                         rows={4}
@@ -468,8 +500,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
     );
 }
 
-PengaturanIndex.layout = (page: ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+PengaturanIndex.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
 
 export default PengaturanIndex;

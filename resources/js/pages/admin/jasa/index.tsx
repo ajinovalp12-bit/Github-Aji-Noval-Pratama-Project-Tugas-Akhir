@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -59,13 +58,17 @@ function JasaIndex({ jasa }: Props) {
     const [filterStatus, setFilterStatus] = useState('semua');
 
     const totalAktif = jasa.filter((item) => item.status === 'aktif').length;
-    const totalNonaktif = jasa.filter((item) => item.status === 'nonaktif').length;
+    const totalNonaktif = jasa.filter(
+        (item) => item.status === 'nonaktif',
+    ).length;
 
     const filteredJasa = useMemo(() => {
         const kataKunci = search.toLowerCase().trim();
 
         return jasa.filter((item) => {
-            const cocokSearch = item.nama_jasa.toLowerCase().includes(kataKunci);
+            const cocokSearch = item.nama_jasa
+                .toLowerCase()
+                .includes(kataKunci);
             const cocokStatus =
                 filterStatus === 'semua' || item.status === filterStatus;
 
@@ -140,20 +143,16 @@ function JasaIndex({ jasa }: Props) {
             data.append('_method', 'put');
         }
 
-        router.post(
-            isEdit ? `/admin/jasa/${editId}` : '/admin/jasa',
-            data,
-            {
-                forceFormData: true,
-                onError: (validationErrors) => {
-                    setErrors(validationErrors as Record<string, string>);
-                },
-                onSuccess: () => {
-                    tutupForm();
-                },
-                onFinish: () => setProcessing(false),
+        router.post(isEdit ? `/admin/jasa/${editId}` : '/admin/jasa', data, {
+            forceFormData: true,
+            onError: (validationErrors) => {
+                setErrors(validationErrors as Record<string, string>);
             },
-        );
+            onSuccess: () => {
+                tutupForm();
+            },
+            onFinish: () => setProcessing(false),
+        });
     }
 
     function handleDelete(item: Jasa) {
@@ -247,7 +246,9 @@ function JasaIndex({ jasa }: Props) {
                                         </p>
                                     </div>
 
-                                    <div className={`rounded-xl p-3 ${item.warna}`}>
+                                    <div
+                                        className={`rounded-xl p-3 ${item.warna}`}
+                                    >
                                         <Icon size={21} />
                                     </div>
                                 </div>
@@ -266,10 +267,13 @@ function JasaIndex({ jasa }: Props) {
                         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
                             <div>
                                 <h3 className="text-lg font-bold text-gray-900">
-                                    {editId !== null ? 'Edit Jasa' : 'Tambah Jasa Baru'}
+                                    {editId !== null
+                                        ? 'Edit Jasa'
+                                        : 'Tambah Jasa Baru'}
                                 </h3>
                                 <p className="mt-1 text-sm text-gray-500">
-                                    Lengkapi informasi layanan jasa di bawah ini.
+                                    Lengkapi informasi layanan jasa di bawah
+                                    ini.
                                 </p>
                             </div>
 
@@ -288,18 +292,22 @@ function JasaIndex({ jasa }: Props) {
                             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Nama Jasa <span className="text-red-600">*</span>
+                                        Nama Jasa{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
 
                                     <input
                                         type="text"
                                         value={form.nama_jasa}
                                         onChange={(e) =>
-                                            setForm({ ...form, nama_jasa: e.target.value })
+                                            setForm({
+                                                ...form,
+                                                nama_jasa: e.target.value,
+                                            })
                                         }
                                         placeholder="Contoh: Refill APAR"
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
 
                                     {errors.nama_jasa && (
@@ -311,7 +319,8 @@ function JasaIndex({ jasa }: Props) {
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Harga (Rp) <span className="text-red-600">*</span>
+                                        Harga (Rp){' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
 
                                     <input
@@ -319,11 +328,14 @@ function JasaIndex({ jasa }: Props) {
                                         min="0"
                                         value={form.harga}
                                         onChange={(e) =>
-                                            setForm({ ...form, harga: e.target.value })
+                                            setForm({
+                                                ...form,
+                                                harga: e.target.value,
+                                            })
                                         }
                                         placeholder="Contoh: 150000"
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
 
                                     {errors.harga && (
@@ -342,10 +354,13 @@ function JasaIndex({ jasa }: Props) {
                                         type="text"
                                         value={form.satuan}
                                         onChange={(e) =>
-                                            setForm({ ...form, satuan: e.target.value })
+                                            setForm({
+                                                ...form,
+                                                satuan: e.target.value,
+                                            })
                                         }
                                         placeholder="Contoh: Per tabung"
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
 
                                     {errors.satuan && (
@@ -357,18 +372,24 @@ function JasaIndex({ jasa }: Props) {
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Status Jasa <span className="text-red-600">*</span>
+                                        Status Jasa{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
 
                                     <select
                                         value={form.status}
                                         onChange={(e) =>
-                                            setForm({ ...form, status: e.target.value })
+                                            setForm({
+                                                ...form,
+                                                status: e.target.value,
+                                            })
                                         }
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     >
                                         <option value="aktif">Aktif</option>
-                                        <option value="nonaktif">Nonaktif</option>
+                                        <option value="nonaktif">
+                                            Nonaktif
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -381,11 +402,14 @@ function JasaIndex({ jasa }: Props) {
                                 <textarea
                                     value={form.deskripsi}
                                     onChange={(e) =>
-                                        setForm({ ...form, deskripsi: e.target.value })
+                                        setForm({
+                                            ...form,
+                                            deskripsi: e.target.value,
+                                        })
                                     }
                                     rows={4}
                                     placeholder="Tuliskan informasi atau detail layanan jasa..."
-                                    className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                    className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                 />
 
                                 {errors.deskripsi && (
@@ -426,15 +450,16 @@ function JasaIndex({ jasa }: Props) {
                                                 accept="image/jpeg,image/png,image/webp"
                                                 onChange={(e) =>
                                                     handlePilihGambar(
-                                                        e.target.files?.[0] ?? null,
+                                                        e.target.files?.[0] ??
+                                                            null,
                                                     )
                                                 }
                                                 className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-lg file:border-0 file:bg-red-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-red-700 hover:file:bg-red-100"
                                             />
 
                                             <p className="mt-3 text-xs leading-5 text-gray-500">
-                                                Format JPG, JPEG, PNG, atau WEBP. Ukuran
-                                                maksimal 2 MB.
+                                                Format JPG, JPEG, PNG, atau
+                                                WEBP. Ukuran maksimal 2 MB.
                                                 {editId !== null &&
                                                     ' Kosongkan jika tidak ingin mengganti gambar lama.'}
                                             </p>
@@ -486,7 +511,8 @@ function JasaIndex({ jasa }: Props) {
                                     Daftar Jasa
                                 </h3>
                                 <p className="mt-1 text-sm text-gray-500">
-                                    Menampilkan {filteredJasa.length} dari {jasa.length} jasa.
+                                    Menampilkan {filteredJasa.length} dari{' '}
+                                    {jasa.length} jasa.
                                 </p>
                             </div>
 
@@ -501,7 +527,7 @@ function JasaIndex({ jasa }: Props) {
                             <div className="relative md:col-span-2">
                                 <Search
                                     size={18}
-                                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className="absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-400"
                                 />
 
                                 <input
@@ -509,13 +535,15 @@ function JasaIndex({ jasa }: Props) {
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Cari nama jasa..."
-                                    className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                    className="w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-sm transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                 />
                             </div>
 
                             <select
                                 value={filterStatus}
-                                onChange={(e) => setFilterStatus(e.target.value)}
+                                onChange={(e) =>
+                                    setFilterStatus(e.target.value)
+                                }
                                 className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                             >
                                 <option value="semua">Semua Status</option>
@@ -544,10 +572,18 @@ function JasaIndex({ jasa }: Props) {
                                     <th className="w-14 px-5 py-4 text-center font-semibold">
                                         No.
                                     </th>
-                                    <th className="px-5 py-4 font-semibold">Layanan Jasa</th>
-                                    <th className="px-5 py-4 font-semibold">Harga</th>
-                                    <th className="px-5 py-4 font-semibold">Satuan</th>
-                                    <th className="px-5 py-4 font-semibold">Status</th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Layanan Jasa
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Harga
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Satuan
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Status
+                                    </th>
                                     <th className="px-5 py-4 text-center font-semibold">
                                         Aksi
                                     </th>
@@ -571,12 +607,16 @@ function JasaIndex({ jasa }: Props) {
                                                         {item.gambar ? (
                                                             <img
                                                                 src={`/storage/${item.gambar}`}
-                                                                alt={item.nama_jasa}
+                                                                alt={
+                                                                    item.nama_jasa
+                                                                }
                                                                 className="h-full w-full object-cover"
                                                             />
                                                         ) : (
                                                             <div className="flex h-full w-full items-center justify-center text-gray-300">
-                                                                <Wrench size={21} />
+                                                                <Wrench
+                                                                    size={21}
+                                                                />
                                                             </div>
                                                         )}
                                                     </div>
@@ -592,7 +632,7 @@ function JasaIndex({ jasa }: Props) {
                                                 </div>
                                             </td>
 
-                                            <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-800">
+                                            <td className="px-5 py-4 font-semibold whitespace-nowrap text-gray-800">
                                                 {formatRupiah(item.harga)}
                                             </td>
 
@@ -610,7 +650,8 @@ function JasaIndex({ jasa }: Props) {
                                                 >
                                                     <span
                                                         className={`h-1.5 w-1.5 rounded-full ${
-                                                            item.status === 'aktif'
+                                                            item.status ===
+                                                            'aktif'
                                                                 ? 'bg-green-600'
                                                                 : 'bg-gray-400'
                                                         }`}
@@ -625,7 +666,9 @@ function JasaIndex({ jasa }: Props) {
                                                 <div className="flex items-center justify-center gap-2">
                                                     <button
                                                         type="button"
-                                                        onClick={() => bukaEdit(item)}
+                                                        onClick={() =>
+                                                            bukaEdit(item)
+                                                        }
                                                         title="Edit jasa"
                                                         className="rounded-lg border border-blue-100 bg-blue-50 p-2 text-blue-700 transition hover:bg-blue-100"
                                                     >
@@ -634,7 +677,9 @@ function JasaIndex({ jasa }: Props) {
 
                                                     <button
                                                         type="button"
-                                                        onClick={() => handleDelete(item)}
+                                                        onClick={() =>
+                                                            handleDelete(item)
+                                                        }
                                                         title="Hapus jasa"
                                                         className="rounded-lg border border-red-100 bg-red-50 p-2 text-red-700 transition hover:bg-red-100"
                                                     >
@@ -646,7 +691,10 @@ function JasaIndex({ jasa }: Props) {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={6} className="px-5 py-16 text-center">
+                                        <td
+                                            colSpan={6}
+                                            className="px-5 py-16 text-center"
+                                        >
                                             <div className="flex flex-col items-center">
                                                 <div className="mb-3 rounded-2xl bg-gray-100 p-4 text-gray-400">
                                                     <Wrench size={28} />
@@ -655,7 +703,8 @@ function JasaIndex({ jasa }: Props) {
                                                     Jasa tidak ditemukan
                                                 </p>
                                                 <p className="mt-1 text-sm text-gray-400">
-                                                    Coba ubah kata kunci atau filter pencarian.
+                                                    Coba ubah kata kunci atau
+                                                    filter pencarian.
                                                 </p>
                                             </div>
                                         </td>
@@ -667,7 +716,8 @@ function JasaIndex({ jasa }: Props) {
 
                     <div className="border-t border-gray-100 bg-gray-50/60 px-6 py-4">
                         <p className="text-xs text-gray-500">
-                            Menampilkan {filteredJasa.length} jasa dari total {jasa.length} data.
+                            Menampilkan {filteredJasa.length} jasa dari total{' '}
+                            {jasa.length} data.
                         </p>
                     </div>
                 </div>
@@ -676,8 +726,6 @@ function JasaIndex({ jasa }: Props) {
     );
 }
 
-JasaIndex.layout = (page: React.ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+JasaIndex.layout = (page: React.ReactNode) => <AdminLayout>{page}</AdminLayout>;
 
 export default JasaIndex;

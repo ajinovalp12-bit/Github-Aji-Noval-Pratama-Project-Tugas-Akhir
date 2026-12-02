@@ -57,14 +57,9 @@ export default function Keranjang({ items, total }: Props) {
         }
     };
 
-    const totalItem = items.reduce(
-        (sum, item) => sum + item.jumlah,
-        0,
-    );
+    const totalItem = items.reduce((sum, item) => sum + item.jumlah, 0);
 
-    const adaItemTidakTersedia = items.some(
-        (item) => !item.tersedia,
-    );
+    const adaItemTidakTersedia = items.some((item) => !item.tersedia);
 
     return (
         <CustomerLayout>
@@ -73,7 +68,7 @@ export default function Keranjang({ items, total }: Props) {
             <div className="min-h-screen bg-gray-50">
                 {/* HEADER */}
                 <section className="relative overflow-hidden bg-[#101827]">
-                    <div className="pointer-events-none absolute -right-20 -top-24 size-80 rounded-full bg-red-600/20 blur-3xl" />
+                    <div className="pointer-events-none absolute -top-24 -right-20 size-80 rounded-full bg-red-600/20 blur-3xl" />
 
                     <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
                         <div className="inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-xs font-bold tracking-wide text-red-300">
@@ -86,8 +81,8 @@ export default function Keranjang({ items, total }: Props) {
                         </h1>
 
                         <p className="mt-3 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
-                            Periksa kembali produk dan layanan jasa yang
-                            ingin Anda pesan sebelum melanjutkan ke checkout.
+                            Periksa kembali produk dan layanan jasa yang ingin
+                            Anda pesan sebelum melanjutkan ke checkout.
                         </p>
                     </div>
                 </section>
@@ -110,8 +105,8 @@ export default function Keranjang({ items, total }: Props) {
 
                             <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-gray-500">
                                 Belum ada produk atau layanan jasa yang
-                                ditambahkan. Yuk, temukan kebutuhan
-                                keselamatan dan proteksi Anda.
+                                ditambahkan. Yuk, temukan kebutuhan keselamatan
+                                dan proteksi Anda.
                             </p>
 
                             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -137,7 +132,7 @@ export default function Keranjang({ items, total }: Props) {
                             {/* JUDUL DAFTAR */}
                             <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
                                 <div>
-                                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                                    <p className="text-xs font-bold tracking-[0.18em] text-red-600 uppercase">
                                         Pesanan Anda
                                     </p>
                                     <h2 className="mt-2 text-2xl font-extrabold text-gray-900">
@@ -166,7 +161,9 @@ export default function Keranjang({ items, total }: Props) {
                                                 <div className="flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-50 p-3 sm:size-32">
                                                     {item.gambar_url ? (
                                                         <img
-                                                            src={item.gambar_url}
+                                                            src={
+                                                                item.gambar_url
+                                                            }
                                                             alt={item.nama_item}
                                                             className="h-full w-full object-contain"
                                                         />
@@ -191,12 +188,16 @@ export default function Keranjang({ items, total }: Props) {
                                                 {/* INFORMASI ITEM */}
                                                 <div className="flex min-w-0 flex-1 flex-col justify-between gap-5">
                                                     <div>
-                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-red-600">
+                                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold tracking-wide text-red-600 uppercase">
                                                             {item.jenis_item ===
                                                             'produk' ? (
-                                                                <Package size={12} />
+                                                                <Package
+                                                                    size={12}
+                                                                />
                                                             ) : (
-                                                                <Wrench size={12} />
+                                                                <Wrench
+                                                                    size={12}
+                                                                />
                                                             )}
                                                             {item.jenis_item}
                                                         </span>
@@ -208,7 +209,9 @@ export default function Keranjang({ items, total }: Props) {
 
                                                         <p className="mt-1 text-sm font-medium text-gray-500">
                                                             {rupiah(
-                                                                Number(item.harga),
+                                                                Number(
+                                                                    item.harga,
+                                                                ),
                                                             )}
                                                             {item.jenis_item ===
                                                                 'jasa' &&
@@ -218,7 +221,7 @@ export default function Keranjang({ items, total }: Props) {
                                                         </p>
 
                                                         {!item.tersedia && (
-                                                            <div className="mt-3 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-xs font-medium leading-5 text-red-700">
+                                                            <div className="mt-3 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-xs leading-5 font-medium text-red-700">
                                                                 <AlertCircle
                                                                     size={16}
                                                                     className="mt-0.5 shrink-0"
@@ -256,7 +259,9 @@ export default function Keranjang({ items, total }: Props) {
                                                                     className="flex size-8 items-center justify-center rounded-lg text-gray-600 transition hover:bg-white hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
                                                                 >
                                                                     <Minus
-                                                                        size={15}
+                                                                        size={
+                                                                            15
+                                                                        }
                                                                     />
                                                                 </button>
 
@@ -279,7 +284,9 @@ export default function Keranjang({ items, total }: Props) {
                                                                     className="flex size-8 items-center justify-center rounded-lg text-gray-600 transition hover:bg-white hover:text-red-600"
                                                                 >
                                                                     <Plus
-                                                                        size={15}
+                                                                        size={
+                                                                            15
+                                                                        }
                                                                     />
                                                                 </button>
                                                             </div>
@@ -287,7 +294,7 @@ export default function Keranjang({ items, total }: Props) {
 
                                                         <div className="flex items-center gap-4">
                                                             <div className="text-right">
-                                                                <p className="text-[10px] font-medium uppercase tracking-wide text-gray-400">
+                                                                <p className="text-[10px] font-medium tracking-wide text-gray-400 uppercase">
                                                                     Subtotal
                                                                 </p>
                                                                 <p className="mt-1 font-extrabold text-gray-900">
@@ -360,7 +367,8 @@ export default function Keranjang({ items, total }: Props) {
                                                         ),
                                                     ).size === 2
                                                         ? 'Produk & Jasa'
-                                                        : items[0].jenis_item ===
+                                                        : items[0]
+                                                                .jenis_item ===
                                                             'produk'
                                                           ? 'Produk'
                                                           : 'Jasa'}
@@ -392,9 +400,7 @@ export default function Keranjang({ items, total }: Props) {
 
                                             <button
                                                 type="button"
-                                                disabled={
-                                                    adaItemTidakTersedia
-                                                }
+                                                disabled={adaItemTidakTersedia}
                                                 onClick={() =>
                                                     router.visit(
                                                         '/keranjang/checkout',
@@ -412,9 +418,9 @@ export default function Keranjang({ items, total }: Props) {
                                                     className="mt-0.5 shrink-0 text-green-600"
                                                 />
                                                 <p className="text-[11px] leading-5 text-gray-500">
-                                                    Harga dan ketersediaan
-                                                    akan diperiksa kembali
-                                                    saat checkout.
+                                                    Harga dan ketersediaan akan
+                                                    diperiksa kembali saat
+                                                    checkout.
                                                 </p>
                                             </div>
                                         </div>

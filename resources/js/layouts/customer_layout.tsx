@@ -1,7 +1,5 @@
-
 import { Link, router, usePage } from '@inertiajs/react';
 import {
-    ShieldCheck,
     UserRound,
     ShoppingCart,
     LogOut,
@@ -51,7 +49,11 @@ export default function CustomerLayout({ children }: Props) {
         { label: 'Produk', href: '/produk', icon: Package },
         { label: 'Layanan Jasa', href: '/jasa', icon: Wrench },
         { label: 'Keranjang', href: '/keranjang', icon: ShoppingCart },
-        { label: 'Pesanan Saya', href: '/riwayat-pesanan', icon: ClipboardList },
+        {
+            label: 'Pesanan Saya',
+            href: '/riwayat-pesanan',
+            icon: ClipboardList,
+        },
         { label: 'Tentang Kami', href: '/tentang', icon: Info },
     ];
 
@@ -60,19 +62,18 @@ export default function CustomerLayout({ children }: Props) {
             {/* NAVBAR */}
             <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur print:hidden">
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-
                     {/* LOGO */}
-<Link
-    href="/"
-    onClick={closeMobileMenu}
-    className="flex shrink-0 items-center"
->
-    <img
-        src="/images/logo-cahaya-indo-proteksi.png"
-        alt="CV Cahaya Indo Proteksi"
-        className="h-[68px] w-[210px] object-cover"
-    />
-</Link>
+                    <Link
+                        href="/"
+                        onClick={closeMobileMenu}
+                        className="flex shrink-0 items-center"
+                    >
+                        <img
+                            src="/images/logo-cahaya-indo-proteksi.png"
+                            alt="CV Cahaya Indo Proteksi"
+                            className="h-[68px] w-[210px] object-cover"
+                        />
+                    </Link>
 
                     {/* NAVIGASI DESKTOP */}
                     <nav className="hidden items-center gap-6 lg:flex">
@@ -171,9 +172,7 @@ export default function CustomerLayout({ children }: Props) {
                         {/* TOMBOL MENU MOBILE */}
                         <button
                             type="button"
-                            onClick={() =>
-                                setMobileMenuOpen(!mobileMenuOpen)
-                            }
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                             aria-label={
                                 mobileMenuOpen
                                     ? 'Tutup menu navigasi'
@@ -248,36 +247,44 @@ export default function CustomerLayout({ children }: Props) {
                     <div>
                         <div className="mb-4 flex items-center gap-3">
                             <img
-    src="/images/logo-cahaya-indo-proteksi.png"
-    alt="CV Cahaya Indo Proteksi"
-    className="h-16 w-auto object-contain"
-/>
-
-                        
+                                src="/images/logo-cahaya-indo-proteksi.png"
+                                alt="CV Cahaya Indo Proteksi"
+                                className="h-16 w-auto object-contain"
+                            />
                         </div>
 
                         <p className="max-w-md text-sm leading-7 text-gray-400">
-                            Solusi kebutuhan perlengkapan keselamatan,
-                            proteksi kebakaran, dan layanan jasa profesional.
+                            Solusi kebutuhan perlengkapan keselamatan, proteksi
+                            kebakaran, dan layanan jasa profesional.
                         </p>
                     </div>
 
                     <div>
-                        <h3 className="mb-4 font-semibold">
-                            Navigasi
-                        </h3>
+                        <h3 className="mb-4 font-semibold">Navigasi</h3>
 
                         <div className="flex flex-col gap-3 text-sm text-gray-400">
-                            <Link href="/" className="transition hover:text-white">
+                            <Link
+                                href="/"
+                                className="transition hover:text-white"
+                            >
                                 Beranda
                             </Link>
-                            <Link href="/produk" className="transition hover:text-white">
+                            <Link
+                                href="/produk"
+                                className="transition hover:text-white"
+                            >
                                 Produk
                             </Link>
-                            <Link href="/jasa" className="transition hover:text-white">
+                            <Link
+                                href="/jasa"
+                                className="transition hover:text-white"
+                            >
                                 Layanan Jasa
                             </Link>
-                            <Link href="/tentang" className="transition hover:text-white">
+                            <Link
+                                href="/tentang"
+                                className="transition hover:text-white"
+                            >
                                 Tentang Kami
                             </Link>
                         </div>

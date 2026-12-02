@@ -3,16 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PengaturanController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $user = Auth::user();
 
@@ -20,7 +22,7 @@ class PengaturanController extends Controller
             ->where('id_pengaturan', 1)
             ->first();
 
-        if (!$perusahaan) {
+        if (! $perusahaan) {
             $perusahaan = [
                 'nama_perusahaan' => 'CV Cahaya Indo Proteksi',
                 'alamat' => '',
@@ -39,7 +41,7 @@ class PengaturanController extends Controller
         ]);
     }
 
-    public function updateProfile(Request $request)
+    public function updateProfile(Request $request): RedirectResponse
     {
         $userId = Auth::id();
 
@@ -64,7 +66,7 @@ class PengaturanController extends Controller
         return back()->with('success', 'Profil admin berhasil diperbarui.');
     }
 
-    public function updatePassword(Request $request)
+    public function updatePassword(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
@@ -85,7 +87,7 @@ class PengaturanController extends Controller
         return back()->with('success', 'Password berhasil diperbarui.');
     }
 
-    public function updatePerusahaan(Request $request)
+    public function updatePerusahaan(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nama_perusahaan' => ['required', 'string', 'max:255'],

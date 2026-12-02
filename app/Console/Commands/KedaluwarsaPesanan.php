@@ -6,6 +6,7 @@ use App\Services\MidtransService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -15,17 +16,28 @@ use Throwable;
 class KedaluwarsaPesanan extends Command
 {
     /**
- * Pesanan mulai diperiksa setelah berusia 24 jam.
- */
-private const BATAS_JAM = 24;
-private const TOLERANSI_MENIT = 5;
+     * Pesanan mulai diperiksa setelah berusia 24 jam.
+     */
+    private const BATAS_JAM = 24;
+
+    private const TOLERANSI_MENIT = 5;
 
     public function handle(MidtransService $midtrans): int
     {
         $batasPencarian = now()
-    ->subHours(self::BATAS_JAM)
-    ->subMinutes(self::TOLERANSI_MENIT);
+            ->subHours(self::BATAS_JAM)
+            ->subMinutes(self::TOLERANSI_MENIT);
 
+        /** @var Collection<int, object{
+         *     id_pesanan: int,
+         *     id_pengguna: int,
+         *     kode_pesanan: string,
+         *     status_stok: string,
+         *     created_at: mixed,
+         *     id_pembayaran: int,
+         *     kode_transaksi: string
+         * }> $pesanan
+         */
         $pesanan = DB::table('pesanan')
             ->join(
                 'pembayaran',
@@ -62,8 +74,7 @@ private const TOLERANSI_MENIT = 5;
                 );
 
                 $this->prosesStatusMidtrans($item, $statusMidtrans);
-
-                        } catch (Throwable $e) {
+            } catch (Throwable $e) {
                 report($e);
 
                 Log::warning(
@@ -85,6 +96,20 @@ private const TOLERANSI_MENIT = 5;
 
     /**
      * Memproses status pembayaran dengan penguncian database.
+     */
+    /**
+     * @param object{
+     *     id_pembayaran: int,
+     *     id_pesanan: int,
+     *     id_pengguna: int,
+     *     kode_pesanan: string,
+     *     kode_transaksi: string,
+     *     status_stok: string
+     * } $item
+     * @param array{
+     *     transaction_status?: string,
+     *     fraud_status?: string
+     * } $statusMidtrans
      */
     private function prosesStatusMidtrans(
         object $item,
@@ -122,8 +147,8 @@ private const TOLERANSI_MENIT = 5;
                 ->first();
 
             if (
-                !$pembayaran ||
-                !$pesanan ||
+                ! $pembayaran ||
+                ! $pesanan ||
                 $pembayaran->status_pembayaran !== 'menunggu' ||
                 $pesanan->status_pesanan !== 'menunggu_pembayaran'
             ) {

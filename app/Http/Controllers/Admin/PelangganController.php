@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PelangganController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         $query = DB::table('users')
             ->where('role', 'pelanggan')
@@ -25,7 +27,7 @@ class PelangganController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
@@ -42,7 +44,7 @@ class PelangganController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show(int $id): Response|RedirectResponse
     {
         $pelanggan = DB::table('users')
             ->where('id', $id)
@@ -50,7 +52,7 @@ class PelangganController extends Controller
             ->select('id', 'name', 'email', 'created_at')
             ->first();
 
-        if (!$pelanggan) {
+        if (! $pelanggan) {
             return redirect()->route('admin.pelanggan.index')
                 ->with('error', 'Data pelanggan tidak ditemukan.');
         }

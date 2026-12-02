@@ -1,4 +1,3 @@
-
 import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -29,7 +28,10 @@ export default function Register({ passwordRules }: Props) {
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="name"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Nama Lengkap
                                 </Label>
 
@@ -48,7 +50,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="email"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Alamat Email
                                 </Label>
 
@@ -66,7 +71,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="phone" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="phone"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Nomor Telepon
                                 </Label>
 
@@ -84,7 +92,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="password"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Password
                                 </Label>
 
@@ -101,7 +112,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="password_confirmation"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Konfirmasi Password
                                 </Label>
 
@@ -114,7 +128,9 @@ export default function Register({ passwordRules }: Props) {
                                     passwordrules={passwordRules}
                                 />
 
-                                <InputError message={errors.password_confirmation} />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
                             </div>
 
                             <Button
@@ -124,7 +140,9 @@ export default function Register({ passwordRules }: Props) {
                                 className="mt-2 h-12 w-full rounded-xl bg-red-600 font-bold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700"
                             >
                                 {processing && <Spinner />}
-                                {processing ? 'Memproses...' : 'Daftar Sekarang'}
+                                {processing
+                                    ? 'Memproses...'
+                                    : 'Daftar Sekarang'}
                             </Button>
 
                             <div className="border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
@@ -146,6 +164,5 @@ export default function Register({ passwordRules }: Props) {
 
 Register.layout = {
     title: 'Buat Akun Customer',
-    description:
-        'Daftarkan akun untuk mulai berbelanja dan memesan layanan.',
+    description: 'Daftarkan akun untuk mulai berbelanja dan memesan layanan.',
 };

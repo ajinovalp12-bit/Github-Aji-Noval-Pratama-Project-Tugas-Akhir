@@ -1,4 +1,3 @@
-
 import AdminLayout from '@/layouts/admin_layout';
 import { Head, Link, router } from '@inertiajs/react';
 import {
@@ -119,7 +118,9 @@ function SectionHeader({
             <div>
                 <h2 className="font-semibold text-gray-900">{title}</h2>
                 {description && (
-                    <p className="mt-0.5 text-xs text-gray-500">{description}</p>
+                    <p className="mt-0.5 text-xs text-gray-500">
+                        {description}
+                    </p>
                 )}
             </div>
         </div>
@@ -144,10 +145,9 @@ export default function PesananShow({
                 `Yakin ingin mengubah status pesanan menjadi "${label}"?`,
             )
         ) {
-            router.put(
-                `/admin/pesanan/${pesanan.id_pesanan}/status`,
-                { status_pesanan: status },
-            );
+            router.put(`/admin/pesanan/${pesanan.id_pesanan}/status`, {
+                status_pesanan: status,
+            });
         }
     };
 
@@ -217,7 +217,9 @@ export default function PesananShow({
                                 <CalendarDays size={20} />
                             </div>
                             <div>
-                                <p className="text-xs text-gray-500">Tanggal Pesanan</p>
+                                <p className="text-xs text-gray-500">
+                                    Tanggal Pesanan
+                                </p>
                                 <p className="mt-1 text-sm font-semibold text-gray-800">
                                     {formatTanggal(pesanan.tanggal_pesanan)}
                                 </p>
@@ -229,9 +231,16 @@ export default function PesananShow({
                                 <Package size={20} />
                             </div>
                             <div>
-                                <p className="text-xs text-gray-500">Jumlah Item</p>
+                                <p className="text-xs text-gray-500">
+                                    Jumlah Item
+                                </p>
                                 <p className="mt-1 text-sm font-semibold text-gray-800">
-                                    {detail.reduce((total, item) => total + Number(item.jumlah), 0)} item
+                                    {detail.reduce(
+                                        (total, item) =>
+                                            total + Number(item.jumlah),
+                                        0,
+                                    )}{' '}
+                                    item
                                 </p>
                             </div>
                         </div>
@@ -241,7 +250,9 @@ export default function PesananShow({
                                 <CreditCard size={20} />
                             </div>
                             <div>
-                                <p className="text-xs text-gray-500">Total Pesanan</p>
+                                <p className="text-xs text-gray-500">
+                                    Total Pesanan
+                                </p>
                                 <p className="mt-1 text-base font-bold text-gray-900">
                                     {formatRupiah(Number(pesanan.total_harga))}
                                 </p>
@@ -260,9 +271,14 @@ export default function PesananShow({
 
                         <div className="space-y-5 p-5 md:p-6">
                             <div className="flex items-start gap-3">
-                                <UserRound size={18} className="mt-0.5 text-gray-400" />
+                                <UserRound
+                                    size={18}
+                                    className="mt-0.5 text-gray-400"
+                                />
                                 <div>
-                                    <p className="text-xs text-gray-500">Nama Pelanggan</p>
+                                    <p className="text-xs text-gray-500">
+                                        Nama Pelanggan
+                                    </p>
                                     <p className="mt-1 text-sm font-semibold text-gray-800">
                                         {pesanan.nama_pelanggan}
                                     </p>
@@ -270,19 +286,29 @@ export default function PesananShow({
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <Mail size={18} className="mt-0.5 text-gray-400" />
+                                <Mail
+                                    size={18}
+                                    className="mt-0.5 text-gray-400"
+                                />
                                 <div className="min-w-0">
-                                    <p className="text-xs text-gray-500">Email</p>
-                                    <p className="mt-1 break-all text-sm font-medium text-gray-800">
+                                    <p className="text-xs text-gray-500">
+                                        Email
+                                    </p>
+                                    <p className="mt-1 text-sm font-medium break-all text-gray-800">
                                         {pesanan.email}
                                     </p>
                                 </div>
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <Phone size={18} className="mt-0.5 text-gray-400" />
+                                <Phone
+                                    size={18}
+                                    className="mt-0.5 text-gray-400"
+                                />
                                 <div>
-                                    <p className="text-xs text-gray-500">Nomor Telepon</p>
+                                    <p className="text-xs text-gray-500">
+                                        Nomor Telepon
+                                    </p>
                                     <p className="mt-1 text-sm font-medium text-gray-800">
                                         {pesanan.nomor_telepon || '-'}
                                     </p>
@@ -290,10 +316,15 @@ export default function PesananShow({
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <MapPin size={18} className="mt-0.5 text-gray-400" />
+                                <MapPin
+                                    size={18}
+                                    className="mt-0.5 text-gray-400"
+                                />
                                 <div>
-                                    <p className="text-xs text-gray-500">Alamat Penerima</p>
-                                    <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-gray-800">
+                                    <p className="text-xs text-gray-500">
+                                        Alamat Penerima
+                                    </p>
+                                    <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-gray-800">
                                         {pesanan.alamat_penerima ?? '-'}
                                     </p>
                                 </div>
@@ -310,28 +341,36 @@ export default function PesananShow({
 
                         <div className="space-y-5 p-5 md:p-6">
                             <div>
-                                <p className="text-xs text-gray-500">Kode Pesanan</p>
+                                <p className="text-xs text-gray-500">
+                                    Kode Pesanan
+                                </p>
                                 <p className="mt-1 text-sm font-semibold text-gray-800">
                                     {pesanan.kode_pesanan}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs text-gray-500">Tanggal Pesanan</p>
+                                <p className="text-xs text-gray-500">
+                                    Tanggal Pesanan
+                                </p>
                                 <p className="mt-1 text-sm font-medium text-gray-800">
                                     {formatTanggal(pesanan.tanggal_pesanan)}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="text-xs text-gray-500">Catatan Pelanggan</p>
-                                <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-gray-800">
+                                <p className="text-xs text-gray-500">
+                                    Catatan Pelanggan
+                                </p>
+                                <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-gray-800">
                                     {pesanan.catatan || '-'}
                                 </p>
                             </div>
 
                             <div className="border-t border-gray-100 pt-4">
-                                <p className="text-xs text-gray-500">Total Pesanan</p>
+                                <p className="text-xs text-gray-500">
+                                    Total Pesanan
+                                </p>
                                 <p className="mt-1 text-xl font-bold text-gray-900">
                                     {formatRupiah(Number(pesanan.total_harga))}
                                 </p>
@@ -349,25 +388,40 @@ export default function PesananShow({
 
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[700px] text-left text-sm">
-                            <thead className="bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
+                            <thead className="bg-gray-50/80 text-xs tracking-wide text-gray-500 uppercase">
                                 <tr>
-                                    <th className="px-5 py-4 font-semibold">Nama Item</th>
-                                    <th className="px-5 py-4 font-semibold">Jenis</th>
-                                    <th className="px-5 py-4 text-center font-semibold">Jumlah</th>
-                                    <th className="px-5 py-4 text-right font-semibold">Harga</th>
-                                    <th className="px-5 py-4 text-right font-semibold">Subtotal</th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Nama Item
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Jenis
+                                    </th>
+                                    <th className="px-5 py-4 text-center font-semibold">
+                                        Jumlah
+                                    </th>
+                                    <th className="px-5 py-4 text-right font-semibold">
+                                        Harga
+                                    </th>
+                                    <th className="px-5 py-4 text-right font-semibold">
+                                        Subtotal
+                                    </th>
                                 </tr>
                             </thead>
 
                             <tbody className="divide-y divide-gray-100">
                                 {detail.length > 0 ? (
                                     detail.map((item) => (
-                                        <tr key={item.id_detail} className="hover:bg-gray-50/70">
+                                        <tr
+                                            key={item.id_detail}
+                                            className="hover:bg-gray-50/70"
+                                        >
                                             <td className="px-5 py-4 font-semibold text-gray-800">
-                                                {item.nama_produk ?? item.nama_jasa ?? 'Item tidak tersedia'}
+                                                {item.nama_produk ??
+                                                    item.nama_jasa ??
+                                                    'Item tidak tersedia'}
                                             </td>
                                             <td className="px-5 py-4">
-                                                <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium capitalize text-gray-600">
+                                                <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 capitalize">
                                                     {item.jenis_item}
                                                 </span>
                                             </td>
@@ -375,16 +429,23 @@ export default function PesananShow({
                                                 {item.jumlah}
                                             </td>
                                             <td className="px-5 py-4 text-right whitespace-nowrap text-gray-600">
-                                                {formatRupiah(Number(item.harga))}
+                                                {formatRupiah(
+                                                    Number(item.harga),
+                                                )}
                                             </td>
-                                            <td className="px-5 py-4 text-right whitespace-nowrap font-semibold text-gray-800">
-                                                {formatRupiah(Number(item.subtotal))}
+                                            <td className="px-5 py-4 text-right font-semibold whitespace-nowrap text-gray-800">
+                                                {formatRupiah(
+                                                    Number(item.subtotal),
+                                                )}
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="px-5 py-12 text-center text-gray-500">
+                                        <td
+                                            colSpan={5}
+                                            className="px-5 py-12 text-center text-gray-500"
+                                        >
                                             Belum ada detail item.
                                         </td>
                                     </tr>
@@ -395,7 +456,9 @@ export default function PesananShow({
 
                     <div className="flex justify-end border-t border-gray-100 bg-gray-50/70 px-5 py-4">
                         <div className="text-right">
-                            <p className="text-xs text-gray-500">Total Pembayaran Pesanan</p>
+                            <p className="text-xs text-gray-500">
+                                Total Pembayaran Pesanan
+                            </p>
                             <p className="mt-1 text-xl font-bold text-gray-900">
                                 {formatRupiah(Number(pesanan.total_harga))}
                             </p>
@@ -432,16 +495,22 @@ export default function PesananShow({
                                             </span>
                                         </div>
 
-                                        <p className="text-xs text-gray-500">Jumlah Pembayaran</p>
+                                        <p className="text-xs text-gray-500">
+                                            Jumlah Pembayaran
+                                        </p>
                                         <p className="mt-1 text-lg font-bold text-gray-900">
-                                            {formatRupiah(Number(item.jumlah_pembayaran))}
+                                            {formatRupiah(
+                                                Number(item.jumlah_pembayaran),
+                                            )}
                                         </p>
 
                                         <div className="mt-4 flex items-center gap-2 border-t border-gray-200 pt-3 text-xs text-gray-500">
                                             <Clock3 size={14} />
                                             <span>
                                                 {item.waktu_pembayaran
-                                                    ? formatTanggal(item.waktu_pembayaran)
+                                                    ? formatTanggal(
+                                                          item.waktu_pembayaran,
+                                                      )
                                                     : 'Belum dibayar'}
                                             </span>
                                         </div>
@@ -465,27 +534,35 @@ export default function PesananShow({
 
                     <div className="p-5 md:p-6">
                         <div className="mb-5 flex flex-wrap items-center gap-2">
-                            <span className="text-sm text-gray-500">Status saat ini:</span>
+                            <span className="text-sm text-gray-500">
+                                Status saat ini:
+                            </span>
                             <span
                                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${
                                     statusStyle[pesanan.status_pesanan] ??
                                     'bg-gray-100 text-gray-700 ring-gray-200'
                                 }`}
                             >
-                                {statusLabel[pesanan.status_pesanan] ?? pesanan.status_pesanan}
+                                {statusLabel[pesanan.status_pesanan] ??
+                                    pesanan.status_pesanan}
                             </span>
                         </div>
 
-                        {pesanan.status_pesanan === 'diproses' && pembayaranBerhasil ? (
+                        {pesanan.status_pesanan === 'diproses' &&
+                        pembayaranBerhasil ? (
                             <div className="space-y-4">
                                 <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-                                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-blue-600" />
+                                    <CheckCircle2
+                                        size={20}
+                                        className="mt-0.5 shrink-0 text-blue-600"
+                                    />
                                     <div>
                                         <p className="text-sm font-semibold text-blue-800">
                                             Pembayaran berhasil.
                                         </p>
                                         <p className="mt-1 text-sm text-blue-700">
-                                            Pesanan sudah dapat diselesaikan oleh admin.
+                                            Pesanan sudah dapat diselesaikan
+                                            oleh admin.
                                         </p>
                                     </div>
                                 </div>
@@ -501,31 +578,45 @@ export default function PesananShow({
                             </div>
                         ) : pesanan.status_pesanan === 'menunggu_pembayaran' ? (
                             <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
-                                <Clock3 size={20} className="mt-0.5 shrink-0 text-amber-600" />
+                                <Clock3
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-amber-600"
+                                />
                                 <div>
                                     <p className="text-sm font-semibold text-amber-800">
                                         Menunggu Pembayaran
                                     </p>
                                     <p className="mt-1 text-sm text-amber-700">
-                                        Pesanan belum dapat diproses sampai pembayaran berhasil dikonfirmasi oleh Midtrans.
+                                        Pesanan belum dapat diproses sampai
+                                        pembayaran berhasil dikonfirmasi oleh
+                                        Midtrans.
                                     </p>
                                 </div>
                             </div>
                         ) : pesanan.status_pesanan === 'perlu_penanganan' ? (
                             <div className="flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
-                                <AlertTriangle size={20} className="mt-0.5 shrink-0 text-orange-600" />
+                                <AlertTriangle
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-orange-600"
+                                />
                                 <div>
                                     <p className="text-sm font-semibold text-orange-800">
                                         Perlu Penanganan Admin
                                     </p>
                                     <p className="mt-1 text-sm text-orange-700">
-                                        Pembayaran berhasil setelah pesanan dibatalkan. Periksa ketersediaan stok dan tindak lanjuti pesanan secara manual.
+                                        Pembayaran berhasil setelah pesanan
+                                        dibatalkan. Periksa ketersediaan stok
+                                        dan tindak lanjuti pesanan secara
+                                        manual.
                                     </p>
                                 </div>
                             </div>
                         ) : pesanan.status_pesanan === 'selesai' ? (
                             <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
-                                <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-green-600" />
+                                <CheckCircle2
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-green-600"
+                                />
                                 <div>
                                     <p className="text-sm font-semibold text-green-800">
                                         Pesanan sudah selesai.
@@ -534,13 +625,17 @@ export default function PesananShow({
                             </div>
                         ) : (
                             <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
-                                <XCircle size={20} className="mt-0.5 shrink-0 text-red-600" />
+                                <XCircle
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-red-600"
+                                />
                                 <div>
                                     <p className="text-sm font-semibold text-red-800">
                                         Pesanan telah dibatalkan.
                                     </p>
                                     <p className="mt-1 text-sm text-red-700">
-                                        Pesanan yang dibatalkan tidak dapat diselesaikan melalui halaman ini.
+                                        Pesanan yang dibatalkan tidak dapat
+                                        diselesaikan melalui halaman ini.
                                     </p>
                                 </div>
                             </div>
@@ -575,17 +670,24 @@ export default function PesananShow({
                                         <div className="min-w-0 flex-1 pb-1">
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <p className="text-sm font-semibold text-gray-800">
-                                                    {statusLabel[item.status_baru] ?? item.status_baru}
+                                                    {statusLabel[
+                                                        item.status_baru
+                                                    ] ?? item.status_baru}
                                                 </p>
                                                 <span className="text-xs text-gray-400">
-                                                    {formatTanggal(item.created_at)}
+                                                    {formatTanggal(
+                                                        item.created_at,
+                                                    )}
                                                 </span>
                                             </div>
 
                                             <p className="mt-1 text-xs text-gray-500">
                                                 Status sebelumnya:{' '}
                                                 {item.status_sebelumnya
-                                                    ? statusLabel[item.status_sebelumnya] ?? item.status_sebelumnya
+                                                    ? (statusLabel[
+                                                          item.status_sebelumnya
+                                                      ] ??
+                                                      item.status_sebelumnya)
                                                     : '-'}
                                             </p>
 
@@ -594,7 +696,9 @@ export default function PesananShow({
                                             </p>
 
                                             <p className="mt-2 text-xs text-gray-400">
-                                                Oleh {item.nama_pengguna ?? 'Pengguna'}
+                                                Oleh{' '}
+                                                {item.nama_pengguna ??
+                                                    'Pengguna'}
                                             </p>
                                         </div>
                                     </div>

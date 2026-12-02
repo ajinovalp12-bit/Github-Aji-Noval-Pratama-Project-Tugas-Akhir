@@ -10,14 +10,14 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('kategori_produk', function (Blueprint $table) {
-        $table->id('id_kategori');
-        $table->string('nama_kategori');
-        $table->text('deskripsi')->nullable();
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('kategori_produk', function (Blueprint $table) {
+            $table->id('id_kategori');
+            $table->string('nama_kategori');
+            $table->text('deskripsi')->nullable();
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

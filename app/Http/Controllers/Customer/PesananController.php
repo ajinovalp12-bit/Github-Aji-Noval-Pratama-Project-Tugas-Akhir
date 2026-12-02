@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Services\MidtransService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use Inertia\Response;
 use Throwable;
 
 class PesananController extends Controller
@@ -20,7 +22,7 @@ class PesananController extends Controller
     }
 
     // Menampilkan riwayat pesanan pelanggan.
-    public function index()
+    public function index(): Response
     {
         $this->pastikanPelanggan();
 
@@ -50,7 +52,7 @@ class PesananController extends Controller
     }
 
     // Menampilkan detail pesanan pelanggan.
-    public function show($id)
+    public function show(int $id): Response
     {
         $this->pastikanPelanggan();
 
@@ -70,7 +72,7 @@ class PesananController extends Controller
             )
             ->first();
 
-        abort_if(!$pesanan, 404);
+        abort_if(! $pesanan, 404);
 
         $detail = DB::table('detail_pesanan')
             ->leftJoin(
@@ -87,22 +89,22 @@ class PesananController extends Controller
             )
             ->where('detail_pesanan.id_pesanan', $id)
             ->select(
-    'detail_pesanan.*',
-    DB::raw("
+                'detail_pesanan.*',
+                DB::raw("
         CASE
             WHEN detail_pesanan.jenis_item = 'produk'
             THEN COALESCE(detail_pesanan.nama_item, produk.nama_produk)
             ELSE NULL
         END as nama_produk
     "),
-    DB::raw("
+                DB::raw("
         CASE
             WHEN detail_pesanan.jenis_item = 'jasa'
             THEN COALESCE(detail_pesanan.nama_item, jasa.nama_jasa)
             ELSE NULL
         END as nama_jasa
     ")
-)
+            )
             ->get();
 
         $pembayaran = DB::table('pembayaran')
@@ -124,7 +126,7 @@ class PesananController extends Controller
     }
 
     // Menampilkan invoice pesanan.
-    public function invoice($id)
+    public function invoice(int $id): Response
     {
         $this->pastikanPelanggan();
 
@@ -144,7 +146,7 @@ class PesananController extends Controller
             )
             ->first();
 
-        abort_if(!$pesanan, 404);
+        abort_if(! $pesanan, 404);
 
         $detail = DB::table('detail_pesanan')
             ->leftJoin(
@@ -161,22 +163,22 @@ class PesananController extends Controller
             )
             ->where('detail_pesanan.id_pesanan', $id)
             ->select(
-    'detail_pesanan.*',
-    DB::raw("
+                'detail_pesanan.*',
+                DB::raw("
         CASE
             WHEN detail_pesanan.jenis_item = 'produk'
             THEN COALESCE(detail_pesanan.nama_item, produk.nama_produk)
             ELSE NULL
         END as nama_produk
     "),
-    DB::raw("
+                DB::raw("
         CASE
             WHEN detail_pesanan.jenis_item = 'jasa'
             THEN COALESCE(detail_pesanan.nama_item, jasa.nama_jasa)
             ELSE NULL
         END as nama_jasa
     ")
-)
+            )
             ->get();
 
         $pembayaran = DB::table('pembayaran')
@@ -192,7 +194,7 @@ class PesananController extends Controller
     }
 
     // Membatalkan pesanan yang belum dibayar.
-    public function batalkan($id, MidtransService $midtrans)
+    public function batalkan(int $id, MidtransService $midtrans): RedirectResponse
     {
         $this->pastikanPelanggan();
 
@@ -202,7 +204,7 @@ class PesananController extends Controller
             ->where('id_pengguna', auth()->id())
             ->first();
 
-        abort_if(!$pesananAwal, 404);
+        abort_if(! $pesananAwal, 404);
 
         if ($pesananAwal->status_pesanan !== 'menunggu_pembayaran') {
             return back()->with(
@@ -217,7 +219,7 @@ class PesananController extends Controller
             ->latest('id_pembayaran')
             ->first();
 
-        if (!$pembayaranAwal) {
+        if (! $pembayaranAwal) {
             return back()->with(
                 'error',
                 'Data pembayaran tidak ditemukan.'
@@ -231,7 +233,7 @@ class PesananController extends Controller
             );
         }
 
-        if (!$pembayaranAwal->kode_transaksi) {
+        if (! $pembayaranAwal->kode_transaksi) {
             return back()->with(
                 'error',
                 'Kode transaksi Midtrans tidak ditemukan.'
@@ -257,7 +259,7 @@ class PesananController extends Controller
 
             // Cocokkan nominal transaksi.
             if (
-                !isset($statusMidtrans['gross_amount'])
+                ! isset($statusMidtrans['gross_amount'])
                 || round((float) $statusMidtrans['gross_amount'], 2)
                     !== round((float) $pembayaranAwal->jumlah_pembayaran, 2)
             ) {
@@ -270,7 +272,7 @@ class PesananController extends Controller
             $statusTransaksi = $statusMidtrans['transaction_status'] ?? null;
 
             // Hanya status cancel atau expire yang diterima.
-            if (!in_array($statusTransaksi, ['cancel', 'expire'], true)) {
+            if (! in_array($statusTransaksi, ['cancel', 'expire'], true)) {
                 Log::info('Pembatalan pesanan tidak dapat dilanjutkan.', [
                     'kode_transaksi' => $pembayaranAwal->kode_transaksi,
                     'transaction_status' => $statusTransaksi,
@@ -279,11 +281,11 @@ class PesananController extends Controller
                 return back()->with(
                     'error',
                     'Transaksi belum berhasil dibatalkan. Status pembayaran saat ini: '
-                    . ($statusTransaksi ?? 'tidak diketahui')
-                    . '. Silakan periksa kembali pembayaran Anda.'
+                    .($statusTransaksi ?? 'tidak diketahui')
+                    .'. Silakan periksa kembali pembayaran Anda.'
                 );
             }
-                } catch (Throwable $e) {
+        } catch (Throwable $e) {
             Log::warning('Core API tidak menemukan transaksi atau gagal diakses. Mencoba membatalkan sesi Snap.', [
                 'id_pesanan' => $id,
                 'kode_transaksi' => $pembayaranAwal->kode_transaksi,
@@ -301,11 +303,11 @@ class PesananController extends Controller
                 $hasilSnap = $midtrans->batalkanSnapSession(
                     $pembayaranAwal->snap_token
                 );
-
                 if (
-                    !($hasilSnap['berhasil'] ?? false)
+                    ! $hasilSnap['berhasil']
                     || empty($hasilSnap['respons']['canceled_at'])
                 ) {
+
                     Log::warning('Sesi Snap belum berhasil dibatalkan.', [
                         'id_pesanan' => $id,
                         'respons' => $hasilSnap,
@@ -352,7 +354,7 @@ class PesananController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if (!$pembayaran || !$pesanan) {
+            if (! $pembayaran || ! $pesanan) {
                 return 'data_tidak_ditemukan';
             }
 

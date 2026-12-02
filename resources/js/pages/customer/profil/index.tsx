@@ -1,4 +1,3 @@
-
 import { Head, useForm } from '@inertiajs/react';
 import { useState, type FormEvent } from 'react';
 import {
@@ -10,7 +9,6 @@ import {
     CheckCircle2,
     AlertCircle,
     User,
-    CircleUserRound,
 } from 'lucide-react';
 import CustomerLayout from '@/layouts/customer_layout';
 
@@ -73,20 +71,20 @@ export default function ProfilIndex({ pelanggan }: Props) {
                     <div className="grid items-start gap-6 lg:grid-cols-3">
                         {/* INFORMASI AKUN */}
                         <aside className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                            <div className="bg-gradient-to-br from-red-50 via-white to-white px-6 pb-7 pt-8">
+                            <div className="bg-gradient-to-br from-red-50 via-white to-white px-6 pt-8 pb-7">
                                 <div className="flex flex-col items-center text-center">
                                     <div className="relative flex size-24 items-center justify-center rounded-full border-4 border-white bg-red-100 text-3xl font-bold text-red-600 shadow-md">
                                         {initial}
-                                        <span className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full border-2 border-white bg-green-500 text-white">
+                                        <span className="absolute right-0 bottom-0 flex size-7 items-center justify-center rounded-full border-2 border-white bg-green-500 text-white">
                                             <CheckCircle2 size={15} />
                                         </span>
                                     </div>
 
-                                    <h2 className="mt-4 break-words text-lg font-bold text-slate-900">
+                                    <h2 className="mt-4 text-lg font-bold break-words text-slate-900">
                                         {data.name || 'Pelanggan'}
                                     </h2>
 
-                                    <p className="mt-1 break-all text-sm text-slate-500">
+                                    <p className="mt-1 text-sm break-all text-slate-500">
                                         {data.email}
                                     </p>
 
@@ -111,7 +109,7 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                             <p className="text-xs text-slate-500">
                                                 Nama Lengkap
                                             </p>
-                                            <p className="mt-1 break-words text-sm font-semibold text-slate-800">
+                                            <p className="mt-1 text-sm font-semibold break-words text-slate-800">
                                                 {data.name || 'Belum diisi'}
                                             </p>
                                         </div>
@@ -125,7 +123,7 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                             <p className="text-xs text-slate-500">
                                                 Alamat Email
                                             </p>
-                                            <p className="mt-1 break-all text-sm font-semibold text-slate-800">
+                                            <p className="mt-1 text-sm font-semibold break-all text-slate-800">
                                                 {data.email}
                                             </p>
                                         </div>
@@ -139,7 +137,7 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                             <p className="text-xs text-slate-500">
                                                 Nomor Telepon
                                             </p>
-                                            <p className="mt-1 break-words text-sm font-semibold text-slate-800">
+                                            <p className="mt-1 text-sm font-semibold break-words text-slate-800">
                                                 {data.phone || 'Belum diisi'}
                                             </p>
                                         </div>
@@ -149,8 +147,12 @@ export default function ProfilIndex({ pelanggan }: Props) {
 
                             <div className="border-t border-slate-100 bg-slate-50 px-6 py-4">
                                 <div className="flex items-start gap-2 text-xs leading-5 text-slate-500">
-                                    <ShieldCheck size={16} className="mt-0.5 shrink-0 text-green-600" />
-                                    Informasi akun Anda digunakan untuk keperluan pemesanan dan komunikasi.
+                                    <ShieldCheck
+                                        size={16}
+                                        className="mt-0.5 shrink-0 text-green-600"
+                                    />
+                                    Informasi akun Anda digunakan untuk
+                                    keperluan pemesanan dan komunikasi.
                                 </div>
                             </div>
                         </aside>
@@ -166,7 +168,8 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                         Edit Informasi Pribadi
                                     </h2>
                                     <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-                                        Perbarui data akun Anda melalui formulir berikut.
+                                        Perbarui data akun Anda melalui formulir
+                                        berikut.
                                     </p>
                                 </div>
                             </div>
@@ -174,12 +177,18 @@ export default function ProfilIndex({ pelanggan }: Props) {
                             <div className="p-5 sm:p-7">
                                 {successMessage && (
                                     <div className="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-                                        <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
+                                        <CheckCircle2
+                                            size={19}
+                                            className="mt-0.5 shrink-0"
+                                        />
                                         <p>{successMessage}</p>
                                     </div>
                                 )}
 
-                                <form onSubmit={handleSubmit} className="space-y-6">
+                                <form
+                                    onSubmit={handleSubmit}
+                                    className="space-y-6"
+                                >
                                     <div>
                                         <label
                                             htmlFor="name"
@@ -191,16 +200,21 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                         <div className="relative">
                                             <UserRound
                                                 size={18}
-                                                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
                                             />
                                             <input
                                                 id="name"
                                                 type="text"
                                                 value={data.name}
-                                                onChange={(e) => setData('name', e.target.value)}
+                                                onChange={(e) =>
+                                                    setData(
+                                                        'name',
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Masukkan nama lengkap"
                                                 aria-invalid={!!errors.name}
-                                                className={`w-full rounded-xl border py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                className={`w-full rounded-xl border py-3 pr-4 pl-11 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     errors.name
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -227,16 +241,21 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                         <div className="relative">
                                             <Mail
                                                 size={18}
-                                                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
                                             />
                                             <input
                                                 id="email"
                                                 type="email"
                                                 value={data.email}
-                                                onChange={(e) => setData('email', e.target.value)}
+                                                onChange={(e) =>
+                                                    setData(
+                                                        'email',
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Masukkan alamat email"
                                                 aria-invalid={!!errors.email}
-                                                className={`w-full rounded-xl border py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                className={`w-full rounded-xl border py-3 pr-4 pl-11 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     errors.email
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -263,16 +282,21 @@ export default function ProfilIndex({ pelanggan }: Props) {
                                         <div className="relative">
                                             <Phone
                                                 size={18}
-                                                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                                                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
                                             />
                                             <input
                                                 id="phone"
                                                 type="tel"
                                                 value={data.phone}
-                                                onChange={(e) => setData('phone', e.target.value)}
+                                                onChange={(e) =>
+                                                    setData(
+                                                        'phone',
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Contoh: 081234567890"
                                                 aria-invalid={!!errors.phone}
-                                                className={`w-full rounded-xl border py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                className={`w-full rounded-xl border py-3 pr-4 pl-11 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     errors.phone
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -290,7 +314,8 @@ export default function ProfilIndex({ pelanggan }: Props) {
 
                                     <div className="flex flex-col gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                                         <p className="text-xs leading-5 text-slate-500">
-                                            Pastikan data yang dimasukkan sudah benar sebelum disimpan.
+                                            Pastikan data yang dimasukkan sudah
+                                            benar sebelum disimpan.
                                         </p>
 
                                         <button

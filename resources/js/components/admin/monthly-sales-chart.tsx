@@ -9,9 +9,18 @@ export default function MonthlySalesChart({
     dataGrafik,
 }: MonthlySalesChartProps) {
     const monthKeys = [
-        'Jan', 'Feb', 'Mar', 'Apr',
-        'Mei', 'Jun', 'Jul', 'Agu',
-        'Sep', 'Okt', 'Nov', 'Des',
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'Mei',
+        'Jun',
+        'Jul',
+        'Agu',
+        'Sep',
+        'Okt',
+        'Nov',
+        'Des',
     ];
 
     const options: ApexOptions = {

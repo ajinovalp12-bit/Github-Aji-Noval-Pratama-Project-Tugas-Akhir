@@ -11,26 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('pesanan', function (Blueprint $table) {
-        $table->id('id_pesanan');
+        Schema::create('pesanan', function (Blueprint $table) {
+            $table->id('id_pesanan');
 
-        $table->foreignId('id_pengguna')
-            ->constrained('users')
-            ->cascadeOnDelete();
+            $table->foreignId('id_pengguna')
+                ->constrained('users')
+                ->cascadeOnDelete();
 
-        $table->string('kode_pesanan', 50)->unique();
-        $table->dateTime('tanggal_pesanan');
-        $table->decimal('total_harga', 12, 2);
-        $table->text('alamat_penerima')->nullable();
-        $table->string('nomor_telepon', 20);
-        $table->text('catatan')->nullable();
+            $table->string('kode_pesanan', 50)->unique();
+            $table->dateTime('tanggal_pesanan');
+            $table->decimal('total_harga', 12, 2);
+            $table->text('alamat_penerima')->nullable();
+            $table->string('nomor_telepon', 20);
+            $table->text('catatan')->nullable();
 
-        $table->string('status_pesanan', 30)
-            ->default('menunggu_pembayaran');
+            $table->string('status_pesanan', 30)
+                ->default('menunggu_pembayaran');
 
-        $table->timestamps();
-    });
-}
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

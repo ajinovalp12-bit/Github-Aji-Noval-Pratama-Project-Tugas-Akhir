@@ -12,6 +12,9 @@ class CreateNewUser implements CreatesNewUsers
 {
     use PasswordValidationRules, ProfileValidationRules;
 
+    /**
+     * @param  array{name: string, email: string, phone: string, password: string}  $input
+     */
     public function create(array $input): User
     {
         Validator::make($input, [

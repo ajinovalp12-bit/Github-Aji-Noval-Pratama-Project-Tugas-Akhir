@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import AdminLayout from '@/layouts/admin_layout';
 import { Head, Link, router } from '@inertiajs/react';
@@ -77,10 +76,7 @@ const statusStyle: Record<string, string> = {
     kadaluarsa: 'bg-gray-100 text-gray-600 ring-gray-200',
 };
 
-export default function PembayaranIndex({
-    pembayaran,
-    filters,
-}: Props) {
+export default function PembayaranIndex({ pembayaran, filters }: Props) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? '');
 
@@ -135,7 +131,8 @@ export default function PembayaranIndex({
                         </h1>
 
                         <p className="mt-2 text-sm text-gray-500">
-                            Pantau dan kelola seluruh transaksi pembayaran pelanggan.
+                            Pantau dan kelola seluruh transaksi pembayaran
+                            pelanggan.
                         </p>
                     </div>
 
@@ -168,59 +165,58 @@ export default function PembayaranIndex({
                                 Filter Pembayaran
                             </h2>
                             <p className="mt-1 text-sm text-gray-500">
-                                Cari transaksi berdasarkan kode transaksi, pesanan, atau pelanggan.
+                                Cari transaksi berdasarkan kode transaksi,
+                                pesanan, atau pelanggan.
                             </p>
                         </div>
                     </div>
 
-                    
-<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-    <div className="relative">
-        <Search
-            size={18}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
-        />
-        <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari kode transaksi, pesanan, atau pelanggan..."
-            className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
-        />
-    </div>
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                        <div className="relative">
+                            <Search
+                                size={18}
+                                className="absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-400"
+                            />
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Cari kode transaksi, pesanan, atau pelanggan..."
+                                className="w-full rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-sm text-gray-700 transition outline-none placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                            />
+                        </div>
 
-    <select
-        value={status}
-        onChange={(e) => setStatus(e.target.value)}
-        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
-    >
-        <option value="">Semua Status</option>
-        <option value="menunggu">Menunggu</option>
-        <option value="berhasil">Berhasil</option>
-        <option value="gagal">Gagal</option>
-        <option value="kadaluarsa">Kadaluarsa</option>
-    </select>
+                        <select
+                            value={status}
+                            onChange={(e) => setStatus(e.target.value)}
+                            className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                        >
+                            <option value="">Semua Status</option>
+                            <option value="menunggu">Menunggu</option>
+                            <option value="berhasil">Berhasil</option>
+                            <option value="gagal">Gagal</option>
+                            <option value="kadaluarsa">Kadaluarsa</option>
+                        </select>
 
-    <div className="flex justify-end gap-2 md:col-span-2">
-        <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm font-medium text-gray-600 transition hover:border-gray-300 hover:bg-gray-50"
-        >
-            <RotateCcw size={15} />
-            Reset
-        </button>
+                        <div className="flex justify-end gap-2 md:col-span-2">
+                            <button
+                                type="button"
+                                onClick={handleReset}
+                                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm font-medium text-gray-600 transition hover:border-gray-300 hover:bg-gray-50"
+                            >
+                                <RotateCcw size={15} />
+                                Reset
+                            </button>
 
-        <button
-            type="submit"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[0.98]"
-        >
-            <Search size={16} />
-            Cari Transaksi
-        </button>
-    </div>
-</div>
-
+                            <button
+                                type="submit"
+                                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[0.98]"
+                            >
+                                <Search size={16} />
+                                Cari Transaksi
+                            </button>
+                        </div>
+                    </div>
                 </form>
 
                 {/* Transaction Table */}
@@ -247,17 +243,35 @@ export default function PembayaranIndex({
 
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[1150px] text-left text-sm">
-                            <thead className="bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
+                            <thead className="bg-gray-50/80 text-xs tracking-wide text-gray-500 uppercase">
                                 <tr>
-                                    <th className="px-5 py-4 font-semibold">No.</th>
-                                    <th className="px-5 py-4 font-semibold">Kode Transaksi</th>
-                                    <th className="px-5 py-4 font-semibold">Kode Pesanan</th>
-                                    <th className="px-5 py-4 font-semibold">Pelanggan</th>
-                                    <th className="px-5 py-4 font-semibold">Metode</th>
-                                    <th className="px-5 py-4 font-semibold">Jumlah</th>
-                                    <th className="px-5 py-4 font-semibold">Status</th>
-                                    <th className="px-5 py-4 font-semibold">Waktu Bayar</th>
-                                    <th className="px-5 py-4 text-center font-semibold">Aksi</th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        No.
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Kode Transaksi
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Kode Pesanan
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Pelanggan
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Metode
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Jumlah
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Status
+                                    </th>
+                                    <th className="px-5 py-4 font-semibold">
+                                        Waktu Bayar
+                                    </th>
+                                    <th className="px-5 py-4 text-center font-semibold">
+                                        Aksi
+                                    </th>
                                 </tr>
                             </thead>
 
@@ -269,7 +283,10 @@ export default function PembayaranIndex({
                                             className="transition-colors hover:bg-red-50/30"
                                         >
                                             <td className="px-5 py-4 text-gray-500">
-                                                {(pembayaran.current_page - 1) * 10 + index + 1}
+                                                {(pembayaran.current_page - 1) *
+                                                    10 +
+                                                    index +
+                                                    1}
                                             </td>
 
                                             <td className="px-5 py-4">
@@ -291,7 +308,9 @@ export default function PembayaranIndex({
                                                     </div>
                                                     <div className="min-w-0">
                                                         <p className="font-medium text-gray-800">
-                                                            {item.nama_pelanggan}
+                                                            {
+                                                                item.nama_pelanggan
+                                                            }
                                                         </p>
                                                         <p className="mt-0.5 text-xs text-gray-500">
                                                             {item.email}
@@ -305,19 +324,27 @@ export default function PembayaranIndex({
                                             </td>
 
                                             <td className="px-5 py-4 font-semibold text-gray-800">
-                                                {formatRupiah(Number(item.jumlah_pembayaran))}
+                                                {formatRupiah(
+                                                    Number(
+                                                        item.jumlah_pembayaran,
+                                                    ),
+                                                )}
                                             </td>
 
                                             <td className="px-5 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
-                                                        statusStyle[item.status_pembayaran] ??
+                                                        statusStyle[
+                                                            item
+                                                                .status_pembayaran
+                                                        ] ??
                                                         'bg-gray-100 text-gray-700 ring-gray-200'
                                                     }`}
                                                 >
                                                     <span className="size-1.5 rounded-full bg-current" />
-                                                    {statusLabel[item.status_pembayaran] ??
-                                                        item.status_pembayaran}
+                                                    {statusLabel[
+                                                        item.status_pembayaran
+                                                    ] ?? item.status_pembayaran}
                                                 </span>
                                             </td>
 
@@ -328,7 +355,9 @@ export default function PembayaranIndex({
                                                         className="shrink-0 text-gray-400"
                                                     />
                                                     <span className="text-xs">
-                                                        {formatTanggal(item.waktu_pembayaran)}
+                                                        {formatTanggal(
+                                                            item.waktu_pembayaran,
+                                                        )}
                                                     </span>
                                                 </div>
                                             </td>
@@ -346,7 +375,10 @@ export default function PembayaranIndex({
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={9} className="px-5 py-16 text-center">
+                                        <td
+                                            colSpan={9}
+                                            className="px-5 py-16 text-center"
+                                        >
                                             <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400">
                                                 <CreditCard size={25} />
                                             </div>
@@ -354,7 +386,8 @@ export default function PembayaranIndex({
                                                 Belum Ada Transaksi
                                             </h3>
                                             <p className="mt-1 text-sm text-gray-500">
-                                                Data pembayaran yang sesuai belum ditemukan.
+                                                Data pembayaran yang sesuai
+                                                belum ditemukan.
                                             </p>
                                         </td>
                                     </tr>
@@ -373,8 +406,8 @@ export default function PembayaranIndex({
                             dari{' '}
                             <span className="font-semibold text-gray-800">
                                 {pembayaran.last_page}
-                            </span>
-                            {' '}({pembayaran.total} transaksi)
+                            </span>{' '}
+                            ({pembayaran.total} transaksi)
                         </p>
 
                         <div className="flex flex-wrap gap-1.5">

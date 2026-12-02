@@ -1,4 +1,3 @@
-
 import { Form, Head } from '@inertiajs/react';
 import { LoaderCircle, Mail } from 'lucide-react';
 import InputError from '@/components/input-error';
@@ -21,8 +20,8 @@ export default function ForgotPassword({ status }: { status?: string }) {
                     </div>
 
                     <p className="text-sm leading-6 text-slate-500">
-                        Masukkan alamat email yang terdaftar. Kami akan mengirimkan
-                        tautan untuk mengatur ulang password Anda.
+                        Masukkan alamat email yang terdaftar. Kami akan
+                        mengirimkan tautan untuk mengatur ulang password Anda.
                     </p>
                 </div>
 

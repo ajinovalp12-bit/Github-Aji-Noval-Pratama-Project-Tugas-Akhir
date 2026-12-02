@@ -53,7 +53,8 @@ export default function Tentang({ perusahaan }: Props) {
         {
             icon: Flame,
             judul: 'Alat Pemadam Api Ringan',
-            deskripsi: 'Berbagai pilihan APAR untuk kebutuhan perlindungan kebakaran.',
+            deskripsi:
+                'Berbagai pilihan APAR untuk kebutuhan perlindungan kebakaran.',
         },
         {
             icon: ShieldCheck,
@@ -78,7 +79,8 @@ export default function Tentang({ perusahaan }: Props) {
         {
             icon: CheckCircle2,
             judul: 'Kebutuhan Proteksi',
-            deskripsi: 'Dukungan kebutuhan produk dan layanan keselamatan kebakaran.',
+            deskripsi:
+                'Dukungan kebutuhan produk dan layanan keselamatan kebakaran.',
         },
     ];
 
@@ -89,17 +91,17 @@ export default function Tentang({ perusahaan }: Props) {
             <div className="min-h-screen bg-slate-50">
                 {/* HERO */}
                 <section className="relative overflow-hidden bg-slate-950">
-                    <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-red-600/20 blur-3xl" />
+                    <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-red-600/20 blur-3xl" />
                     <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-red-600/10 blur-3xl" />
 
-                   <div className="relative mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-10 lg:py-24">
-                       <div className="relative z-10 min-w-0">
+                    <div className="relative mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-10 lg:py-24">
+                        <div className="relative z-10 min-w-0">
                             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300">
                                 <ShieldCheck size={17} />
                                 Mengenal Perusahaan Kami
                             </div>
 
-                            <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            <h1 className="max-w-2xl text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                                 Mengenal Lebih Dekat{' '}
                                 <span className="text-red-500">
                                     {perusahaan.nama_perusahaan}
@@ -129,7 +131,7 @@ export default function Tentang({ perusahaan }: Props) {
                             </div>
                         </div>
 
-                        <div className="relative mx-auto w-full min-w-0 max-w-xl">
+                        <div className="relative mx-auto w-full max-w-xl min-w-0">
                             <div className="absolute -inset-4 rounded-[2rem] bg-red-600/20 blur-2xl" />
 
                             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-2 shadow-2xl">
@@ -139,7 +141,7 @@ export default function Tentang({ perusahaan }: Props) {
                                     className="aspect-[5/4] w-full rounded-[1.5rem] object-cover"
                                 />
 
-                                <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-slate-950/90 p-4 shadow-xl backdrop-blur-md sm:bottom-8 sm:left-8 sm:right-8">
+                                <div className="absolute right-6 bottom-6 left-6 rounded-2xl border border-white/10 bg-slate-950/90 p-4 shadow-xl backdrop-blur-md sm:right-8 sm:bottom-8 sm:left-8">
                                     <div className="flex items-center gap-3">
                                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-600">
                                             <Flame className="h-6 w-6 text-white" />
@@ -149,7 +151,8 @@ export default function Tentang({ perusahaan }: Props) {
                                                 Proteksi dan Keselamatan
                                             </p>
                                             <p className="mt-1 text-xs leading-5 text-slate-300 sm:text-sm">
-                                                Mendukung kebutuhan perlindungan dari risiko kebakaran.
+                                                Mendukung kebutuhan perlindungan
+                                                dari risiko kebakaran.
                                             </p>
                                         </div>
                                     </div>
@@ -163,11 +166,11 @@ export default function Tentang({ perusahaan }: Props) {
                 <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
                     <div className="grid items-center gap-12 lg:grid-cols-2">
                         <div>
-                            <span className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
+                            <span className="text-sm font-bold tracking-[0.2em] text-red-600 uppercase">
                                 Profil Perusahaan
                             </span>
 
-                            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+                            <h2 className="mt-3 text-3xl leading-tight font-extrabold text-slate-900 sm:text-4xl">
                                 Mengenal Lebih Dekat Bidang Usaha Kami
                             </h2>
 
@@ -179,7 +182,10 @@ export default function Tentang({ perusahaan }: Props) {
                             </p>
 
                             <p className="mt-4 text-base leading-8 text-slate-600">
-                                Melalui berbagai pilihan produk dan layanan, perusahaan berupaya mendukung kebutuhan perlindungan kebakaran serta keselamatan kerja bagi pelanggan.
+                                Melalui berbagai pilihan produk dan layanan,
+                                perusahaan berupaya mendukung kebutuhan
+                                perlindungan kebakaran serta keselamatan kerja
+                                bagi pelanggan.
                             </p>
 
                             <Link
@@ -198,7 +204,8 @@ export default function Tentang({ perusahaan }: Props) {
                                     Keselamatan
                                 </h3>
                                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                                    Mendukung kebutuhan perlindungan dan keamanan.
+                                    Mendukung kebutuhan perlindungan dan
+                                    keamanan.
                                 </p>
                             </div>
 
@@ -218,7 +225,8 @@ export default function Tentang({ perusahaan }: Props) {
                                     Layanan
                                 </h3>
                                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                                    Layanan yang berkaitan dengan proteksi kebakaran.
+                                    Layanan yang berkaitan dengan proteksi
+                                    kebakaran.
                                 </p>
                             </div>
 
@@ -228,7 +236,8 @@ export default function Tentang({ perusahaan }: Props) {
                                     Pelanggan
                                 </h3>
                                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                                    Mempermudah pelanggan memperoleh informasi kebutuhan.
+                                    Mempermudah pelanggan memperoleh informasi
+                                    kebutuhan.
                                 </p>
                             </div>
                         </div>
@@ -239,14 +248,16 @@ export default function Tentang({ perusahaan }: Props) {
                 <section className="border-y border-slate-200 bg-white">
                     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
                         <div className="mx-auto max-w-2xl text-center">
-                            <span className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
+                            <span className="text-sm font-bold tracking-[0.2em] text-red-600 uppercase">
                                 Nilai Perusahaan
                             </span>
                             <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
                                 Hal yang Menjadi Fokus Kami
                             </h2>
                             <p className="mt-4 leading-7 text-slate-600">
-                                Kami berupaya mendukung kebutuhan pelanggan melalui produk dan layanan yang berkaitan dengan keselamatan.
+                                Kami berupaya mendukung kebutuhan pelanggan
+                                melalui produk dan layanan yang berkaitan dengan
+                                keselamatan.
                             </p>
                         </div>
 
@@ -286,14 +297,15 @@ export default function Tentang({ perusahaan }: Props) {
                 <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                         <div className="max-w-2xl">
-                            <span className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
+                            <span className="text-sm font-bold tracking-[0.2em] text-red-600 uppercase">
                                 Bidang Produk dan Jasa
                             </span>
                             <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
                                 Kebutuhan Keselamatan dan Proteksi Kebakaran
                             </h2>
                             <p className="mt-4 leading-7 text-slate-600">
-                                Berbagai produk dan layanan yang tersedia untuk mendukung kebutuhan keselamatan pelanggan.
+                                Berbagai produk dan layanan yang tersedia untuk
+                                mendukung kebutuhan keselamatan pelanggan.
                             </p>
                         </div>
 
@@ -337,14 +349,19 @@ export default function Tentang({ perusahaan }: Props) {
                 <section className="overflow-hidden bg-slate-950">
                     <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-10 lg:py-20">
                         <div>
-                            <span className="text-sm font-bold uppercase tracking-[0.2em] text-red-400">
+                            <span className="text-sm font-bold tracking-[0.2em] text-red-400 uppercase">
                                 Komitmen Kami
                             </span>
-                            <h2 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                            <h2 className="mt-3 text-3xl leading-tight font-extrabold text-white sm:text-4xl">
                                 Mendukung Lingkungan yang Lebih Aman
                             </h2>
                             <p className="mt-6 leading-8 text-slate-300">
-                                Kesiapan perlengkapan keselamatan merupakan salah satu bagian penting dalam upaya perlindungan. Karena itu, kami berupaya menyediakan produk dan layanan yang berkaitan dengan kebutuhan proteksi kebakaran dan keselamatan kerja.
+                                Kesiapan perlengkapan keselamatan merupakan
+                                salah satu bagian penting dalam upaya
+                                perlindungan. Karena itu, kami berupaya
+                                menyediakan produk dan layanan yang berkaitan
+                                dengan kebutuhan proteksi kebakaran dan
+                                keselamatan kerja.
                             </p>
                         </div>
 
@@ -358,18 +375,22 @@ export default function Tentang({ perusahaan }: Props) {
                             </h3>
 
                             <p className="mt-3 leading-7 text-slate-400">
-                                Menyediakan informasi, produk, dan layanan yang membantu pelanggan memenuhi kebutuhan keselamatan dan perlindungan kebakaran.
+                                Menyediakan informasi, produk, dan layanan yang
+                                membantu pelanggan memenuhi kebutuhan
+                                keselamatan dan perlindungan kebakaran.
                             </p>
 
                             <div className="mt-6 flex flex-wrap gap-2">
-                                {['APAR', 'Hydrant', 'K3', 'Refill APAR'].map((item) => (
-                                    <span
-                                        key={item}
-                                        className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300"
-                                    >
-                                        {item}
-                                    </span>
-                                ))}
+                                {['APAR', 'Hydrant', 'K3', 'Refill APAR'].map(
+                                    (item) => (
+                                        <span
+                                            key={item}
+                                            className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300"
+                                        >
+                                            {item}
+                                        </span>
+                                    ),
+                                )}
                             </div>
                         </div>
                     </div>
@@ -380,14 +401,16 @@ export default function Tentang({ perusahaan }: Props) {
                     <div className="overflow-hidden rounded-3xl bg-red-600 shadow-xl shadow-red-950/10">
                         <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-12">
                             <div>
-                                <span className="text-sm font-bold uppercase tracking-[0.2em] text-red-100">
+                                <span className="text-sm font-bold tracking-[0.2em] text-red-100 uppercase">
                                     Hubungi Kami
                                 </span>
-                                <h2 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                                <h2 className="mt-3 text-3xl leading-tight font-extrabold text-white sm:text-4xl">
                                     Kami Siap Membantu Kebutuhan Anda
                                 </h2>
                                 <p className="mt-5 max-w-lg leading-7 text-red-100">
-                                    Hubungi perusahaan melalui informasi kontak yang tersedia atau jelajahi katalog produk dan layanan kami.
+                                    Hubungi perusahaan melalui informasi kontak
+                                    yang tersedia atau jelajahi katalog produk
+                                    dan layanan kami.
                                 </p>
 
                                 <Link
@@ -404,7 +427,9 @@ export default function Tentang({ perusahaan }: Props) {
                                     <div className="flex gap-4 rounded-2xl border border-white/20 bg-white/10 p-5">
                                         <MapPin className="mt-1 shrink-0 text-white" />
                                         <div>
-                                            <p className="font-bold text-white">Alamat</p>
+                                            <p className="font-bold text-white">
+                                                Alamat
+                                            </p>
                                             <p className="mt-1 text-sm leading-6 text-red-100">
                                                 {perusahaan.alamat}
                                             </p>
@@ -416,7 +441,9 @@ export default function Tentang({ perusahaan }: Props) {
                                     <div className="flex gap-4 rounded-2xl border border-white/20 bg-white/10 p-5">
                                         <Phone className="mt-1 shrink-0 text-white" />
                                         <div>
-                                            <p className="font-bold text-white">Telepon</p>
+                                            <p className="font-bold text-white">
+                                                Telepon
+                                            </p>
                                             <p className="mt-1 text-sm text-red-100">
                                                 {perusahaan.nomor_telepon}
                                             </p>
@@ -428,8 +455,10 @@ export default function Tentang({ perusahaan }: Props) {
                                     <div className="flex gap-4 rounded-2xl border border-white/20 bg-white/10 p-5">
                                         <Mail className="mt-1 shrink-0 text-white" />
                                         <div>
-                                            <p className="font-bold text-white">Email</p>
-                                            <p className="mt-1 break-all text-sm text-red-100">
+                                            <p className="font-bold text-white">
+                                                Email
+                                            </p>
+                                            <p className="mt-1 text-sm break-all text-red-100">
                                                 {perusahaan.email}
                                             </p>
                                         </div>
@@ -440,7 +469,8 @@ export default function Tentang({ perusahaan }: Props) {
                                     !perusahaan.nomor_telepon &&
                                     !perusahaan.email && (
                                         <p className="rounded-2xl border border-white/20 bg-white/10 p-5 text-sm leading-7 text-white">
-                                            Informasi kontak perusahaan belum tersedia.
+                                            Informasi kontak perusahaan belum
+                                            tersedia.
                                         </p>
                                     )}
                             </div>

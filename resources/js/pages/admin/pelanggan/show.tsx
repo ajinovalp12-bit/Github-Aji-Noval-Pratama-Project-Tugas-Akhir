@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -151,7 +150,7 @@ function Show({ pelanggan, pesanan }: Props) {
                                             Alamat Email
                                         </span>
                                     </div>
-                                    <p className="break-all text-sm font-semibold text-gray-800">
+                                    <p className="text-sm font-semibold break-all text-gray-800">
                                         {pelanggan.email}
                                     </p>
                                 </div>
@@ -187,7 +186,10 @@ function Show({ pelanggan, pesanan }: Props) {
                     <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                         <div className="border-b border-gray-100 px-5 py-4 sm:px-6">
                             <div className="flex items-center gap-2">
-                                <ShoppingBag size={18} className="text-red-600" />
+                                <ShoppingBag
+                                    size={18}
+                                    className="text-red-600"
+                                />
                                 <h2 className="font-semibold text-gray-900">
                                     Ringkasan Transaksi
                                 </h2>
@@ -217,7 +219,7 @@ function Show({ pelanggan, pesanan }: Props) {
                                 <p className="text-sm font-medium text-gray-500">
                                     Akumulasi Nilai Pesanan
                                 </p>
-                                <p className="mt-2 break-words text-xl font-bold text-gray-900 sm:text-2xl">
+                                <p className="mt-2 text-xl font-bold break-words text-gray-900 sm:text-2xl">
                                     {formatRupiah(totalTransaksi)}
                                 </p>
                                 <p className="mt-1 text-xs text-gray-500">
@@ -233,7 +235,10 @@ function Show({ pelanggan, pesanan }: Props) {
                     <div className="flex flex-col justify-between gap-2 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                         <div>
                             <div className="flex items-center gap-2">
-                                <ClipboardList size={18} className="text-red-600" />
+                                <ClipboardList
+                                    size={18}
+                                    className="text-red-600"
+                                />
                                 <h2 className="font-semibold text-gray-900">
                                     Riwayat Pesanan
                                 </h2>
@@ -251,14 +256,18 @@ function Show({ pelanggan, pesanan }: Props) {
                     {pesanan.length > 0 ? (
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[800px] text-left text-sm">
-                                <thead className="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <thead className="bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                                     <tr>
                                         <th className="px-5 py-4">No.</th>
-                                        <th className="px-5 py-4">Kode Pesanan</th>
+                                        <th className="px-5 py-4">
+                                            Kode Pesanan
+                                        </th>
                                         <th className="px-5 py-4">Tanggal</th>
                                         <th className="px-5 py-4">Total</th>
                                         <th className="px-5 py-4">Status</th>
-                                        <th className="px-5 py-4 text-center">Aksi</th>
+                                        <th className="px-5 py-4 text-center">
+                                            Aksi
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
@@ -274,26 +283,31 @@ function Show({ pelanggan, pesanan }: Props) {
                                                 {item.kode_pesanan}
                                             </td>
                                             <td className="px-5 py-4 whitespace-nowrap text-gray-600">
-                                                {formatDate(item.tanggal_pesanan)}
+                                                {formatDate(
+                                                    item.tanggal_pesanan,
+                                                )}
                                             </td>
-                                            <td className="px-5 py-4 whitespace-nowrap font-semibold text-gray-800">
+                                            <td className="px-5 py-4 font-semibold whitespace-nowrap text-gray-800">
                                                 {formatRupiah(item.total_harga)}
                                             </td>
                                             <td className="px-5 py-4">
                                                 <span
                                                     className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
-                                                        statusStyle[item.status_pesanan] ??
+                                                        statusStyle[
+                                                            item.status_pesanan
+                                                        ] ??
                                                         'bg-gray-100 text-gray-700 ring-gray-500/20'
                                                     }`}
                                                 >
-                                                    {statusLabel[item.status_pesanan] ??
-                                                        item.status_pesanan}
+                                                    {statusLabel[
+                                                        item.status_pesanan
+                                                    ] ?? item.status_pesanan}
                                                 </span>
                                             </td>
                                             <td className="px-5 py-4 text-center">
                                                 <Link
                                                     href={`/admin/pesanan/${item.id_pesanan}`}
-                                                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100"
+                                                    className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-red-600 transition hover:bg-red-100"
                                                 >
                                                     Lihat Pesanan
                                                     <ArrowUpRight size={14} />

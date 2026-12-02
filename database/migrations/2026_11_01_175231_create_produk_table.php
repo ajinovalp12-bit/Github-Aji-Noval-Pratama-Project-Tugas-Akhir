@@ -10,23 +10,23 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('produk', function (Blueprint $table) {
-        $table->id('id_produk');
-        $table->foreignId('id_kategori')
-            ->constrained('kategori_produk', 'id_kategori')
-            ->cascadeOnDelete();
+    {
+        Schema::create('produk', function (Blueprint $table) {
+            $table->id('id_produk');
+            $table->foreignId('id_kategori')
+                ->constrained('kategori_produk', 'id_kategori')
+                ->cascadeOnDelete();
 
-        $table->string('nama_produk');
-        $table->string('kode_produk', 50)->unique();
-        $table->text('deskripsi')->nullable();
-        $table->decimal('harga', 12, 2);
-        $table->integer('stok')->default(0);
-        $table->string('gambar')->nullable();
-        $table->string('status', 20)->default('aktif');
-        $table->timestamps();
-    });
-}
+            $table->string('nama_produk');
+            $table->string('kode_produk', 50)->unique();
+            $table->text('deskripsi')->nullable();
+            $table->decimal('harga', 12, 2);
+            $table->integer('stok')->default(0);
+            $table->string('gambar')->nullable();
+            $table->string('status', 20)->default('aktif');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

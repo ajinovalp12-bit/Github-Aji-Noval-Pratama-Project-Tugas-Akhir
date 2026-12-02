@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class ProfilController extends Controller
 {
@@ -18,7 +20,7 @@ class ProfilController extends Controller
         );
     }
 
-    public function index()
+    public function index(): Response
     {
         $this->pastikanPelanggan();
 
@@ -31,7 +33,7 @@ class ProfilController extends Controller
         ]);
     }
 
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $this->pastikanPelanggan();
 

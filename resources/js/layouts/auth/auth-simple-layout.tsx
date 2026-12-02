@@ -8,20 +8,17 @@ export default function AuthSimpleLayout({
 }: AuthLayoutProps) {
     return (
         <div className="relative flex min-h-svh items-center justify-center overflow-hidden bg-slate-50 px-5 py-10">
-            <div className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-red-100/70 blur-3xl" />
+            <div className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-red-100/70 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-red-100/60 blur-3xl" />
 
             <div className="relative w-full max-w-md">
                 <div className="mb-8 text-center">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-3"
-                    >
+                    <Link href="/" className="inline-flex items-center gap-3">
                         <img
-    src="/images/logo-cahaya-indo-proteksi.png"
-    alt="Logo CV Cahaya Indo Proteksi"
-    className="h-24 w-auto object-contain"
-/>
+                            src="/images/logo-cahaya-indo-proteksi.png"
+                            alt="Logo CV Cahaya Indo Proteksi"
+                            className="h-24 w-auto object-contain"
+                        />
                     </Link>
                 </div>
 

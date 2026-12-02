@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Inertia\Response;
 use Throwable;
 
 class JasaController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $jasa = DB::table('jasa')
             ->select(
@@ -31,7 +33,7 @@ class JasaController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nama_jasa' => 'required|string|max:255',
@@ -56,13 +58,13 @@ class JasaController extends Controller
             ->with('success', 'Jasa berhasil ditambahkan.');
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $jasa = DB::table('jasa')
             ->where('id_jasa', $id)
             ->first();
 
-        if (!$jasa) {
+        if (! $jasa) {
             return redirect()->route('admin.jasa.index')
                 ->with('error', 'Jasa tidak ditemukan.');
         }
@@ -107,13 +109,13 @@ class JasaController extends Controller
             ->with('success', 'Jasa berhasil diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         $jasa = DB::table('jasa')
             ->where('id_jasa', $id)
             ->first();
 
-        if (!$jasa) {
+        if (! $jasa) {
             return redirect()->route('admin.jasa.index')
                 ->with('error', 'Jasa tidak ditemukan.');
         }

@@ -3,14 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PembayaranController extends Controller
 {
     // Menampilkan daftar pembayaran
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         $query = DB::table('pembayaran')
             ->join(
@@ -75,7 +77,7 @@ class PembayaranController extends Controller
     }
 
     // Melihat detail pembayaran
-    public function show($id)
+    public function show(int $id): Response|RedirectResponse
     {
         $pembayaran = DB::table('pembayaran')
             ->join(
@@ -102,7 +104,7 @@ class PembayaranController extends Controller
             )
             ->first();
 
-        if (!$pembayaran) {
+        if (! $pembayaran) {
             return redirect()->route('admin.pembayaran.index')
                 ->with('error', 'Data pembayaran tidak ditemukan.');
         }
@@ -112,4 +114,3 @@ class PembayaranController extends Controller
         ]);
     }
 }
-

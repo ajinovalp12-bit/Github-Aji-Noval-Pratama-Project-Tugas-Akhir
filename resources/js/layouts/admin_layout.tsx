@@ -1,4 +1,3 @@
-
 import type { ReactNode } from 'react';
 import {
     SidebarProvider,
@@ -30,7 +29,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     </div>
                 </header>
 
-                <main className="min-w-0 w-full flex-1 p-4 md:p-6">
+                <main className="w-full min-w-0 flex-1 p-4 md:p-6">
                     {children}
                 </main>
             </SidebarInset>

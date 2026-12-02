@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -80,7 +79,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
     const [filterStatus, setFilterStatus] = useState('semua');
 
     const totalAktif = produk.filter((item) => item.status === 'aktif').length;
-    const totalNonaktif = produk.filter((item) => item.status === 'nonaktif').length;
+    const totalNonaktif = produk.filter(
+        (item) => item.status === 'nonaktif',
+    ).length;
     const stokMenipis = produk.filter((item) => item.stok <= 5).length;
 
     const produkTersaring = useMemo(() => {
@@ -96,8 +97,7 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                 String(item.id_kategori) === filterKategori;
 
             const cocokStatus =
-                filterStatus === 'semua' ||
-                item.status === filterStatus;
+                filterStatus === 'semua' || item.status === filterStatus;
 
             return cocokSearch && cocokKategori && cocokStatus;
         });
@@ -256,7 +256,8 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                             Data Produk
                         </h2>
                         <p className="mt-1 text-sm text-gray-500">
-                            Kelola informasi, harga, stok, dan ketersediaan produk.
+                            Kelola informasi, harga, stok, dan ketersediaan
+                            produk.
                         </p>
                     </div>
 
@@ -289,7 +290,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                             {item.nilai}
                                         </p>
                                     </div>
-                                    <div className={`rounded-xl p-3 ${item.warna}`}>
+                                    <div
+                                        className={`rounded-xl p-3 ${item.warna}`}
+                                    >
                                         <Icon size={21} />
                                     </div>
                                 </div>
@@ -307,7 +310,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
                             <div>
                                 <h3 className="text-lg font-bold text-gray-900">
-                                    {editId !== null ? 'Edit Produk' : 'Tambah Produk Baru'}
+                                    {editId !== null
+                                        ? 'Edit Produk'
+                                        : 'Tambah Produk Baru'}
                                 </h3>
                                 <p className="mt-1 text-sm text-gray-500">
                                     Lengkapi informasi produk di bawah ini.
@@ -327,106 +332,157 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Nama Produk <span className="text-red-600">*</span>
+                                        Nama Produk{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <input
                                         type="text"
                                         value={form.nama_produk}
-                                        onChange={(e) => setForm({ ...form, nama_produk: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                nama_produk: e.target.value,
+                                            })
+                                        }
                                         placeholder="Contoh: APAR Powder 3 Kg"
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
                                     {errors.nama_produk && (
-                                        <p className="mt-1.5 text-xs text-red-600">{errors.nama_produk}</p>
+                                        <p className="mt-1.5 text-xs text-red-600">
+                                            {errors.nama_produk}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Kode Produk <span className="text-red-600">*</span>
+                                        Kode Produk{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <input
                                         type="text"
                                         value={form.kode_produk}
-                                        onChange={(e) => setForm({ ...form, kode_produk: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                kode_produk: e.target.value,
+                                            })
+                                        }
                                         placeholder="Contoh: APAR-003"
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
                                     {errors.kode_produk && (
-                                        <p className="mt-1.5 text-xs text-red-600">{errors.kode_produk}</p>
+                                        <p className="mt-1.5 text-xs text-red-600">
+                                            {errors.kode_produk}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Kategori Produk <span className="text-red-600">*</span>
+                                        Kategori Produk{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <select
                                         value={form.id_kategori}
-                                        onChange={(e) => setForm({ ...form, id_kategori: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                id_kategori: e.target.value,
+                                            })
+                                        }
                                         required
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     >
                                         <option value="">Pilih kategori</option>
                                         {kategori.map((item) => (
-                                            <option key={item.id_kategori} value={item.id_kategori}>
+                                            <option
+                                                key={item.id_kategori}
+                                                value={item.id_kategori}
+                                            >
                                                 {item.nama_kategori}
                                             </option>
                                         ))}
                                     </select>
                                     {errors.id_kategori && (
-                                        <p className="mt-1.5 text-xs text-red-600">{errors.id_kategori}</p>
+                                        <p className="mt-1.5 text-xs text-red-600">
+                                            {errors.id_kategori}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Harga (Rp) <span className="text-red-600">*</span>
+                                        Harga (Rp){' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <input
                                         type="number"
                                         min="0"
                                         value={form.harga}
-                                        onChange={(e) => setForm({ ...form, harga: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                harga: e.target.value,
+                                            })
+                                        }
                                         placeholder="Masukkan harga produk"
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
                                     {errors.harga && (
-                                        <p className="mt-1.5 text-xs text-red-600">{errors.harga}</p>
+                                        <p className="mt-1.5 text-xs text-red-600">
+                                            {errors.harga}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Stok <span className="text-red-600">*</span>
+                                        Stok{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <input
                                         type="number"
                                         min="0"
                                         value={form.stok}
-                                        onChange={(e) => setForm({ ...form, stok: e.target.value })}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                stok: e.target.value,
+                                            })
+                                        }
                                         required
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     />
                                     {errors.stok && (
-                                        <p className="mt-1.5 text-xs text-red-600">{errors.stok}</p>
+                                        <p className="mt-1.5 text-xs text-red-600">
+                                            {errors.stok}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-gray-700">
-                                        Status Produk <span className="text-red-600">*</span>
+                                        Status Produk{' '}
+                                        <span className="text-red-600">*</span>
                                     </label>
                                     <select
                                         value={form.status}
-                                        onChange={(e) => setForm({ ...form, status: e.target.value })}
-                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                status: e.target.value,
+                                            })
+                                        }
+                                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                     >
                                         <option value="aktif">Aktif</option>
-                                        <option value="nonaktif">Nonaktif</option>
+                                        <option value="nonaktif">
+                                            Nonaktif
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -437,13 +493,20 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                 </label>
                                 <textarea
                                     value={form.deskripsi}
-                                    onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
+                                    onChange={(e) =>
+                                        setForm({
+                                            ...form,
+                                            deskripsi: e.target.value,
+                                        })
+                                    }
                                     rows={4}
                                     placeholder="Tuliskan deskripsi atau informasi produk..."
-                                    className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                    className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                 />
                                 {errors.deskripsi && (
-                                    <p className="mt-1.5 text-xs text-red-600">{errors.deskripsi}</p>
+                                    <p className="mt-1.5 text-xs text-red-600">
+                                        {errors.deskripsi}
+                                    </p>
                                 )}
                             </div>
 
@@ -463,7 +526,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                             ) : (
                                                 <div className="flex flex-col items-center gap-2 text-gray-400">
                                                     <ImagePlus size={30} />
-                                                    <span className="text-xs">Belum ada gambar</span>
+                                                    <span className="text-xs">
+                                                        Belum ada gambar
+                                                    </span>
                                                 </div>
                                             )}
                                         </div>
@@ -472,15 +537,24 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                             <input
                                                 type="file"
                                                 accept="image/jpeg,image/png,image/webp"
-                                                onChange={(e) => handlePilihGambar(e.target.files?.[0] ?? null)}
+                                                onChange={(e) =>
+                                                    handlePilihGambar(
+                                                        e.target.files?.[0] ??
+                                                            null,
+                                                    )
+                                                }
                                                 className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-lg file:border-0 file:bg-red-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-red-700 hover:file:bg-red-100"
                                             />
                                             <p className="mt-3 text-xs leading-5 text-gray-500">
-                                                Format gambar JPG, JPEG, PNG, atau WEBP. Ukuran maksimal 2 MB.
-                                                {editId !== null && ' Kosongkan jika tidak ingin mengganti gambar lama.'}
+                                                Format gambar JPG, JPEG, PNG,
+                                                atau WEBP. Ukuran maksimal 2 MB.
+                                                {editId !== null &&
+                                                    ' Kosongkan jika tidak ingin mengganti gambar lama.'}
                                             </p>
                                             {errors.gambar && (
-                                                <p className="mt-2 text-xs text-red-600">{errors.gambar}</p>
+                                                <p className="mt-2 text-xs text-red-600">
+                                                    {errors.gambar}
+                                                </p>
                                             )}
                                         </div>
                                     </div>
@@ -502,7 +576,11 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     <Save size={17} />
-                                    {processing ? 'Menyimpan...' : editId !== null ? 'Simpan Perubahan' : 'Simpan Produk'}
+                                    {processing
+                                        ? 'Menyimpan...'
+                                        : editId !== null
+                                          ? 'Simpan Perubahan'
+                                          : 'Simpan Produk'}
                                 </button>
                             </div>
                         </form>
@@ -518,7 +596,8 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                     Daftar Produk
                                 </h3>
                                 <p className="mt-1 text-sm text-gray-500">
-                                    Menampilkan {produkTersaring.length} dari {produk.length} produk.
+                                    Menampilkan {produkTersaring.length} dari{' '}
+                                    {produk.length} produk.
                                 </p>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-gray-400">
@@ -532,25 +611,30 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                             <div className="relative xl:col-span-2">
                                 <Search
                                     size={18}
-                                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className="absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-400"
                                 />
                                 <input
                                     type="text"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Cari nama atau kode produk..."
-                                    className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                    className="w-full rounded-xl border border-gray-200 py-3 pr-4 pl-10 text-sm transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
                                 />
                             </div>
 
                             <select
                                 value={filterKategori}
-                                onChange={(e) => setFilterKategori(e.target.value)}
+                                onChange={(e) =>
+                                    setFilterKategori(e.target.value)
+                                }
                                 className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                             >
                                 <option value="semua">Semua Kategori</option>
                                 {kategori.map((item) => (
-                                    <option key={item.id_kategori} value={item.id_kategori}>
+                                    <option
+                                        key={item.id_kategori}
+                                        value={item.id_kategori}
+                                    >
                                         {item.nama_kategori}
                                     </option>
                                 ))}
@@ -558,7 +642,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
 
                             <select
                                 value={filterStatus}
-                                onChange={(e) => setFilterStatus(e.target.value)}
+                                onChange={(e) =>
+                                    setFilterStatus(e.target.value)
+                                }
                                 className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                             >
                                 <option value="semua">Semua Status</option>
@@ -567,7 +653,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                             </select>
                         </div>
 
-                        {(search || filterKategori !== 'semua' || filterStatus !== 'semua') && (
+                        {(search ||
+                            filterKategori !== 'semua' ||
+                            filterStatus !== 'semua') && (
                             <button
                                 type="button"
                                 onClick={resetFilter}
@@ -583,21 +671,28 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                         <Table>
                             <TableHeader>
                                 <TableRow className="bg-gray-50/80 hover:bg-gray-50/80">
-                                    <TableHead className="w-14 text-center">No.</TableHead>
+                                    <TableHead className="w-14 text-center">
+                                        No.
+                                    </TableHead>
                                     <TableHead>Produk</TableHead>
                                     <TableHead>Kode Produk</TableHead>
                                     <TableHead>Kategori</TableHead>
                                     <TableHead>Harga</TableHead>
                                     <TableHead>Stok</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead className="text-center">Aksi</TableHead>
+                                    <TableHead className="text-center">
+                                        Aksi
+                                    </TableHead>
                                 </TableRow>
                             </TableHeader>
 
                             <TableBody>
                                 {produkTersaring.length > 0 ? (
                                     produkTersaring.map((item, index) => (
-                                        <TableRow key={item.id_produk} className="transition hover:bg-gray-50/70">
+                                        <TableRow
+                                            key={item.id_produk}
+                                            className="transition hover:bg-gray-50/70"
+                                        >
                                             <TableCell className="text-center text-sm text-gray-500">
                                                 {index + 1}
                                             </TableCell>
@@ -608,12 +703,16 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                         {item.gambar ? (
                                                             <img
                                                                 src={`/storage/${item.gambar}`}
-                                                                alt={item.nama_produk}
+                                                                alt={
+                                                                    item.nama_produk
+                                                                }
                                                                 className="h-full w-full object-cover"
                                                             />
                                                         ) : (
                                                             <div className="flex h-full w-full items-center justify-center text-gray-300">
-                                                                <Package size={21} />
+                                                                <Package
+                                                                    size={21}
+                                                                />
                                                             </div>
                                                         )}
                                                     </div>
@@ -628,15 +727,15 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                 </div>
                                             </TableCell>
 
-                                            <TableCell className="whitespace-nowrap text-sm font-medium text-gray-600">
+                                            <TableCell className="text-sm font-medium whitespace-nowrap text-gray-600">
                                                 {item.kode_produk}
                                             </TableCell>
 
-                                            <TableCell className="whitespace-nowrap text-sm text-gray-600">
+                                            <TableCell className="text-sm whitespace-nowrap text-gray-600">
                                                 {item.nama_kategori ?? '-'}
                                             </TableCell>
 
-                                            <TableCell className="whitespace-nowrap text-sm font-semibold text-gray-800">
+                                            <TableCell className="text-sm font-semibold whitespace-nowrap text-gray-800">
                                                 {formatRupiah(item.harga)}
                                             </TableCell>
 
@@ -660,10 +759,17 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                             : 'bg-gray-100 text-gray-600'
                                                     }`}
                                                 >
-                                                    <span className={`h-1.5 w-1.5 rounded-full ${
-                                                        item.status === 'aktif' ? 'bg-green-600' : 'bg-gray-400'
-                                                    }`} />
-                                                    {item.status === 'aktif' ? 'Aktif' : 'Nonaktif'}
+                                                    <span
+                                                        className={`h-1.5 w-1.5 rounded-full ${
+                                                            item.status ===
+                                                            'aktif'
+                                                                ? 'bg-green-600'
+                                                                : 'bg-gray-400'
+                                                        }`}
+                                                    />
+                                                    {item.status === 'aktif'
+                                                        ? 'Aktif'
+                                                        : 'Nonaktif'}
                                                 </span>
                                             </TableCell>
 
@@ -671,7 +777,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                 <div className="flex items-center justify-center gap-2">
                                                     <button
                                                         type="button"
-                                                        onClick={() => bukaEdit(item)}
+                                                        onClick={() =>
+                                                            bukaEdit(item)
+                                                        }
                                                         title="Edit produk"
                                                         className="rounded-lg border border-blue-100 bg-blue-50 p-2 text-blue-700 transition hover:bg-blue-100"
                                                     >
@@ -679,7 +787,9 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        onClick={() => hapusProduk(item)}
+                                                        onClick={() =>
+                                                            hapusProduk(item)
+                                                        }
                                                         title="Hapus produk"
                                                         className="rounded-lg border border-red-100 bg-red-50 p-2 text-red-700 transition hover:bg-red-100"
                                                     >
@@ -691,7 +801,10 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                     ))
                                 ) : (
                                     <TableRow>
-                                        <TableCell colSpan={8} className="py-16 text-center">
+                                        <TableCell
+                                            colSpan={8}
+                                            className="py-16 text-center"
+                                        >
                                             <div className="flex flex-col items-center">
                                                 <div className="mb-3 rounded-2xl bg-gray-100 p-4 text-gray-400">
                                                     <Package size={28} />
@@ -700,7 +813,8 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                                     Produk tidak ditemukan
                                                 </p>
                                                 <p className="mt-1 text-sm text-gray-400">
-                                                    Coba ubah kata kunci atau filter pencarian.
+                                                    Coba ubah kata kunci atau
+                                                    filter pencarian.
                                                 </p>
                                             </div>
                                         </TableCell>
@@ -712,7 +826,8 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
 
                     <div className="border-t border-gray-100 bg-gray-50/60 px-6 py-4">
                         <p className="text-xs text-gray-500">
-                            Menampilkan {produkTersaring.length} produk dari total {produk.length} data.
+                            Menampilkan {produkTersaring.length} produk dari
+                            total {produk.length} data.
                         </p>
                     </div>
                 </div>

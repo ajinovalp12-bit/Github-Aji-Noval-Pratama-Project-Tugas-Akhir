@@ -12,23 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('riwayat_status_pesanan', function (Blueprint $table) {
-    $table->id('id_riwayat');
+            $table->id('id_riwayat');
 
-    $table->foreignId('id_pesanan')
-        ->constrained('pesanan', 'id_pesanan')
-        ->cascadeOnDelete();
+            $table->foreignId('id_pesanan')
+                ->constrained('pesanan', 'id_pesanan')
+                ->cascadeOnDelete();
 
-    $table->foreignId('id_pengguna')
-        ->nullable()
-        ->constrained('users')
-        ->nullOnDelete();
+            $table->foreignId('id_pengguna')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
 
-    $table->string('status_sebelumnya', 30)->nullable();
-    $table->string('status_baru', 30);
-    $table->text('keterangan')->nullable();
+            $table->string('status_sebelumnya', 30)->nullable();
+            $table->string('status_baru', 30);
+            $table->text('keterangan')->nullable();
 
-    $table->timestamps();
-});
+            $table->timestamps();
+        });
     }
 
     /**

@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import { login, register } from '@/routes';
 
@@ -28,7 +27,10 @@ export default function Welcome() {
             <div className="min-h-screen bg-white text-slate-800">
                 <header className="border-b border-slate-200 bg-white">
                     <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-                        <a href="#" className="text-lg font-extrabold text-red-700">
+                        <a
+                            href="#"
+                            className="text-lg font-extrabold text-red-700"
+                        >
                             CAHAYA INDO PROTEKSI
                             <span className="mt-1 block text-xs font-normal text-slate-500">
                                 Safety Equipment & Services
@@ -65,17 +67,14 @@ export default function Welcome() {
                 </header>
 
                 <main>
-                    <section
-                        id="beranda"
-                        className="bg-slate-950 text-white"
-                    >
+                    <section id="beranda" className="bg-slate-950 text-white">
                         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
                             <div>
-                                <p className="mb-4 font-semibold uppercase tracking-widest text-red-400">
+                                <p className="mb-4 font-semibold tracking-widest text-red-400 uppercase">
                                     Solusi Keselamatan Anda
                                 </p>
 
-                                <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">
+                                <h1 className="text-4xl leading-tight font-extrabold md:text-6xl">
                                     Peralatan Safety
                                     <span className="block text-red-500">
                                         untuk Perlindungan
@@ -120,7 +119,10 @@ export default function Welcome() {
                         </div>
                     </section>
 
-                    <section id="produk" className="mx-auto max-w-7xl px-6 py-20">
+                    <section
+                        id="produk"
+                        className="mx-auto max-w-7xl px-6 py-20"
+                    >
                         <div className="text-center">
                             <p className="font-semibold text-red-700">
                                 KATALOG KAMI
@@ -162,10 +164,7 @@ export default function Welcome() {
                         </div>
                     </section>
 
-                    <section
-                        id="layanan"
-                        className="bg-red-50 px-6 py-16"
-                    >
+                    <section id="layanan" className="bg-red-50 px-6 py-16">
                         <div className="mx-auto max-w-7xl text-center">
                             <p className="font-semibold text-red-700">
                                 LAYANAN KAMI

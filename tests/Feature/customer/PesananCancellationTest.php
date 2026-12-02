@@ -7,8 +7,8 @@ use App\Services\MidtransService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Mockery\MockInterface;
-use Tests\TestCase;
 use RuntimeException;
+use Tests\TestCase;
 
 class PesananCancellationTest extends TestCase
 {
@@ -152,7 +152,7 @@ class PesananCancellationTest extends TestCase
         );
 
         $this->actingAs($transaksi['user'])
-            ->from('/riwayat-pesanan/' . $transaksi['id_pesanan'])
+            ->from('/riwayat-pesanan/'.$transaksi['id_pesanan'])
             ->post(route('customer.pesanan.batalkan', [
                 'id' => $transaksi['id_pesanan'],
             ]))
@@ -198,7 +198,7 @@ class PesananCancellationTest extends TestCase
 
         // Pembatalan pertama.
         $this->actingAs($transaksi['user'])
-            ->from('/riwayat-pesanan/' . $transaksi['id_pesanan'])
+            ->from('/riwayat-pesanan/'.$transaksi['id_pesanan'])
             ->post($url)
             ->assertRedirect()
             ->assertSessionHas('success');
@@ -220,7 +220,7 @@ class PesananCancellationTest extends TestCase
         ]);
 
         // Pembatalan kedua tidak boleh mengembalikan stok lagi.
-        $this->from('/riwayat-pesanan/' . $transaksi['id_pesanan'])
+        $this->from('/riwayat-pesanan/'.$transaksi['id_pesanan'])
             ->post($url)
             ->assertRedirect()
             ->assertSessionHas('error');
@@ -259,7 +259,7 @@ class PesananCancellationTest extends TestCase
         });
 
         $this->actingAs($transaksi['user'])
-            ->from('/riwayat-pesanan/' . $transaksi['id_pesanan'])
+            ->from('/riwayat-pesanan/'.$transaksi['id_pesanan'])
             ->post(route('customer.pesanan.batalkan', [
                 'id' => $transaksi['id_pesanan'],
             ]))

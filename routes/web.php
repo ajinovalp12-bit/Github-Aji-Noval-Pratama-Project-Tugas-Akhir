@@ -1,25 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\KategoriProdukController;
-use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\JasaController;
-use App\Http\Controllers\Admin\PesananController;
-use App\Http\Controllers\Admin\PembayaranController;
-use App\Http\Controllers\Admin\PelangganController;
+use App\Http\Controllers\Admin\KategoriProdukController;
 use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\PelangganController;
+use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PesananController;
+use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Customer\BerandaController;
-use App\Http\Controllers\Customer\KatalogController;
 use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\CheckoutController;
-use App\Http\Controllers\MidtransNotificationController;
-use App\Http\Controllers\Customer\ProfilController;
+use App\Http\Controllers\Customer\KatalogController;
 use App\Http\Controllers\Customer\PesananController as CustomerPesananController;
-
-
+use App\Http\Controllers\Customer\ProfilController;
+use App\Http\Controllers\MidtransNotificationController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 // Dashboard bawaan untuk pengguna yang sudah login
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -27,7 +25,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 });
-
 
 // Halaman Admin
 Route::middleware(['auth', 'admin'])
@@ -74,7 +71,7 @@ Route::middleware(['auth', 'admin'])
         Route::get('/pesanan/{id}', [PesananController::class, 'show'])
             ->name('admin.pesanan.show');
         Route::put('/pesanan/{id}/status', [PesananController::class, 'updateStatus'])
-         ->name('admin.pesanan.updateStatus');
+            ->name('admin.pesanan.updateStatus');
         Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])
             ->name('admin.pesanan.destroy');
 
@@ -104,35 +101,35 @@ Route::middleware(['auth', 'admin'])
             ->name('admin.pengaturan.perusahaan');
     });
 
-        // customer
-        Route::get('/', [BerandaController::class, 'index'])
-            ->name('beranda');
-            // Tentang Kami
+// customer
+Route::get('/', [BerandaController::class, 'index'])
+    ->name('beranda');
+// Tentang Kami
 Route::get('/tentang', [BerandaController::class, 'tentang'])
     ->name('customer.tentang');
-        
-        // Katalog Customer
-        Route::get('/produk', [KatalogController::class, 'indexProduk'])
-            ->name('customer.produk.index');
-        Route::get('/produk/{id}', [KatalogController::class, 'showProduk'])
-            ->name('customer.produk.show');
-        Route::get('/jasa', [KatalogController::class, 'indexJasa'])
-            ->name('customer.jasa.index');
-        Route::get('/jasa/{id}', [KatalogController::class, 'showJasa'])
-            ->name('customer.jasa.show');
 
-        // Keranjang Belanja Pelanggan
-        Route::middleware(['auth'])->prefix('keranjang')->name('customer.keranjang.')->group(function () {
-        Route::get('/', [CartController::class, 'index'])->name('index');
-        Route::post('/produk/{id}', [CartController::class, 'tambahProduk'])->name('produk.tambah');
-        Route::post('/jasa/{id}', [CartController::class, 'tambahJasa'])->name('jasa.tambah');
-        Route::patch('/item/{id}', [CartController::class, 'update'])->name('update');
-        Route::delete('/item/{id}', [CartController::class, 'destroy'])->name('destroy');
+// Katalog Customer
+Route::get('/produk', [KatalogController::class, 'indexProduk'])
+    ->name('customer.produk.index');
+Route::get('/produk/{id}', [KatalogController::class, 'showProduk'])
+    ->name('customer.produk.show');
+Route::get('/jasa', [KatalogController::class, 'indexJasa'])
+    ->name('customer.jasa.index');
+Route::get('/jasa/{id}', [KatalogController::class, 'showJasa'])
+    ->name('customer.jasa.show');
 
-        Route::get('/checkout', [CheckoutController::class, 'index'])
-            ->name('checkout');
-        Route::post('/checkout', [CheckoutController::class, 'store'])
-            ->name('checkout.store');
+// Keranjang Belanja Pelanggan
+Route::middleware(['auth'])->prefix('keranjang')->name('customer.keranjang.')->group(function () {
+    Route::get('/', [CartController::class, 'index'])->name('index');
+    Route::post('/produk/{id}', [CartController::class, 'tambahProduk'])->name('produk.tambah');
+    Route::post('/jasa/{id}', [CartController::class, 'tambahJasa'])->name('jasa.tambah');
+    Route::patch('/item/{id}', [CartController::class, 'update'])->name('update');
+    Route::delete('/item/{id}', [CartController::class, 'destroy'])->name('destroy');
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
 
 });
 Route::middleware(['auth'])
@@ -143,7 +140,7 @@ Route::middleware(['auth'])
         Route::put('/', [ProfilController::class, 'update'])->name('update');
     });
 
-    // Riwayat Pesanan Pelanggan
+// Riwayat Pesanan Pelanggan
 Route::middleware(['auth'])
     ->prefix('riwayat-pesanan')
     ->name('customer.pesanan.')
@@ -154,20 +151,19 @@ Route::middleware(['auth'])
         Route::get('/{id}', [CustomerPesananController::class, 'show'])
             ->whereNumber('id')
             ->name('show');
-        
+
         Route::post('/{id}/batalkan', [CustomerPesananController::class, 'batalkan'])
-    ->whereNumber('id')
-    ->name('batalkan');
+            ->whereNumber('id')
+            ->name('batalkan');
     });
-    // Invoice Pesanan Pelanggan
+// Invoice Pesanan Pelanggan
 Route::middleware(['auth'])->get(
     '/riwayat-pesanan/{id}/invoice',
     [CustomerPesananController::class, 'invoice']
 )->name('customer.pesanan.invoice');
-    
+
 // Notifikasi pembayaran Midtrans
 Route::post('/midtrans/notifikasi', [MidtransNotificationController::class, 'handle'])
     ->name('midtrans.notifikasi');
-    
-require __DIR__.'/settings.php';
 
+require __DIR__.'/settings.php';

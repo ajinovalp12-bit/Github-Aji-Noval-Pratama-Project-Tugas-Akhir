@@ -11,18 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('jasa', function (Blueprint $table) {
-        $table->id('id_jasa');
-        $table->string('nama_jasa');
-        $table->text('deskripsi')->nullable();
-        $table->decimal('harga', 12, 2);
-        $table->string('satuan', 50)->nullable();
-        $table->string('gambar')->nullable();
-        $table->string('status', 20)->default('aktif');
-        $table->timestamps();
-    });
-}
-
+        Schema::create('jasa', function (Blueprint $table) {
+            $table->id('id_jasa');
+            $table->string('nama_jasa');
+            $table->text('deskripsi')->nullable();
+            $table->decimal('harga', 12, 2);
+            $table->string('satuan', 50)->nullable();
+            $table->string('gambar')->nullable();
+            $table->string('status', 20)->default('aktif');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

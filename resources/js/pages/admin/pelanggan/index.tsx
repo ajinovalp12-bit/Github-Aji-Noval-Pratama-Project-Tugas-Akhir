@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import AdminLayout from '@/layouts/admin_layout';
@@ -104,7 +103,8 @@ function Index({ pelanggan, filters }: Props) {
                         </h1>
 
                         <p className="mt-2 text-sm text-gray-500">
-                            Lihat informasi dan riwayat pelanggan yang terdaftar.
+                            Lihat informasi dan riwayat pelanggan yang
+                            terdaftar.
                         </p>
                     </div>
 
@@ -144,16 +144,14 @@ function Index({ pelanggan, filters }: Props) {
                             <div className="relative min-w-0 flex-1">
                                 <Search
                                     size={18}
-                                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className="absolute top-1/2 left-3.5 -translate-y-1/2 text-gray-400"
                                 />
                                 <input
                                     type="text"
                                     value={search}
-                                    onChange={(e) =>
-                                        setSearch(e.target.value)
-                                    }
+                                    onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Cari nama atau email pelanggan..."
-                                    className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                                    className="w-full rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-sm text-gray-700 transition outline-none placeholder:text-gray-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
                                 />
                             </div>
 
@@ -203,7 +201,7 @@ function Index({ pelanggan, filters }: Props) {
 
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[750px] text-left text-sm">
-                            <thead className="bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
+                            <thead className="bg-gray-50/80 text-xs tracking-wide text-gray-500 uppercase">
                                 <tr>
                                     <th className="px-5 py-4 font-semibold">
                                         No.
@@ -264,7 +262,9 @@ function Index({ pelanggan, filters }: Props) {
                                                         size={15}
                                                         className="shrink-0 text-gray-400"
                                                     />
-                                                    {formatDate(item.created_at)}
+                                                    {formatDate(
+                                                        item.created_at,
+                                                    )}
                                                 </div>
                                             </td>
 
@@ -292,7 +292,8 @@ function Index({ pelanggan, filters }: Props) {
                                                 Belum Ada Data Pelanggan
                                             </h3>
                                             <p className="mt-1 text-sm text-gray-500">
-                                                Data pelanggan yang sesuai belum ditemukan.
+                                                Data pelanggan yang sesuai belum
+                                                ditemukan.
                                             </p>
                                         </td>
                                     </tr>
@@ -351,8 +352,6 @@ function Index({ pelanggan, filters }: Props) {
     );
 }
 
-Index.layout = (page: React.ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+Index.layout = (page: React.ReactNode) => <AdminLayout>{page}</AdminLayout>;
 
 export default Index;

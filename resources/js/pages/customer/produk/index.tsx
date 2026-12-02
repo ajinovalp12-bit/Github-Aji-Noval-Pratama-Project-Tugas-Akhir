@@ -51,18 +51,14 @@ const rupiah = (value: number | string) =>
         maximumFractionDigits: 0,
     }).format(Number(value));
 
-export default function Index({
-    produk,
-    kategoriProduk,
-    filters,
-}: Props) {
+export default function Index({ produk, kategoriProduk, filters }: Props) {
     return (
         <CustomerLayout>
             <Head title="Katalog Produk" />
 
             {/* HEADER KATALOG */}
             <section className="relative overflow-hidden bg-[#101827]">
-                <div className="pointer-events-none absolute -right-20 -top-24 size-96 rounded-full bg-red-600/20 blur-3xl" />
+                <div className="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-red-600/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-blue-500/10 blur-3xl" />
 
                 <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -72,9 +68,12 @@ export default function Index({
                             CAHAYA INDO PROTEKSI
                         </div>
 
-                        <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                        <h1 className="mt-6 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                             Perlengkapan Keselamatan untuk
-                            <span className="text-red-500"> Perlindungan Terbaik</span>
+                            <span className="text-red-500">
+                                {' '}
+                                Perlindungan Terbaik
+                            </span>
                         </h1>
 
                         <p className="mt-5 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
@@ -89,12 +88,14 @@ export default function Index({
             {/* KATALOG PRODUK */}
             <section className="bg-gray-50 py-12 sm:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
                     {/* PENCARIAN DAN FILTER */}
                     <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                         <div className="mb-5">
                             <p className="flex items-center gap-2 text-sm font-bold text-gray-900">
-                                <SlidersHorizontal size={17} className="text-red-600" />
+                                <SlidersHorizontal
+                                    size={17}
+                                    className="text-red-600"
+                                />
                                 Temukan Produk
                             </p>
                             <p className="mt-1 text-xs text-gray-500">
@@ -109,7 +110,7 @@ export default function Index({
                         >
                             <div className="relative">
                                 <Search
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
                                     size={19}
                                 />
                                 <input
@@ -118,7 +119,7 @@ export default function Index({
                                     defaultValue={filters.search}
                                     placeholder="Cari nama produk..."
                                     aria-label="Cari nama produk"
-                                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
+                                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pr-4 pl-11 text-sm text-gray-800 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
                                 />
                             </div>
 
@@ -126,7 +127,7 @@ export default function Index({
                                 name="kategori"
                                 defaultValue={filters.kategori}
                                 aria-label="Pilih kategori produk"
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-700 outline-none transition focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-700 transition outline-none focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
                             >
                                 <option value="">Semua Kategori</option>
                                 {kategoriProduk.map((item) => (
@@ -150,16 +151,17 @@ export default function Index({
                     </div>
 
                     {/* JUDUL DAN JUMLAH PRODUK */}
-                    <div className="mb-7 mt-10 flex flex-wrap items-end justify-between gap-3">
+                    <div className="mt-10 mb-7 flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                            <p className="text-xs font-bold tracking-[0.18em] text-red-600 uppercase">
                                 Katalog Kami
                             </p>
                             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
                                 Semua Produk
                             </h2>
                             <p className="mt-2 text-sm text-gray-500">
-                                Pilihan perlengkapan keselamatan untuk kebutuhan Anda.
+                                Pilihan perlengkapan keselamatan untuk kebutuhan
+                                Anda.
                             </p>
                         </div>
 
@@ -202,7 +204,7 @@ export default function Index({
                                             </div>
                                         )}
 
-                                        <span className="absolute left-4 top-4 max-w-[80%] truncate rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-red-600 shadow-sm">
+                                        <span className="absolute top-4 left-4 max-w-[80%] truncate rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-bold tracking-wide text-red-600 uppercase shadow-sm">
                                             {item.nama_kategori ?? 'Produk'}
                                         </span>
                                     </div>
@@ -213,12 +215,12 @@ export default function Index({
                                             Kode: {item.kode_produk}
                                         </p>
 
-                                        <h3 className="mt-2 line-clamp-2 min-h-12 font-bold leading-6 text-gray-900 transition group-hover:text-red-600">
+                                        <h3 className="mt-2 line-clamp-2 min-h-12 leading-6 font-bold text-gray-900 transition group-hover:text-red-600">
                                             {item.nama_produk}
                                         </h3>
 
                                         <div className="mt-5 border-t border-gray-100 pt-4">
-                                            <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                                            <p className="text-[11px] font-medium tracking-wide text-gray-400 uppercase">
                                                 Harga Produk
                                             </p>
                                             <p className="mt-1 text-lg font-extrabold text-red-600">
@@ -227,11 +229,13 @@ export default function Index({
                                         </div>
 
                                         <div className="mt-4 flex items-center justify-between gap-2">
-                                            <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                                                item.stok > 0
-                                                    ? 'bg-green-50 text-green-700'
-                                                    : 'bg-red-50 text-red-600'
-                                            }`}>
+                                            <span
+                                                className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                                                    item.stok > 0
+                                                        ? 'bg-green-50 text-green-700'
+                                                        : 'bg-red-50 text-red-600'
+                                                }`}
+                                            >
                                                 {item.stok > 0
                                                     ? `Stok: ${item.stok}`
                                                     : 'Stok Habis'}
@@ -239,7 +243,10 @@ export default function Index({
 
                                             <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 transition group-hover:text-red-600">
                                                 Detail
-                                                <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+                                                <ArrowRight
+                                                    size={14}
+                                                    className="transition group-hover:translate-x-1"
+                                                />
                                             </span>
                                         </div>
                                     </div>
@@ -282,8 +289,8 @@ export default function Index({
                                         link.active
                                             ? 'border-red-600 bg-red-600 text-white shadow-sm'
                                             : link.url
-                                                ? 'border-gray-200 bg-white text-gray-600 hover:border-red-300 hover:text-red-600'
-                                                : 'cursor-not-allowed border-gray-100 bg-gray-50 text-gray-300'
+                                              ? 'border-gray-200 bg-white text-gray-600 hover:border-red-300 hover:text-red-600'
+                                              : 'cursor-not-allowed border-gray-100 bg-gray-50 text-gray-300'
                                     }`}
                                     aria-disabled={!link.url}
                                     onClick={(event) => {

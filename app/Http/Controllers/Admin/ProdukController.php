@@ -3,14 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class ProdukController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $produk = DB::table('produk')
             ->leftJoin(
@@ -20,17 +22,17 @@ class ProdukController extends Controller
                 'kategori_produk.id_kategori'
             )
             ->select(
-    'produk.id_produk',
-    'produk.id_kategori',
-    'produk.nama_produk',
-    'produk.kode_produk',
-    'produk.deskripsi',
-    'produk.harga',
-    'produk.stok',
-    'produk.gambar',
-    'produk.status',
-    'kategori_produk.nama_kategori'
-)
+                'produk.id_produk',
+                'produk.id_kategori',
+                'produk.nama_produk',
+                'produk.kode_produk',
+                'produk.deskripsi',
+                'produk.harga',
+                'produk.stok',
+                'produk.gambar',
+                'produk.status',
+                'kategori_produk.nama_kategori'
+            )
             ->orderByDesc('produk.created_at')
             ->get();
 
@@ -45,7 +47,7 @@ class ProdukController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'id_kategori' => 'required|exists:kategori_produk,id_kategori',
@@ -73,12 +75,12 @@ class ProdukController extends Controller
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $validated = $request->validate([
             'id_kategori' => 'required|exists:kategori_produk,id_kategori',
             'nama_produk' => 'required|string|max:255',
-            'kode_produk' => 'required|string|max:50|unique:produk,kode_produk,' . $id . ',id_produk',
+            'kode_produk' => 'required|string|max:50|unique:produk,kode_produk,'.$id.',id_produk',
             'deskripsi' => 'nullable|string',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
@@ -90,7 +92,7 @@ class ProdukController extends Controller
             ->where('id_produk', $id)
             ->first();
 
-        if (!$produk) {
+        if (! $produk) {
             abort(404);
         }
 
@@ -128,13 +130,13 @@ class ProdukController extends Controller
             ->with('success', 'Produk berhasil diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         $produk = DB::table('produk')
             ->where('id_produk', $id)
             ->first();
 
-        if (!$produk) {
+        if (! $produk) {
             return redirect()
                 ->route('admin.produk.index')
                 ->with('error', 'Produk tidak ditemukan.');

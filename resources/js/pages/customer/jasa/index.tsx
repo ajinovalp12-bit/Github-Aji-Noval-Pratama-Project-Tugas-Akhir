@@ -49,7 +49,7 @@ export default function Index({ jasa, filters }: Props) {
 
             {/* HEADER LAYANAN */}
             <section className="relative overflow-hidden bg-[#101827]">
-                <div className="pointer-events-none absolute -right-20 -top-24 size-96 rounded-full bg-red-600/20 blur-3xl" />
+                <div className="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-red-600/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-blue-500/10 blur-3xl" />
 
                 <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -59,9 +59,12 @@ export default function Index({ jasa, filters }: Props) {
                             CAHAYA INDO PROTEKSI
                         </div>
 
-                        <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                        <h1 className="mt-6 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
                             Layanan Profesional untuk
-                            <span className="text-red-500"> Perlindungan Anda</span>
+                            <span className="text-red-500">
+                                {' '}
+                                Perlindungan Anda
+                            </span>
                         </h1>
 
                         <p className="mt-5 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
@@ -76,7 +79,6 @@ export default function Index({ jasa, filters }: Props) {
             {/* DAFTAR LAYANAN */}
             <section className="bg-gray-50 py-12 sm:py-16">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
                     {/* PENCARIAN */}
                     <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                         <div className="mb-5">
@@ -99,7 +101,7 @@ export default function Index({ jasa, filters }: Props) {
                         >
                             <div className="relative flex-1">
                                 <Search
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
                                     size={19}
                                 />
                                 <input
@@ -108,7 +110,7 @@ export default function Index({ jasa, filters }: Props) {
                                     defaultValue={filters.search}
                                     placeholder="Cari layanan jasa..."
                                     aria-label="Cari layanan jasa"
-                                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
+                                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pr-4 pl-11 text-sm text-gray-800 transition outline-none placeholder:text-gray-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-50"
                                 />
                             </div>
 
@@ -123,16 +125,17 @@ export default function Index({ jasa, filters }: Props) {
                     </div>
 
                     {/* JUDUL DAN JUMLAH LAYANAN */}
-                    <div className="mb-7 mt-10 flex flex-wrap items-end justify-between gap-3">
+                    <div className="mt-10 mb-7 flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">
+                            <p className="text-xs font-bold tracking-[0.18em] text-red-600 uppercase">
                                 Layanan Kami
                             </p>
                             <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
                                 Semua Layanan Jasa
                             </h2>
                             <p className="mt-2 text-sm text-gray-500">
-                                Solusi layanan untuk kebutuhan keselamatan dan proteksi kebakaran.
+                                Solusi layanan untuk kebutuhan keselamatan dan
+                                proteksi kebakaran.
                             </p>
                         </div>
 
@@ -178,7 +181,7 @@ export default function Index({ jasa, filters }: Props) {
                                             </div>
                                         )}
 
-                                        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-red-600 shadow-sm">
+                                        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-white px-3 py-1.5 text-[10px] font-bold tracking-wide text-red-600 uppercase shadow-sm">
                                             <ShieldCheck size={13} />
                                             Layanan Profesional
                                         </span>
@@ -186,7 +189,7 @@ export default function Index({ jasa, filters }: Props) {
 
                                     {/* INFORMASI LAYANAN */}
                                     <div className="flex flex-1 flex-col p-5">
-                                        <h3 className="line-clamp-2 min-h-14 text-lg font-bold leading-7 text-gray-900 transition group-hover:text-red-600">
+                                        <h3 className="line-clamp-2 min-h-14 text-lg leading-7 font-bold text-gray-900 transition group-hover:text-red-600">
                                             {item.nama_jasa}
                                         </h3>
 
@@ -196,7 +199,7 @@ export default function Index({ jasa, filters }: Props) {
                                         </p>
 
                                         <div className="mt-5 border-t border-gray-100 pt-4">
-                                            <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                                            <p className="text-[11px] font-medium tracking-wide text-gray-400 uppercase">
                                                 Biaya Layanan
                                             </p>
 
@@ -227,10 +230,7 @@ export default function Index({ jasa, filters }: Props) {
                     ) : (
                         <div className="rounded-3xl border border-dashed border-gray-300 bg-white px-5 py-20 text-center">
                             <div className="mx-auto flex size-20 items-center justify-center rounded-2xl bg-gray-50">
-                                <Wrench
-                                    size={40}
-                                    className="text-gray-300"
-                                />
+                                <Wrench size={40} className="text-gray-300" />
                             </div>
 
                             <h3 className="mt-5 text-lg font-bold text-gray-900">
@@ -263,8 +263,8 @@ export default function Index({ jasa, filters }: Props) {
                                         link.active
                                             ? 'border-red-600 bg-red-600 text-white shadow-sm'
                                             : link.url
-                                                ? 'border-gray-200 bg-white text-gray-600 hover:border-red-300 hover:text-red-600'
-                                                : 'cursor-not-allowed border-gray-100 bg-gray-50 text-gray-300'
+                                              ? 'border-gray-200 bg-white text-gray-600 hover:border-red-300 hover:text-red-600'
+                                              : 'cursor-not-allowed border-gray-100 bg-gray-50 text-gray-300'
                                     }`}
                                     aria-disabled={!link.url}
                                 >

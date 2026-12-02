@@ -23,6 +23,8 @@ class MidtransService
 
     /**
      * Membuat Snap Token untuk pembayaran.
+     *
+     * @param  array<string, mixed>  $parameter
      */
     public function buatSnapToken(array $parameter): string
     {
@@ -31,6 +33,8 @@ class MidtransService
 
     /**
      * Memeriksa status transaksi langsung ke Midtrans.
+     *
+     * @return array<string, mixed>
      */
     public function cekStatusTransaksi(string $orderId): array
     {
@@ -41,6 +45,8 @@ class MidtransService
 
     /**
      * Membatalkan transaksi Core API yang masih pending.
+     *
+     * @return array<string, mixed>
      */
     public function batalkanTransaksi(string $orderId): array
     {
@@ -56,30 +62,27 @@ class MidtransService
     }
 
     /**
- * Membatalkan Snap Session menggunakan Snap Token.
- *
+     * Membatalkan Snap Session menggunakan Snap Token.
+     *
+     * @return array{berhasil: bool, http_status: int, respons: mixed}
+     */
+    public function batalkanSnapSession(string $snapToken): array
+    {
+        $baseUrl = config('midtrans.is_production')
+            ? 'https://app.midtrans.com'
+            : 'https://app.sandbox.midtrans.com';
 
-/**
- * Membatalkan Snap Session menggunakan Snap Token.
- */
-public function batalkanSnapSession(string $snapToken): array
-{
-    $baseUrl = config('midtrans.is_production')
-        ? 'https://app.midtrans.com'
-        : 'https://app.sandbox.midtrans.com';
+        $response = Http::withBasicAuth($this->serverKey, '')
+            ->acceptJson()
+            ->post(
+                $baseUrl.'/snap/v1/transactions/'.
+                urlencode($snapToken).'/cancel'
+            );
 
-    $response = Http::withBasicAuth($this->serverKey, '')
-        ->acceptJson()
-        ->post(
-            $baseUrl . '/snap/v1/transactions/' .
-            urlencode($snapToken) . '/cancel'
-        );
-
-    return [
-        'berhasil' => $response->successful(),
-        'http_status' => $response->status(),
-        'respons' => $response->json() ?? $response->body(),
-    ];
-}
-
+        return [
+            'berhasil' => $response->successful(),
+            'http_status' => $response->status(),
+            'respons' => $response->json() ?? $response->body(),
+        ];
+    }
 }

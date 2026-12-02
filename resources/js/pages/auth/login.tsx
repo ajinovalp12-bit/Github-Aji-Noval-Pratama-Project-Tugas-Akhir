@@ -1,4 +1,3 @@
-
 import { Form } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -28,7 +27,10 @@ export default function Login({ status, canResetPassword }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-2">
-                            <Label htmlFor="email" className="font-semibold text-slate-700">
+                            <Label
+                                htmlFor="email"
+                                className="font-semibold text-slate-700"
+                            >
                                 Alamat Email
                             </Label>
 
@@ -49,7 +51,10 @@ export default function Login({ status, canResetPassword }: Props) {
 
                         <div className="grid gap-2">
                             <div className="flex items-center justify-between">
-                                <Label htmlFor="password" className="font-semibold text-slate-700">
+                                <Label
+                                    htmlFor="password"
+                                    className="font-semibold text-slate-700"
+                                >
                                     Password
                                 </Label>
 
@@ -127,5 +132,6 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Selamat Datang!',
-    description: 'Masuk ke akun Anda untuk melanjutkan aktivitas di CV Cahaya Indo Proteksi.',
+    description:
+        'Masuk ke akun Anda untuk melanjutkan aktivitas di CV Cahaya Indo Proteksi.',
 };

@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import CustomerLayout from '@/layouts/customer_layout';
 import {
@@ -203,7 +202,9 @@ export default function PesananIndex({ pesanan }: Props) {
                     {pesanan.length > 0 ? (
                         <div className="space-y-5">
                             {pesanan.map((item) => {
-                                const status = statusPesanan(item.status_pesanan);
+                                const status = statusPesanan(
+                                    item.status_pesanan,
+                                );
                                 const pembayaran = statusPembayaran(
                                     item.status_pembayaran,
                                 );
@@ -224,7 +225,7 @@ export default function PesananIndex({ pesanan }: Props) {
                                                         <p className="text-xs text-slate-500">
                                                             Kode Pesanan
                                                         </p>
-                                                        <p className="break-all text-sm font-bold text-slate-900">
+                                                        <p className="text-sm font-bold break-all text-slate-900">
                                                             {item.kode_pesanan}
                                                         </p>
                                                     </div>
@@ -232,7 +233,9 @@ export default function PesananIndex({ pesanan }: Props) {
 
                                                 <div className="flex items-center gap-2 text-xs text-slate-500 sm:text-sm">
                                                     <CalendarDays size={15} />
-                                                    {formatTanggal(item.tanggal_pesanan)}
+                                                    {formatTanggal(
+                                                        item.tanggal_pesanan,
+                                                    )}
                                                 </div>
                                             </div>
 
@@ -240,14 +243,17 @@ export default function PesananIndex({ pesanan }: Props) {
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${status.style}`}
                                                 >
-                                                    <span className={`size-1.5 rounded-full ${status.dot}`} />
+                                                    <span
+                                                        className={`size-1.5 rounded-full ${status.dot}`}
+                                                    />
                                                     {status.label}
                                                 </span>
 
                                                 <span
                                                     className={`rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${pembayaran.style}`}
                                                 >
-                                                    Pembayaran: {pembayaran.label}
+                                                    Pembayaran:{' '}
+                                                    {pembayaran.label}
                                                 </span>
                                             </div>
                                         </div>
@@ -260,7 +266,9 @@ export default function PesananIndex({ pesanan }: Props) {
                                                         Total Pembayaran
                                                     </p>
                                                     <p className="text-xl font-bold text-slate-900">
-                                                        {formatRupiah(item.total_harga)}
+                                                        {formatRupiah(
+                                                            item.total_harga,
+                                                        )}
                                                     </p>
                                                 </div>
 
@@ -270,7 +278,9 @@ export default function PesananIndex({ pesanan }: Props) {
                                                         Metode Pembayaran
                                                     </p>
                                                     <p className="text-sm font-semibold text-slate-800">
-                                                        {metodePembayaran(item.metode_pembayaran)}
+                                                        {metodePembayaran(
+                                                            item.metode_pembayaran,
+                                                        )}
                                                     </p>
                                                 </div>
                                             </div>
@@ -290,7 +300,10 @@ export default function PesananIndex({ pesanan }: Props) {
                     ) : (
                         <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
                             <div className="mx-auto mb-5 flex size-20 items-center justify-center rounded-full bg-red-50">
-                                <ReceiptText size={36} className="text-red-500" />
+                                <ReceiptText
+                                    size={36}
+                                    className="text-red-500"
+                                />
                             </div>
 
                             <h2 className="text-xl font-bold text-slate-900">

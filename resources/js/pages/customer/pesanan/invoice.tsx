@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import CustomerLayout from '@/layouts/customer_layout';
 import {
@@ -88,11 +87,7 @@ const statusPembayaran = (status: string) => {
     return labels[status] ?? status;
 };
 
-export default function Invoice({
-    pesanan,
-    detail,
-    pembayaran,
-}: Props) {
+export default function Invoice({ pesanan, detail, pembayaran }: Props) {
     return (
         <CustomerLayout>
             <Head title={`Invoice ${pesanan.kode_pesanan}`} />
@@ -167,23 +162,24 @@ export default function Invoice({
 
                         {/* NOMOR INVOICE */}
                         <div className="my-7 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
                                 Nomor Invoice / Pesanan
                             </p>
 
-                            <p className="mt-2 break-all text-lg font-extrabold text-slate-900 sm:text-xl">
+                            <p className="mt-2 text-lg font-extrabold break-all text-slate-900 sm:text-xl">
                                 {pesanan.kode_pesanan}
                             </p>
 
                             <p className="mt-1 text-xs text-slate-500">
-                                Simpan nomor ini sebagai referensi transaksi Anda.
+                                Simpan nomor ini sebagai referensi transaksi
+                                Anda.
                             </p>
                         </div>
 
                         {/* INFORMASI PELANGGAN */}
                         <div className="mb-8 grid gap-7 sm:grid-cols-2">
                             <div>
-                                <h2 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <h2 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-wider text-slate-500 uppercase">
                                     Ditagihkan Kepada
                                 </h2>
 
@@ -191,20 +187,27 @@ export default function Invoice({
                                     {pesanan.nama_pelanggan}
                                 </p>
 
-                                <p className="mt-2 flex items-start gap-2 break-all text-sm text-slate-600">
-                                    <Mail size={15} className="mt-0.5 shrink-0" />
+                                <p className="mt-2 flex items-start gap-2 text-sm break-all text-slate-600">
+                                    <Mail
+                                        size={15}
+                                        className="mt-0.5 shrink-0"
+                                    />
                                     {pesanan.email}
                                 </p>
                             </div>
 
                             <div>
-                                <h2 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                <h2 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-wider text-slate-500 uppercase">
                                     Informasi Penerima
                                 </h2>
 
                                 <p className="flex items-start gap-2 text-sm leading-6 text-slate-700">
-                                    <MapPin size={16} className="mt-1 shrink-0 text-slate-500" />
-                                    {pesanan.alamat_penerima || 'Belum tersedia'}
+                                    <MapPin
+                                        size={16}
+                                        className="mt-1 shrink-0 text-slate-500"
+                                    />
+                                    {pesanan.alamat_penerima ||
+                                        'Belum tersedia'}
                                 </p>
 
                                 <p className="mt-2 flex items-center gap-2 text-sm text-slate-600">
@@ -216,7 +219,7 @@ export default function Invoice({
 
                         {/* RINCIAN ITEM */}
                         <div className="mb-7">
-                            <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-800">
+                            <h2 className="mb-4 text-sm font-bold tracking-wide text-slate-800 uppercase">
                                 Rincian Pesanan
                             </h2>
 
@@ -227,13 +230,13 @@ export default function Invoice({
                                             <th className="px-3 py-4 font-bold text-slate-700">
                                                 Deskripsi
                                             </th>
-                                            <th className="whitespace-nowrap px-3 py-4 text-center font-bold text-slate-700">
+                                            <th className="px-3 py-4 text-center font-bold whitespace-nowrap text-slate-700">
                                                 Jumlah
                                             </th>
-                                            <th className="whitespace-nowrap px-3 py-4 text-right font-bold text-slate-700">
+                                            <th className="px-3 py-4 text-right font-bold whitespace-nowrap text-slate-700">
                                                 Harga
                                             </th>
-                                            <th className="whitespace-nowrap px-3 py-4 text-right font-bold text-slate-700">
+                                            <th className="px-3 py-4 text-right font-bold whitespace-nowrap text-slate-700">
                                                 Subtotal
                                             </th>
                                         </tr>
@@ -258,7 +261,8 @@ export default function Invoice({
                                                             {nama}
                                                         </p>
                                                         <p className="mt-1 text-xs text-slate-500">
-                                                            {item.jenis_item === 'produk'
+                                                            {item.jenis_item ===
+                                                            'produk'
                                                                 ? 'Produk'
                                                                 : 'Layanan Jasa'}
                                                         </p>
@@ -268,11 +272,11 @@ export default function Invoice({
                                                         {item.jumlah}
                                                     </td>
 
-                                                    <td className="whitespace-nowrap px-3 py-5 text-right text-slate-700">
+                                                    <td className="px-3 py-5 text-right whitespace-nowrap text-slate-700">
                                                         {rupiah(item.harga)}
                                                     </td>
 
-                                                    <td className="whitespace-nowrap px-3 py-5 text-right font-semibold text-slate-900">
+                                                    <td className="px-3 py-5 text-right font-semibold whitespace-nowrap text-slate-900">
                                                         {rupiah(item.subtotal)}
                                                     </td>
                                                 </tr>
@@ -320,7 +324,9 @@ export default function Invoice({
                                             Metode Pembayaran
                                         </p>
                                         <p className="mt-1 text-sm font-semibold text-slate-800">
-                                            {metodePembayaran(pembayaran.metode_pembayaran)}
+                                            {metodePembayaran(
+                                                pembayaran.metode_pembayaran,
+                                            )}
                                         </p>
                                     </div>
 
@@ -329,7 +335,9 @@ export default function Invoice({
                                             Jumlah Pembayaran
                                         </p>
                                         <p className="mt-1 text-sm font-semibold text-slate-800">
-                                            {rupiah(pembayaran.jumlah_pembayaran)}
+                                            {rupiah(
+                                                pembayaran.jumlah_pembayaran,
+                                            )}
                                         </p>
                                     </div>
 
@@ -340,19 +348,25 @@ export default function Invoice({
 
                                         <span
                                             className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                                                pembayaran.status_pembayaran === 'berhasil'
+                                                pembayaran.status_pembayaran ===
+                                                'berhasil'
                                                     ? 'bg-green-50 text-green-700'
-                                                    : pembayaran.status_pembayaran === 'gagal'
+                                                    : pembayaran.status_pembayaran ===
+                                                        'gagal'
                                                       ? 'bg-red-50 text-red-700'
-                                                      : pembayaran.status_pembayaran === 'kedaluwarsa'
+                                                      : pembayaran.status_pembayaran ===
+                                                          'kedaluwarsa'
                                                         ? 'bg-slate-100 text-slate-600'
                                                         : 'bg-amber-50 text-amber-700'
                                             }`}
                                         >
-                                            {pembayaran.status_pembayaran === 'berhasil' && (
+                                            {pembayaran.status_pembayaran ===
+                                                'berhasil' && (
                                                 <CheckCircle2 size={14} />
                                             )}
-                                            {statusPembayaran(pembayaran.status_pembayaran)}
+                                            {statusPembayaran(
+                                                pembayaran.status_pembayaran,
+                                            )}
                                         </span>
                                     </div>
 
@@ -362,7 +376,9 @@ export default function Invoice({
                                         </p>
                                         <p className="mt-1 text-sm font-semibold text-slate-800">
                                             {pembayaran.waktu_pembayaran
-                                                ? tanggal(pembayaran.waktu_pembayaran)
+                                                ? tanggal(
+                                                      pembayaran.waktu_pembayaran,
+                                                  )
                                                 : 'Belum dibayar'}
                                         </p>
                                     </div>
@@ -381,11 +397,13 @@ export default function Invoice({
                             </p>
 
                             <p className="mt-2 text-xs leading-5 text-slate-500">
-                                Invoice ini dibuat secara elektronik oleh CV Cahaya Indo Proteksi.
+                                Invoice ini dibuat secara elektronik oleh CV
+                                Cahaya Indo Proteksi.
                             </p>
 
                             <p className="mt-1 text-xs leading-5 text-slate-500">
-                                Dokumen ini merupakan bukti transaksi pada sistem e-commerce Cahaya Indo Proteksi.
+                                Dokumen ini merupakan bukti transaksi pada
+                                sistem e-commerce Cahaya Indo Proteksi.
                             </p>
 
                             <div className="mt-2 flex items-center justify-center gap-2 text-xs font-semibold text-red-600">
@@ -397,8 +415,7 @@ export default function Invoice({
                 </div>
             </div>
 
-            
-<style>{`
+            <style>{`
     @media print {
         @page {
             size: A4;
@@ -444,7 +461,6 @@ export default function Invoice({
         }
     }
 `}</style>
-
         </CustomerLayout>
     );
 }

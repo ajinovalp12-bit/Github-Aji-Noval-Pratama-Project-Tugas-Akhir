@@ -1,4 +1,3 @@
-
 import { Head, Link, useForm } from '@inertiajs/react';
 import CustomerLayout from '@/layouts/customer_layout';
 import {
@@ -15,7 +14,6 @@ import {
     Mail,
     ClipboardList,
     AlertCircle,
-    CheckCircle2,
 } from 'lucide-react';
 
 interface CheckoutItem {
@@ -93,8 +91,9 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                 </h1>
 
                                 <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
-                                    Lengkapi informasi penerima dan periksa kembali
-                                    pesanan sebelum melanjutkan ke pembayaran.
+                                    Lengkapi informasi penerima dan periksa
+                                    kembali pesanan sebelum melanjutkan ke
+                                    pembayaran.
                                 </p>
                             </div>
 
@@ -102,7 +101,9 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                 <div className="flex size-9 items-center justify-center rounded-full bg-red-600 font-bold text-white">
                                     1
                                 </div>
-                                <span className="font-semibold text-white">Checkout</span>
+                                <span className="font-semibold text-white">
+                                    Checkout
+                                </span>
                                 <div className="h-px w-8 bg-slate-600" />
                                 <div className="flex size-9 items-center justify-center rounded-full border border-slate-600 font-bold">
                                     2
@@ -128,7 +129,8 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                                 Informasi Penerima
                                             </h2>
                                             <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-                                                Pastikan informasi penerima sudah benar.
+                                                Pastikan informasi penerima
+                                                sudah benar.
                                             </p>
                                         </div>
                                     </div>
@@ -166,17 +168,24 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                             <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
                                                 <Phone size={15} />
                                                 Nomor Telepon
-                                                <span className="text-red-600">*</span>
+                                                <span className="text-red-600">
+                                                    *
+                                                </span>
                                             </label>
                                             <input
                                                 type="tel"
                                                 value={form.data.nomor_telepon}
                                                 onChange={(e) =>
-                                                    form.setData('nomor_telepon', e.target.value)
+                                                    form.setData(
+                                                        'nomor_telepon',
+                                                        e.target.value,
+                                                    )
                                                 }
                                                 placeholder="Contoh: 081234567890"
-                                                aria-invalid={!!form.errors.nomor_telepon}
-                                                className={`w-full rounded-xl border px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                aria-invalid={
+                                                    !!form.errors.nomor_telepon
+                                                }
+                                                className={`w-full rounded-xl border px-4 py-3 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     form.errors.nomor_telepon
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -193,17 +202,27 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                         <div>
                                             <label className="mb-2 block text-sm font-semibold text-slate-700">
                                                 Alamat Lengkap
-                                                <span className="ml-1 text-red-600">*</span>
+                                                <span className="ml-1 text-red-600">
+                                                    *
+                                                </span>
                                             </label>
                                             <textarea
                                                 rows={4}
-                                                value={form.data.alamat_penerima}
+                                                value={
+                                                    form.data.alamat_penerima
+                                                }
                                                 onChange={(e) =>
-                                                    form.setData('alamat_penerima', e.target.value)
+                                                    form.setData(
+                                                        'alamat_penerima',
+                                                        e.target.value,
+                                                    )
                                                 }
                                                 placeholder="Masukkan nama jalan, nomor rumah, kelurahan, kecamatan, kota, dan kode pos..."
-                                                aria-invalid={!!form.errors.alamat_penerima}
-                                                className={`w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                aria-invalid={
+                                                    !!form.errors
+                                                        .alamat_penerima
+                                                }
+                                                className={`w-full resize-none rounded-xl border px-4 py-3 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     form.errors.alamat_penerima
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -212,7 +231,10 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                             {form.errors.alamat_penerima && (
                                                 <p className="mt-2 flex items-center gap-1.5 text-sm text-red-600">
                                                     <AlertCircle size={14} />
-                                                    {form.errors.alamat_penerima}
+                                                    {
+                                                        form.errors
+                                                            .alamat_penerima
+                                                    }
                                                 </p>
                                             )}
                                         </div>
@@ -229,11 +251,16 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                                 rows={3}
                                                 value={form.data.catatan}
                                                 onChange={(e) =>
-                                                    form.setData('catatan', e.target.value)
+                                                    form.setData(
+                                                        'catatan',
+                                                        e.target.value,
+                                                    )
                                                 }
                                                 placeholder="Contoh: Mohon hubungi saya sebelum pengiriman."
-                                                aria-invalid={!!form.errors.catatan}
-                                                className={`w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+                                                aria-invalid={
+                                                    !!form.errors.catatan
+                                                }
+                                                className={`w-full resize-none rounded-xl border px-4 py-3 text-sm transition outline-none placeholder:text-slate-400 focus:ring-4 ${
                                                     form.errors.catatan
                                                         ? 'border-red-400 focus:border-red-500 focus:ring-red-50'
                                                         : 'border-slate-200 focus:border-red-500 focus:ring-red-50'
@@ -260,7 +287,8 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                                     Rincian Pesanan
                                                 </h2>
                                                 <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-                                                    {items.length} jenis item dalam pesanan
+                                                    {items.length} jenis item
+                                                    dalam pesanan
                                                 </p>
                                             </div>
                                         </div>
@@ -278,19 +306,23 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                             >
                                                 <div className="flex min-w-0 items-start gap-3">
                                                     <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
-                                                        {item.jenis_item === 'produk' ? (
-                                                            <Package size={22} />
+                                                        {item.jenis_item ===
+                                                        'produk' ? (
+                                                            <Package
+                                                                size={22}
+                                                            />
                                                         ) : (
                                                             <Wrench size={22} />
                                                         )}
                                                     </div>
 
                                                     <div className="min-w-0">
-                                                        <h3 className="break-words font-semibold text-slate-900">
+                                                        <h3 className="font-semibold break-words text-slate-900">
                                                             {item.nama_item}
                                                         </h3>
                                                         <p className="mt-1 text-sm text-slate-500">
-                                                            {item.jenis_item === 'produk'
+                                                            {item.jenis_item ===
+                                                            'produk'
                                                                 ? 'Produk'
                                                                 : 'Layanan Jasa'}{' '}
                                                             · {item.jumlah} item
@@ -298,8 +330,12 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
 
                                                         {!item.tersedia && (
                                                             <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-600">
-                                                                <AlertCircle size={13} />
-                                                                Stok tidak tersedia atau tidak mencukupi.
+                                                                <AlertCircle
+                                                                    size={13}
+                                                                />
+                                                                Stok tidak
+                                                                tersedia atau
+                                                                tidak mencukupi.
                                                             </p>
                                                         )}
                                                     </div>
@@ -307,10 +343,15 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
 
                                                 <div className="sm:text-right">
                                                     <p className="text-xs text-slate-500">
-                                                        {formatRupiah(item.harga)} × {item.jumlah}
+                                                        {formatRupiah(
+                                                            item.harga,
+                                                        )}{' '}
+                                                        × {item.jumlah}
                                                     </p>
                                                     <p className="mt-1 font-bold text-slate-900">
-                                                        {formatRupiah(item.subtotal)}
+                                                        {formatRupiah(
+                                                            item.subtotal,
+                                                        )}
                                                     </p>
                                                 </div>
                                             </div>
@@ -333,14 +374,18 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
 
                                     <div className="space-y-4 px-6 py-5">
                                         <div className="flex justify-between text-sm">
-                                            <span className="text-slate-500">Total Item</span>
+                                            <span className="text-slate-500">
+                                                Total Item
+                                            </span>
                                             <span className="font-semibold text-slate-900">
                                                 {totalItem}
                                             </span>
                                         </div>
 
                                         <div className="flex justify-between text-sm">
-                                            <span className="text-slate-500">Subtotal</span>
+                                            <span className="text-slate-500">
+                                                Subtotal
+                                            </span>
                                             <span className="font-semibold text-slate-900">
                                                 {formatRupiah(total)}
                                             </span>
@@ -369,12 +414,16 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
 
                                     <div className="mx-6 mb-5 rounded-xl bg-slate-50 p-4">
                                         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-                                            <CreditCard size={18} className="text-red-600" />
+                                            <CreditCard
+                                                size={18}
+                                                className="text-red-600"
+                                            />
                                             Metode Pembayaran
                                         </div>
                                         <p className="mt-2 text-xs leading-5 text-slate-500">
-                                            Pembayaran online melalui Midtrans. Pilihan metode
-                                            pembayaran tersedia setelah pesanan dibuat.
+                                            Pembayaran online melalui Midtrans.
+                                            Pilihan metode pembayaran tersedia
+                                            setelah pesanan dibuat.
                                         </p>
                                     </div>
 
@@ -390,7 +439,10 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                         >
                                             {form.processing ? (
                                                 <>
-                                                    <LoaderCircle size={19} className="animate-spin" />
+                                                    <LoaderCircle
+                                                        size={19}
+                                                        className="animate-spin"
+                                                    />
                                                     Memproses...
                                                 </>
                                             ) : (
@@ -403,8 +455,9 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
 
                                         {adaItemTidakTersedia && (
                                             <p className="mt-3 text-center text-xs leading-5 text-red-600">
-                                                Periksa kembali item yang tidak tersedia sebelum
-                                                melanjutkan checkout.
+                                                Periksa kembali item yang tidak
+                                                tersedia sebelum melanjutkan
+                                                checkout.
                                             </p>
                                         )}
 
@@ -413,8 +466,9 @@ export default function CheckoutIndex({ items, total, pelanggan }: Props) {
                                                 size={17}
                                                 className="mt-0.5 shrink-0 text-green-600"
                                             />
-                                            Data pesanan diproses dengan aman. Pembayaran
-                                            menggunakan layanan Midtrans Sandbox.
+                                            Data pesanan diproses dengan aman.
+                                            Pembayaran menggunakan layanan
+                                            Midtrans Sandbox.
                                         </div>
                                     </div>
                                 </div>

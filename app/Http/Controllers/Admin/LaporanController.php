@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class LaporanController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         $validated = $request->validate([
             'tanggal_mulai' => ['nullable', 'date'],

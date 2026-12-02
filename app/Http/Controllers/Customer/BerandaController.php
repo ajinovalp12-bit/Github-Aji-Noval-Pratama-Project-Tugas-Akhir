@@ -5,16 +5,17 @@ namespace App\Http\Controllers\Customer;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class BerandaController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $perusahaan = DB::table('pengaturan_perusahaan')
             ->where('id_pengaturan', 1)
             ->first();
 
-        if (!$perusahaan) {
+        if (! $perusahaan) {
             $perusahaan = [
                 'nama_perusahaan' => 'CV Cahaya Indo Proteksi',
                 'alamat' => null,
@@ -47,7 +48,7 @@ class BerandaController extends Controller
             ->get()
             ->map(function ($item) {
                 $item->gambar_url = $item->gambar
-                    ? asset('storage/' . $item->gambar)
+                    ? asset('storage/'.$item->gambar)
                     : null;
 
                 return $item;
@@ -68,36 +69,37 @@ class BerandaController extends Controller
             ->get()
             ->map(function ($item) {
                 $item->gambar_url = $item->gambar
-                    ? asset('storage/' . $item->gambar)
+                    ? asset('storage/'.$item->gambar)
                     : null;
 
                 return $item;
             });
 
         return Inertia::render('customer/dashboard', [
-    'perusahaan' => $perusahaan,
-    'produk' => $produk,
-    'jasa' => $jasa,
-]);
-    }
-    public function tentang()
-{
-    $perusahaan = DB::table('pengaturan_perusahaan')
-        ->where('id_pengaturan', 1)
-        ->first();
-
-    if (!$perusahaan) {
-        $perusahaan = [
-            'nama_perusahaan' => 'CV Cahaya Indo Proteksi',
-            'alamat' => null,
-            'nomor_telepon' => null,
-            'email' => null,
-            'deskripsi' => 'Penyedia perlengkapan keselamatan dan layanan proteksi kebakaran.',
-        ];
+            'perusahaan' => $perusahaan,
+            'produk' => $produk,
+            'jasa' => $jasa,
+        ]);
     }
 
-    return Inertia::render('customer/tentang', [
-        'perusahaan' => $perusahaan,
-    ]);
-}
+    public function tentang(): Response
+    {
+        $perusahaan = DB::table('pengaturan_perusahaan')
+            ->where('id_pengaturan', 1)
+            ->first();
+
+        if (! $perusahaan) {
+            $perusahaan = [
+                'nama_perusahaan' => 'CV Cahaya Indo Proteksi',
+                'alamat' => null,
+                'nomor_telepon' => null,
+                'email' => null,
+                'deskripsi' => 'Penyedia perlengkapan keselamatan dan layanan proteksi kebakaran.',
+            ];
+        }
+
+        return Inertia::render('customer/tentang', [
+            'perusahaan' => $perusahaan,
+        ]);
+    }
 }

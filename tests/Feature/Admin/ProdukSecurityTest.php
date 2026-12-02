@@ -100,57 +100,57 @@ class ProdukSecurityTest extends TestCase
             'id_produk' => $idProduk,
         ]);
     }
+
     public function test_kode_produk_lebih_dari_50_karakter_ditolak_saat_tambah(): void
-{
-    $admin = User::factory()->create(['role' => 'admin']);
-    $idKategori = $this->buatKategori();
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $idKategori = $this->buatKategori();
 
-    $response = $this->actingAs($admin)
-        ->from(route('admin.produk.index'))
-        ->post(route('admin.produk.store'), [
-            'id_kategori' => $idKategori,
+        $response = $this->actingAs($admin)
+            ->from(route('admin.produk.index'))
+            ->post(route('admin.produk.store'), [
+                'id_kategori' => $idKategori,
+                'nama_produk' => 'Produk Pengujian',
+                'kode_produk' => str_repeat('A', 51),
+                'deskripsi' => 'Produk untuk pengujian',
+                'harga' => 350000,
+                'stok' => 10,
+                'status' => 'aktif',
+            ]);
+
+        $response->assertRedirect(route('admin.produk.index'));
+        $response->assertSessionHasErrors('kode_produk');
+
+        $this->assertDatabaseMissing('produk', [
             'nama_produk' => 'Produk Pengujian',
-            'kode_produk' => str_repeat('A', 51),
-            'deskripsi' => 'Produk untuk pengujian',
-            'harga' => 350000,
-            'stok' => 10,
-            'status' => 'aktif',
         ]);
+    }
 
-    $response->assertRedirect(route('admin.produk.index'));
-    $response->assertSessionHasErrors('kode_produk');
+    public function test_kode_produk_lebih_dari_50_karakter_ditolak_saat_edit(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
 
-    $this->assertDatabaseMissing('produk', [
-        'nama_produk' => 'Produk Pengujian',
-    ]);
-}
+        $idKategori = $this->buatKategori();
+        $idProduk = $this->buatProduk($idKategori);
 
-public function test_kode_produk_lebih_dari_50_karakter_ditolak_saat_edit(): void
-{
-    $admin = User::factory()->create(['role' => 'admin']);
+        $response = $this->actingAs($admin)
+            ->from(route('admin.produk.index'))
+            ->put(route('admin.produk.update', $idProduk), [
+                'id_kategori' => $idKategori,
+                'nama_produk' => 'APAR Pengujian',
+                'kode_produk' => str_repeat('B', 51),
+                'deskripsi' => 'Produk untuk pengujian',
+                'harga' => 350000,
+                'stok' => 10,
+                'status' => 'aktif',
+            ]);
 
-    $idKategori = $this->buatKategori();
-    $idProduk = $this->buatProduk($idKategori);
+        $response->assertRedirect(route('admin.produk.index'));
+        $response->assertSessionHasErrors('kode_produk');
 
-    $response = $this->actingAs($admin)
-        ->from(route('admin.produk.index'))
-        ->put(route('admin.produk.update', $idProduk), [
-            'id_kategori' => $idKategori,
-            'nama_produk' => 'APAR Pengujian',
-            'kode_produk' => str_repeat('B', 51),
-            'deskripsi' => 'Produk untuk pengujian',
-            'harga' => 350000,
-            'stok' => 10,
-            'status' => 'aktif',
+        $this->assertDatabaseHas('produk', [
+            'id_produk' => $idProduk,
+            'kode_produk' => 'APAR-TEST-001',
         ]);
-
-    $response->assertRedirect(route('admin.produk.index'));
-    $response->assertSessionHasErrors('kode_produk');
-
-    $this->assertDatabaseHas('produk', [
-        'id_produk' => $idProduk,
-        'kode_produk' => 'APAR-TEST-001',
-    ]);
+    }
 }
-}
-

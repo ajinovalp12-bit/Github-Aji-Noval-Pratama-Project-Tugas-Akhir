@@ -1,4 +1,3 @@
-
 import { Form, Head } from '@inertiajs/react';
 import { LockKeyhole } from 'lucide-react';
 import InputError from '@/components/input-error';
@@ -97,7 +96,9 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                     passwordrules={passwordRules}
                                 />
 
-                                <InputError message={errors.password_confirmation} />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
                             </div>
 
                             <Button

@@ -115,7 +115,7 @@ export default function Profile() {
                     </p>
 
                     <div className="mt-5 flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-lg font-bold uppercase text-red-600">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-lg font-bold text-red-600 uppercase">
                             {auth.user.name?.charAt(0) || 'U'}
                         </div>
 
@@ -134,6 +134,4 @@ export default function Profile() {
     );
 }
 
-Profile.layout = (page: React.ReactNode) => (
-    <AdminLayout>{page}</AdminLayout>
-);
+Profile.layout = (page: React.ReactNode) => <AdminLayout>{page}</AdminLayout>;

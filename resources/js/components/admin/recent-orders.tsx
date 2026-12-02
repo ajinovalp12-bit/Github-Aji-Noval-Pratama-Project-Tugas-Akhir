@@ -1,4 +1,3 @@
-
 import {
     Table,
     TableBody,
@@ -22,9 +21,7 @@ interface RecentOrdersProps {
     recentOrders: Order[];
 }
 
-export default function RecentOrders({
-    recentOrders,
-}: RecentOrdersProps) {
+export default function RecentOrders({ recentOrders }: RecentOrdersProps) {
     const formatRupiah = (value: number) =>
         new Intl.NumberFormat('id-ID', {
             style: 'currency',
@@ -32,8 +29,7 @@ export default function RecentOrders({
             maximumFractionDigits: 0,
         }).format(value);
 
-    const formatStatus = (status: string) =>
-        status.replaceAll('_', ' ');
+    const formatStatus = (status: string) => status.replaceAll('_', ' ');
 
     const statusColor = (status: string) => {
         switch (status) {
@@ -84,15 +80,11 @@ export default function RecentOrders({
                                         <TableCell className="font-medium text-gray-800">
                                             {order.kode_pesanan}
                                         </TableCell>
-                                        <TableCell>
-                                            {order.pelanggan}
-                                        </TableCell>
+                                        <TableCell>{order.pelanggan}</TableCell>
                                         <TableCell>
                                             {order.produk_jasa}
                                         </TableCell>
-                                        <TableCell>
-                                            {order.tanggal}
-                                        </TableCell>
+                                        <TableCell>{order.tanggal}</TableCell>
                                         <TableCell className="font-medium">
                                             {formatRupiah(order.total)}
                                         </TableCell>
