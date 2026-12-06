@@ -47,3 +47,4 @@ yarn-error.log
 /storage/inertia-devtools/*
 /storage/framework/views/*
 /database/database.sqlite
+/backup_db_cahaya_indoproteksi.sql
