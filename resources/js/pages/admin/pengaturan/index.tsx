@@ -1,6 +1,7 @@
 import AdminLayout from '@/layouts/admin_layout';
 import { Head, useForm } from '@inertiajs/react';
 import { useState, type ReactNode, type FormEvent } from 'react';
+import { toast } from 'sonner';
 import {
     UserRound,
     ShieldCheck,
@@ -13,7 +14,6 @@ import {
     FileText,
     Eye,
     EyeOff,
-    CheckCircle2,
 } from 'lucide-react';
 
 interface Admin {
@@ -70,21 +70,41 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
         'inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60';
 
     const submitProfile = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        profileForm.put('/admin/pengaturan/profil');
-    };
+    e.preventDefault();
+    profileForm.put('/admin/pengaturan/profil', {
+        onSuccess: () => {
+            toast.success('Profil admin berhasil diperbarui.');
+        },
+        onError: () => {
+            toast.error('Gagal memperbarui profil admin.');
+        },
+    });
+};
 
     const submitPassword = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        passwordForm.put('/admin/pengaturan/password', {
-            onSuccess: () => passwordForm.reset(),
-        });
-    };
+    e.preventDefault();
+    passwordForm.put('/admin/pengaturan/password', {
+        onSuccess: () => {
+            passwordForm.reset();
+            toast.success('Password berhasil diperbarui.');
+        },
+        onError: () => {
+            toast.error('Gagal memperbarui password.');
+        },
+    });
+};
 
-    const submitPerusahaan = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        perusahaanForm.put('/admin/pengaturan/perusahaan');
-    };
+   const submitPerusahaan = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    perusahaanForm.put('/admin/pengaturan/perusahaan', {
+        onSuccess: () => {
+            toast.success('Informasi perusahaan berhasil diperbarui.');
+        },
+        onError: () => {
+            toast.error('Gagal memperbarui informasi perusahaan.');
+        },
+    });
+};
 
     const SectionHeader = ({
         icon,
@@ -105,13 +125,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                     {description}
                 </p>
             </div>
-        </div>
-    );
-
-    const SuccessMessage = ({ children }: { children: ReactNode }) => (
-        <div className="mb-5 flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
-            <CheckCircle2 size={17} className="shrink-0" />
-            {children}
         </div>
     );
 
@@ -193,11 +206,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                             description="Perbarui nama dan alamat email akun administrator."
                         />
 
-                        {profileForm.wasSuccessful && (
-                            <SuccessMessage>
-                                Profil admin berhasil diperbarui.
-                            </SuccessMessage>
-                        )}
 
                         <form onSubmit={submitProfile} className="space-y-5">
                             <div>
@@ -264,11 +272,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                             description="Ganti password administrator secara berkala untuk menjaga keamanan akun."
                         />
 
-                        {passwordForm.wasSuccessful && (
-                            <SuccessMessage>
-                                Password berhasil diperbarui.
-                            </SuccessMessage>
-                        )}
 
                         <form onSubmit={submitPassword} className="space-y-5">
                             <PasswordInput
@@ -341,11 +344,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                         description="Kelola identitas dan informasi CV Cahaya Indo Proteksi yang digunakan pada sistem."
                     />
 
-                    {perusahaanForm.wasSuccessful && (
-                        <SuccessMessage>
-                            Informasi perusahaan berhasil diperbarui.
-                        </SuccessMessage>
-                    )}
 
                     <form onSubmit={submitPerusahaan} className="space-y-5">
                         <div className="grid gap-5 md:grid-cols-2">

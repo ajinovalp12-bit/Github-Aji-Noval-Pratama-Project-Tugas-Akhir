@@ -1,5 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent } from 'react';
+import { toast } from 'sonner';
 import {
     UserRound,
     Mail,
@@ -9,6 +10,7 @@ import {
     CheckCircle2,
     AlertCircle,
     User,
+
 } from 'lucide-react';
 import CustomerLayout from '@/layouts/customer_layout';
 
@@ -21,7 +23,6 @@ interface Props {
 }
 
 export default function ProfilIndex({ pelanggan }: Props) {
-    const [successMessage, setSuccessMessage] = useState('');
 
     const { data, setData, put, processing, errors } = useForm({
         name: pelanggan.name ?? '',
@@ -30,16 +31,18 @@ export default function ProfilIndex({ pelanggan }: Props) {
     });
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        setSuccessMessage('');
+    e.preventDefault();
 
-        put('/profil', {
-            preserveScroll: true,
-            onSuccess: () => {
-                setSuccessMessage('Profil berhasil diperbarui.');
-            },
-        });
-    };
+    put('/profil', {
+        preserveScroll: true,
+        onSuccess: () => {
+            toast.success('Profil berhasil diperbarui.');
+        },
+        onError: () => {
+            toast.error('Gagal memperbarui profil. Periksa kembali data Anda.');
+        },
+    });
+};
 
     const initial = data.name.trim().charAt(0).toUpperCase() || 'P';
 
@@ -175,15 +178,6 @@ export default function ProfilIndex({ pelanggan }: Props) {
                             </div>
 
                             <div className="p-5 sm:p-7">
-                                {successMessage && (
-                                    <div className="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-                                        <CheckCircle2
-                                            size={19}
-                                            className="mt-0.5 shrink-0"
-                                        />
-                                        <p>{successMessage}</p>
-                                    </div>
-                                )}
 
                                 <form
                                     onSubmit={handleSubmit}
