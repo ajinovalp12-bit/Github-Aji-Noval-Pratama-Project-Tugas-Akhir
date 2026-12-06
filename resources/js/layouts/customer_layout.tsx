@@ -45,11 +45,11 @@ export default function CustomerLayout({ children }: Props) {
     };
 
     const navigation = [
-    { label: 'Beranda', href: '/', icon: Home },
-    { label: 'Produk', href: '/produk', icon: Package },
-    { label: 'Layanan Jasa', href: '/jasa', icon: Wrench },
-    { label: 'Tentang Kami', href: '/tentang', icon: Info },
-];
+        { label: 'Beranda', href: '/', icon: Home },
+        { label: 'Produk', href: '/produk', icon: Package },
+        { label: 'Layanan Jasa', href: '/jasa', icon: Wrench },
+        { label: 'Tentang Kami', href: '/tentang', icon: Info },
+    ];
 
     return (
         <div className="min-h-screen bg-white text-gray-800">

@@ -70,41 +70,41 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
         'inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60';
 
     const submitProfile = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    profileForm.put('/admin/pengaturan/profil', {
-        onSuccess: () => {
-            toast.success('Profil admin berhasil diperbarui.');
-        },
-        onError: () => {
-            toast.error('Gagal memperbarui profil admin.');
-        },
-    });
-};
+        e.preventDefault();
+        profileForm.put('/admin/pengaturan/profil', {
+            onSuccess: () => {
+                toast.success('Profil admin berhasil diperbarui.');
+            },
+            onError: () => {
+                toast.error('Gagal memperbarui profil admin.');
+            },
+        });
+    };
 
     const submitPassword = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    passwordForm.put('/admin/pengaturan/password', {
-        onSuccess: () => {
-            passwordForm.reset();
-            toast.success('Password berhasil diperbarui.');
-        },
-        onError: () => {
-            toast.error('Gagal memperbarui password.');
-        },
-    });
-};
+        e.preventDefault();
+        passwordForm.put('/admin/pengaturan/password', {
+            onSuccess: () => {
+                passwordForm.reset();
+                toast.success('Password berhasil diperbarui.');
+            },
+            onError: () => {
+                toast.error('Gagal memperbarui password.');
+            },
+        });
+    };
 
-   const submitPerusahaan = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    perusahaanForm.put('/admin/pengaturan/perusahaan', {
-        onSuccess: () => {
-            toast.success('Informasi perusahaan berhasil diperbarui.');
-        },
-        onError: () => {
-            toast.error('Gagal memperbarui informasi perusahaan.');
-        },
-    });
-};
+    const submitPerusahaan = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        perusahaanForm.put('/admin/pengaturan/perusahaan', {
+            onSuccess: () => {
+                toast.success('Informasi perusahaan berhasil diperbarui.');
+            },
+            onError: () => {
+                toast.error('Gagal memperbarui informasi perusahaan.');
+            },
+        });
+    };
 
     const SectionHeader = ({
         icon,
@@ -206,7 +206,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                             description="Perbarui nama dan alamat email akun administrator."
                         />
 
-
                         <form onSubmit={submitProfile} className="space-y-5">
                             <div>
                                 <label className={labelClass}>Nama Admin</label>
@@ -271,7 +270,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                             title="Keamanan Akun"
                             description="Ganti password administrator secara berkala untuk menjaga keamanan akun."
                         />
-
 
                         <form onSubmit={submitPassword} className="space-y-5">
                             <PasswordInput
@@ -343,7 +341,6 @@ function PengaturanIndex({ admin, perusahaan }: Props) {
                         title="Informasi Perusahaan"
                         description="Kelola identitas dan informasi CV Cahaya Indo Proteksi yang digunakan pada sistem."
                     />
-
 
                     <form onSubmit={submitPerusahaan} className="space-y-5">
                         <div className="grid gap-5 md:grid-cols-2">

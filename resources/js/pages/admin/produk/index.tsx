@@ -169,13 +169,13 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                     setErrors(validationErrors as Record<string, string>);
                 },
                 onSuccess: () => {
-    toast.success(
-        isEdit
-            ? 'Produk berhasil diperbarui.'
-            : 'Produk berhasil ditambahkan.',
-    );
-    resetForm();
-},
+                    toast.success(
+                        isEdit
+                            ? 'Produk berhasil diperbarui.'
+                            : 'Produk berhasil ditambahkan.',
+                    );
+                    resetForm();
+                },
                 onFinish: () => {
                     setProcessing(false);
                 },
@@ -200,21 +200,21 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
     }
 
     function hapusProduk(item: Produk) {
-    const yakin = window.confirm(
-        `Apakah kamu yakin ingin menghapus produk "${item.nama_produk}"?`,
-    );
+        const yakin = window.confirm(
+            `Apakah kamu yakin ingin menghapus produk "${item.nama_produk}"?`,
+        );
 
-    if (yakin) {
-        router.delete(`/admin/produk/${item.id_produk}`, {
-            onSuccess: () => {
-                toast.success('Produk berhasil dihapus.');
-            },
-            onError: () => {
-                toast.error('Gagal menghapus produk.');
-            },
-        });
+        if (yakin) {
+            router.delete(`/admin/produk/${item.id_produk}`, {
+                onSuccess: () => {
+                    toast.success('Produk berhasil dihapus.');
+                },
+                onError: () => {
+                    toast.error('Gagal menghapus produk.');
+                },
+            });
+        }
     }
-}
 
     function resetFilter() {
         setSearch('');

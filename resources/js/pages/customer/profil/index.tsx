@@ -10,7 +10,6 @@ import {
     CheckCircle2,
     AlertCircle,
     User,
-
 } from 'lucide-react';
 import CustomerLayout from '@/layouts/customer_layout';
 
@@ -23,7 +22,6 @@ interface Props {
 }
 
 export default function ProfilIndex({ pelanggan }: Props) {
-
     const { data, setData, put, processing, errors } = useForm({
         name: pelanggan.name ?? '',
         email: pelanggan.email ?? '',
@@ -31,18 +29,20 @@ export default function ProfilIndex({ pelanggan }: Props) {
     });
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    put('/profil', {
-        preserveScroll: true,
-        onSuccess: () => {
-            toast.success('Profil berhasil diperbarui.');
-        },
-        onError: () => {
-            toast.error('Gagal memperbarui profil. Periksa kembali data Anda.');
-        },
-    });
-};
+        put('/profil', {
+            preserveScroll: true,
+            onSuccess: () => {
+                toast.success('Profil berhasil diperbarui.');
+            },
+            onError: () => {
+                toast.error(
+                    'Gagal memperbarui profil. Periksa kembali data Anda.',
+                );
+            },
+        });
+    };
 
     const initial = data.name.trim().charAt(0).toUpperCase() || 'P';
 
@@ -178,7 +178,6 @@ export default function ProfilIndex({ pelanggan }: Props) {
                             </div>
 
                             <div className="p-5 sm:p-7">
-
                                 <form
                                     onSubmit={handleSubmit}
                                     className="space-y-6"
