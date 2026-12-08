@@ -15,7 +15,10 @@ export default function PasswordInput({
         <div className="relative">
             <Input
                 type={showPassword ? 'text' : 'password'}
-                className={cn('pr-10', className)}
+              className={cn(
+    'h-12 rounded-xl border-slate-300 bg-white px-4 pr-10 text-slate-900 placeholder:text-slate-400 focus-visible:border-red-500 focus-visible:ring-red-500 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_white_inset]',
+    className,
+)}
                 ref={ref}
                 {...props}
             />

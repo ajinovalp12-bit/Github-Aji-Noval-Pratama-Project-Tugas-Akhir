@@ -43,7 +43,7 @@ export default function Register({ passwordRules }: Props) {
                                     autoFocus
                                     autoComplete="name"
                                     placeholder="Masukkan nama lengkap"
-                                    className="h-12 rounded-xl border-slate-200 bg-slate-50 px-4 focus-visible:border-red-500 focus-visible:ring-red-500"
+                                   className="h-12 rounded-xl border-slate-300 bg-white px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-red-500 focus-visible:ring-red-500 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_white_inset]"
                                 />
 
                                 <InputError message={errors.name} />
@@ -64,7 +64,7 @@ export default function Register({ passwordRules }: Props) {
                                     required
                                     autoComplete="email"
                                     placeholder="nama@email.com"
-                                    className="h-12 rounded-xl border-slate-200 bg-slate-50 px-4 focus-visible:border-red-500 focus-visible:ring-red-500"
+                                   className="h-12 rounded-xl border-slate-300 bg-white px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-red-500 focus-visible:ring-red-500 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_white_inset]"
                                 />
 
                                 <InputError message={errors.email} />
@@ -85,7 +85,7 @@ export default function Register({ passwordRules }: Props) {
                                     required
                                     autoComplete="tel"
                                     placeholder="Contoh: 081234567890"
-                                    className="h-12 rounded-xl border-slate-200 bg-slate-50 px-4 focus-visible:border-red-500 focus-visible:ring-red-500"
+                                   className="h-12 rounded-xl border-slate-300 bg-white px-4 text-slate-900 placeholder:text-slate-400 focus-visible:border-red-500 focus-visible:ring-red-500 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a] [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_white_inset]"
                                 />
 
                                 <InputError message={errors.phone} />
