@@ -42,9 +42,9 @@ export default function AdminSidebar() {
     return (
         <Sidebar
             collapsible="icon"
-            className="border-r border-gray-200 bg-white"
+            className="border-r border-slate-800 bg-[#171717] text-slate-100"
         >
-            <SidebarHeader className="flex min-h-20 justify-center border-b border-gray-200 px-3 py-4">
+            <SidebarHeader className="flex min-h-20 justify-center border-b border-slate-800 bg-[#171717] px-3 py-4">
                 <Link
                     href="/admin/dashboard"
                     className="flex min-w-0 items-center justify-center"
@@ -58,9 +58,9 @@ export default function AdminSidebar() {
                 </Link>
             </SidebarHeader>
 
-            <SidebarContent>
+            <SidebarContent className="bg-[#171717]">
                 <SidebarGroup>
-                    <SidebarGroupLabel className="px-3 text-xs font-semibold tracking-wider text-gray-400 uppercase group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+                    <SidebarGroupLabel className="px-3 text-xs font-semibold tracking-wider text-slate-500 uppercase group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
                         Menu Utama
                     </SidebarGroupLabel>
 
@@ -76,11 +76,11 @@ export default function AdminSidebar() {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.title}
-                                            className={
-                                                isActive
-                                                    ? 'bg-red-50 font-semibold text-red-600 hover:bg-red-50 hover:text-red-600'
-                                                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                                            }
+                                          className={
+    isActive
+        ? 'bg-[#292929] font-semibold text-white hover:bg-[#333333] hover:text-white'
+        : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+}
                                         >
                                             <Link href={item.href}>
                                                 <item.icon size={19} />
@@ -95,7 +95,7 @@ export default function AdminSidebar() {
                 </SidebarGroup>
             </SidebarContent>
 
-            <SidebarFooter className="border-t border-gray-200 p-2">
+            <SidebarFooter className="border-t border-slate-800 bg-[#171717] p-2">
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

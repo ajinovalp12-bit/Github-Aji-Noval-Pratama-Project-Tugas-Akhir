@@ -17,7 +17,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
             <SidebarInset className="min-h-svh min-w-0 flex-1 bg-gray-50">
                 <header className="flex h-16 shrink-0 items-center gap-4 border-b border-gray-200 bg-white px-4 md:px-6">
-                    <SidebarTrigger />
+                    <SidebarTrigger className="text-slate-600 hover:bg-slate-100 hover:text-red-600" />
 
                     <div>
                         <h1 className="text-sm font-semibold text-gray-900">
