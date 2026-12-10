@@ -2,15 +2,21 @@
 
 namespace App\Http\Controllers\Customer;
 
-use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class BerandaController extends Controller
 {
-    public function index(): Response
+    public function index(): Response|RedirectResponse
     {
+        $user = request()->user();
+
+        if ($user && $user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
         $perusahaan = DB::table('pengaturan_perusahaan')
             ->where('id_pengaturan', 1)
             ->first();
