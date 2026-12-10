@@ -297,11 +297,11 @@ class CartController extends Controller
                     'Produk sudah tidak tersedia.'
                 );
 
-                abort_if(
-                    $data['jumlah'] > $produk->stok,
-                    422,
-                    'Jumlah melebihi stok produk yang tersedia.'
-                );
+                if ($data['jumlah'] > $produk->stok) {
+    throw \Illuminate\Validation\ValidationException::withMessages([
+        'jumlah' => 'Jumlah melebihi stok produk yang tersedia.',
+    ]);
+}
 
                 $harga = $produk->harga;
             } else {

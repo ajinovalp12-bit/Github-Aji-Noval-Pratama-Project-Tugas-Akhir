@@ -299,7 +299,7 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                 }
                                 max={tanggalAkhir || undefined}
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
+                               className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 [color-scheme:light] transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
                             />
                         </div>
 
@@ -315,7 +315,7 @@ function Index({ filters, ringkasan, transaksi, daftarPesanan }: Props) {
                                 }
                                 min={tanggalMulai || undefined}
                                 required
-                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-700 [color-scheme:light] transition outline-none focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-100"
                             />
                         </div>
 

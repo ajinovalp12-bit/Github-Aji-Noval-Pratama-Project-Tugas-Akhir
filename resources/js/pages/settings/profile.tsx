@@ -61,7 +61,7 @@ export default function Profile() {
                                             required
                                             autoComplete="name"
                                             placeholder="Masukkan nama lengkap"
-                                            className="h-11 border-gray-300 focus-visible:ring-red-500"
+                                            className="h-11 border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 focus-visible:ring-red-500"
                                         />
 
                                         <InputError message={errors.name} />
@@ -80,7 +80,7 @@ export default function Profile() {
                                             required
                                             autoComplete="username"
                                             placeholder="Masukkan alamat email"
-                                            className="h-11 border-gray-300 focus-visible:ring-red-500"
+                                            className="h-11 border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 focus-visible:ring-red-500"
                                         />
 
                                         <InputError message={errors.email} />
