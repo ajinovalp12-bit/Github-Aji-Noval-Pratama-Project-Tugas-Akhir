@@ -342,7 +342,7 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                         </div>
 
                                         <Link
-                                            href="/login"
+    href={`/produk/${item.id_produk}`}
                                             className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-red-600 px-4 py-3 text-sm font-bold text-red-600 transition hover:bg-red-600 hover:text-white"
                                         >
                                             Lihat Produk
@@ -432,7 +432,7 @@ export default function Beranda({ perusahaan, produk, jasa }: Props) {
                                         </div>
 
                                         <Link
-                                            href="/login"
+    href={`/jasa/${item.id_jasa}`}
                                             className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-red-600 transition hover:gap-3 hover:text-red-700"
                                         >
                                             Pesan Layanan
