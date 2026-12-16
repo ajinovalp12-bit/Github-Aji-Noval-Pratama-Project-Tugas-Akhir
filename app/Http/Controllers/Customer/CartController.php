@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Inertia\Response;
 use stdClass;
 
@@ -298,10 +299,10 @@ class CartController extends Controller
                 );
 
                 if ($data['jumlah'] > $produk->stok) {
-    throw \Illuminate\Validation\ValidationException::withMessages([
-        'jumlah' => 'Jumlah melebihi stok produk yang tersedia.',
-    ]);
-}
+                    throw ValidationException::withMessages([
+                        'jumlah' => 'Jumlah melebihi stok produk yang tersedia.',
+                    ]);
+                }
 
                 $harga = $produk->harga;
             } else {
