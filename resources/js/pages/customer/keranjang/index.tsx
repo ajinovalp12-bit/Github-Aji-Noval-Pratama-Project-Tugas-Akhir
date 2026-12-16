@@ -40,8 +40,8 @@ const rupiah = (value: number) =>
 
 export default function Keranjang({ items, total }: Props) {
     const { errors } = usePage().props as {
-    errors: Record<string, string>;
-};
+        errors: Record<string, string>;
+    };
     const updateJumlah = (id: number, jumlah: number) => {
         if (jumlah < 1) return;
 
@@ -244,10 +244,12 @@ export default function Keranjang({ items, total }: Props) {
                                                                 Jumlah
                                                             </span>
                                                             {errors.jumlah && (
-    <p className="mt-2 text-xs font-medium text-red-600">
-        {errors.jumlah}
-    </p>
-)}
+                                                                <p className="mt-2 text-xs font-medium text-red-600">
+                                                                    {
+                                                                        errors.jumlah
+                                                                    }
+                                                                </p>
+                                                            )}
 
                                                             <div className="flex items-center rounded-xl border border-gray-200 bg-gray-50 p-1">
                                                                 <button

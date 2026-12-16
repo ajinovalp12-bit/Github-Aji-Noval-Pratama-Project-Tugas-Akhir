@@ -443,7 +443,8 @@ function ProdukIndex({ produk, kategori }: ProdukPageProps) {
                                         }
                                         placeholder="Masukkan harga produk"
                                         required
-                                        className="w-full appearance-auto rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"/>
+                                        className="w-full appearance-auto rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 transition outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                    />
                                     {errors.harga && (
                                         <p className="mt-1.5 text-xs text-red-600">
                                             {errors.harga}

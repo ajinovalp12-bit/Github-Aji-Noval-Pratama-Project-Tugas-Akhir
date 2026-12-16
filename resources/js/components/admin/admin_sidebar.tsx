@@ -76,11 +76,11 @@ export default function AdminSidebar() {
                                             asChild
                                             isActive={isActive}
                                             tooltip={item.title}
-                                          className={
-    isActive
-        ? 'bg-[#292929] font-semibold text-white hover:bg-[#333333] hover:text-white'
-        : 'text-slate-400 hover:bg-slate-800 hover:text-white'
-}
+                                            className={
+                                                isActive
+                                                    ? 'bg-[#292929] font-semibold text-white hover:bg-[#333333] hover:text-white'
+                                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                            }
                                         >
                                             <Link href={item.href}>
                                                 <item.icon size={19} />
